@@ -1,0 +1,18 @@
+version: 1
+description: "Margin usage and forced de-risking assumptions."
+
+margin_source_priority:
+  - historical_exchange_margin_rate
+  - broker_margin_rate
+  - conservative_haircut
+
+default_haircuts:
+  missing_margin_rate: 1.25
+  stress_margin_multiplier: 1.50
+  limit_hit_margin_multiplier: 1.25
+
+constraints:
+  base_margin_usage_cap: 0.40
+  stress_margin_usage_cap: 0.25
+  forced_derisk_if_cap_breached: true
+  forced_derisk_target_usage: 0.20

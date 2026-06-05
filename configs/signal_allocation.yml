@@ -1,0 +1,236 @@
+version: 1
+description: "Regime-aware CTA signal sleeve allocation."
+
+signal_sleeves:
+  trend:
+    enabled: true
+    windows: [20, 60, 120]
+    candidates:
+      - signal_name: momentum_20
+        kind: momentum
+        window: 20
+      - signal_name: momentum_60
+        kind: momentum
+        window: 60
+      - signal_name: momentum_120
+        kind: momentum
+        window: 120
+      - signal_name: momentum_combo_20_60_120
+        kind: momentum_combo
+        windows: [20, 60, 120]
+      - signal_name: ma_cross_20_60
+        kind: ma_cross
+        fast_window: 20
+        slow_window: 60
+      - signal_name: ma_cross_20_120
+        kind: ma_cross
+        fast_window: 20
+        slow_window: 120
+      - signal_name: breakout_20
+        kind: breakout
+        window: 20
+      - signal_name: breakout_60
+        kind: breakout
+        window: 60
+      - signal_name: trend_slope_60
+        kind: trend_slope
+        window: 60
+      - signal_name: vol_adjusted_momentum_60
+        kind: vol_adjusted_momentum
+        window: 60
+  carry:
+    enabled: true
+    windows: [20, 60]
+    candidates:
+      - signal_name: carry_active_next
+        kind: carry_spread
+      - signal_name: annualized_carry_active_next
+        kind: annualized_carry
+      - signal_name: carry_zscore_60
+        kind: carry_zscore
+        window: 60
+      - signal_name: carry_zscore_120
+        kind: carry_zscore
+        window: 120
+      - signal_name: carry_change_20
+        kind: carry_change
+        window: 20
+      - signal_name: carry_momentum_20
+        kind: carry_momentum
+        window: 20
+      - signal_name: backwardation_dummy
+        kind: backwardation_dummy
+      - signal_name: contango_pressure
+        kind: contango_pressure
+  basis:
+    enabled: true
+    windows: [20, 60]
+    candidates:
+      - signal_name: basis_proxy_curve_spread
+        kind: basis_proxy_spread
+      - signal_name: basis_proxy_zscore_60
+        kind: basis_proxy_zscore
+        window: 60
+      - signal_name: basis_proxy_zscore_120
+        kind: basis_proxy_zscore
+        window: 120
+      - signal_name: basis_proxy_change_20
+        kind: basis_proxy_change
+        window: 20
+      - signal_name: basis_proxy_momentum_60
+        kind: basis_proxy_momentum
+        window: 60
+  reversal:
+    enabled: true
+    windows: [5, 10]
+    candidates:
+      - signal_name: reversal_1
+        kind: reversal
+        window: 1
+      - signal_name: reversal_3
+        kind: reversal
+        window: 3
+      - signal_name: reversal_5
+        kind: reversal
+        window: 5
+      - signal_name: reversal_10
+        kind: reversal
+        window: 10
+      - signal_name: overextension_zscore_20
+        kind: overextension_zscore
+        window: 20
+      - signal_name: bollinger_reversal_20
+        kind: bollinger_reversal
+        window: 20
+      - signal_name: large_move_reversal_5
+        kind: large_move_reversal
+        window: 5
+      - signal_name: rsi_reversal_14
+        kind: rsi_reversal
+        window: 14
+  volume_oi:
+    enabled: true
+    windows: [5, 20]
+    candidates:
+      - signal_name: oi_change_5
+        kind: oi_change_directional
+        window: 5
+      - signal_name: oi_change_20
+        kind: oi_change_directional
+        window: 20
+      - signal_name: volume_zscore_20
+        kind: volume_zscore_directional
+        window: 20
+      - signal_name: oi_zscore_20
+        kind: oi_zscore_directional
+        window: 20
+      - signal_name: price_oi_confirmation_5
+        kind: price_oi_confirmation
+        window: 5
+      - signal_name: price_oi_confirmation_20
+        kind: price_oi_confirmation
+        window: 20
+      - signal_name: price_volume_confirmation_5
+        kind: price_volume_confirmation
+        window: 5
+      - signal_name: price_volume_confirmation_20
+        kind: price_volume_confirmation
+        window: 20
+      - signal_name: participation_ratio_20
+        kind: participation_ratio_directional
+        window: 20
+      - signal_name: volume_oi_divergence_20
+        kind: volume_oi_divergence
+        window: 20
+  liquidity_stress:
+    enabled: true
+    use_as_alpha: false
+    candidates:
+      - signal_name: volume_stress_20
+        kind: volume_stress
+        window: 20
+      - signal_name: amount_stress_20
+        kind: amount_stress
+        window: 20
+      - signal_name: open_interest_stress_20
+        kind: open_interest_stress
+        window: 20
+      - signal_name: roll_day_stress
+        kind: roll_day_stress
+      - signal_name: near_limit_stress
+        kind: near_limit_stress
+      - signal_name: missing_price_stress
+        kind: missing_price_stress
+      - signal_name: turnover_collapse_20
+        kind: turnover_collapse
+        window: 20
+      - signal_name: active_next_liquidity_gap
+        kind: active_next_liquidity_gap
+  instrument_state:
+    enabled: true
+    use_as_alpha: false
+    expected_direction: higher_means_more_of_named_state
+    candidates:
+      - signal_name: instrument_realized_vol_20
+        kind: realized_vol
+        window: 20
+      - signal_name: instrument_realized_vol_60
+        kind: realized_vol
+        window: 60
+      - signal_name: instrument_realized_vol_ratio_20_60
+        kind: realized_vol_ratio
+        fast_window: 20
+        slow_window: 60
+      - signal_name: instrument_vol_of_vol_60
+        kind: vol_of_vol
+        window: 60
+      - signal_name: instrument_trend_efficiency_20
+        kind: trend_efficiency
+        window: 20
+      - signal_name: instrument_trend_efficiency_60
+        kind: trend_efficiency
+        window: 60
+      - signal_name: instrument_choppiness_20
+        kind: choppiness
+        window: 20
+      - signal_name: instrument_choppiness_60
+        kind: choppiness
+        window: 60
+      - signal_name: instrument_drawdown_pressure_20
+        kind: drawdown_pressure
+        window: 20
+      - signal_name: instrument_drawdown_pressure_60
+        kind: drawdown_pressure
+        window: 60
+      - signal_name: instrument_high_low_range_vol_20
+        kind: high_low_range_vol
+        window: 20
+      - signal_name: instrument_margin_rate
+        kind: margin_rate
+      - signal_name: instrument_volume_percentile_60
+        kind: volume_percentile
+        window: 60
+      - signal_name: instrument_open_interest_percentile_60
+        kind: open_interest_percentile
+        window: 60
+      - signal_name: instrument_near_limit_flag
+        kind: near_limit_flag
+
+standardization:
+  cross_sectional_method: median_mad
+  time_series_method: rolling_zscore
+  winsor_quantiles: [0.01, 0.99]
+  direction: "higher_means_more_long"
+
+allocation_methods:
+  first_pass: rule_mapping
+  candidates:
+    - rule_mapping
+    - conditional_ic_shrinkage
+    - regularized_regime_interaction_regression
+
+alpha_confidence:
+  min_value: 0.0
+  max_value: 1.0
+  stress_haircut_enabled: true
+  choppy_haircut_enabled: true

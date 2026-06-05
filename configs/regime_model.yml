@@ -1,0 +1,165 @@
+version: 1
+description: "Two-head CTA regime design: environment head and stress overlay."
+
+environment_head:
+  labels:
+    - S0_TrendFriendly
+    - S1_ChoppyRangeBound
+    - S2_CarryFriendly
+    - S3_LowVolCompression
+  candidate_models:
+    - t_hmm
+    - student_t_mixture_benchmark
+  primary_model: t_hmm
+  benchmark_models:
+    - student_t_mixture
+  k_grid: [4]
+  min_state_share: 0.05
+  max_state_share: 0.75
+  min_avg_duration_days: 10
+  probability_output: filtered
+
+stress_overlay_head:
+  positive_label: S_STRESS_HighVolMarginLiquidity
+  candidate_models:
+    - wasserstein
+    - t_hmm_benchmark
+    - student_t_mixture_benchmark
+  primary_model: wasserstein
+  benchmark_models:
+    - t_hmm
+    - student_t_mixture
+  output: p_stress
+
+stage4:
+  verbose: true
+  initial_train_end: "2018-12-31"
+  refit_frequency: quarterly
+  min_train_observations: 504
+  min_feature_coverage: 0.80
+  environment_max_features: 20
+  stress_max_features: 14
+  environment_max_garch_features: 1
+  stress_max_garch_features: 1
+  garch_min_obs: 252
+  min_state_share: 0.03
+  max_state_share: 0.90
+
+  environment_feature_groups:
+    - trend
+    - volatility
+    - correlation
+    - dispersion
+    - carry_environment
+    - choppiness
+    - sector_trend
+    - sector_volatility
+    - sector_carry
+    - sector_choppiness
+
+  stress_feature_groups:
+    - stress_overlay
+    - liquidity
+    - margin_limit
+    - correlation
+    - volatility
+
+  environment_t_hmm:
+    k_values: [4]
+    df_values: [8]
+    seeds: [11]
+    max_iter: 30
+    tol: 1.0e-4
+    sticky: 8.0
+
+  environment_t_mixture:
+    k_values: [4]
+    df_values: [8]
+    seeds: [11]
+    max_iter: 30
+    tol: 1.0e-4
+
+  stress_wasserstein:
+    windows: [40]
+    k_values: [2]
+    seeds: [11]
+    max_iter: 40
+    max_train_windows: 520
+    distance_chunk_size: 32
+
+  stress_t_hmm:
+    k_values: [2]
+    df_values: [8]
+    seeds: [11]
+    max_iter: 25
+    tol: 1.0e-4
+    sticky: 10.0
+
+  stress_t_mixture:
+    k_values: [2]
+    df_values: [8]
+    seeds: [11]
+    max_iter: 25
+    tol: 1.0e-4
+
+stage4_hierarchical:
+  verbose: true
+  initial_train_end: "2018-12-31"
+  refit_frequency: yearly
+  min_train_observations: 504
+  min_feature_coverage: 0.70
+  sector_environment_max_features: 12
+  sector_stress_max_features: 10
+  instrument_environment_max_features: 10
+  instrument_stress_max_features: 8
+  environment_max_garch_features: 1
+  stress_max_garch_features: 1
+  garch_min_obs: 252
+  min_state_share: 0.03
+  max_state_share: 0.90
+
+  environment_t_hmm:
+    k_values: [4]
+    df_values: [8]
+    seeds: [11]
+    max_iter: 12
+    tol: 1.0e-4
+    sticky: 8.0
+
+  environment_t_mixture:
+    k_values: [4]
+    df_values: [8]
+    seeds: [11]
+    max_iter: 12
+    tol: 1.0e-4
+
+  stress_wasserstein:
+    windows: [40]
+    k_values: [2]
+    seeds: [11]
+    max_iter: 30
+    max_train_windows: 360
+    distance_chunk_size: 32
+
+  stress_t_hmm:
+    k_values: [2]
+    df_values: [8]
+    seeds: [11]
+    max_iter: 12
+    tol: 1.0e-4
+    sticky: 10.0
+
+  stress_t_mixture:
+    k_values: [2]
+    df_values: [8]
+    seeds: [11]
+    max_iter: 12
+    tol: 1.0e-4
+
+economic_mapping:
+  selection_metrics:
+    - persistence
+    - conditional_signal_separation
+    - transition_stability
+    - oos_consistency
+    - no_lookahead

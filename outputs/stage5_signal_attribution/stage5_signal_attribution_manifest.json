@@ -1,0 +1,11 @@
+{
+  "stage": "stage5_signal_attribution",
+  "notes": [
+    "This stage is the H1 gate: do not continue claiming Stage A value if conditional separation fails."
+  ],
+  "artifacts": {
+    "conditional_signal_performance": "/home/ljgao/ljgao_code/CTA/outputs/stage5_signal_attribution/conditional_signal_performance.csv",
+    "signal_state_tests": "/home/ljgao/ljgao_code/CTA/outputs/stage5_signal_attribution/signal_state_tests.csv",
+    "signal_decay": "/home/ljgao/ljgao_code/CTA/outputs/stage5_signal_attribution/signal_decay.csv"
+  }
+}

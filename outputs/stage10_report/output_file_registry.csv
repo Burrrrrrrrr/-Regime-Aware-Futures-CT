@@ -1,0 +1,4 @@
+artifact,path,exists,size_bytes
+final_report_outline,/home/ljgao/ljgao_code/CTA/outputs/stage10_report/final_report_outline.md,True,384
+delivery_manifest,/home/ljgao/ljgao_code/CTA/outputs/stage10_report/delivery_manifest.csv,True,128
+manifest,/home/ljgao/ljgao_code/CTA/outputs/stage10_report/stage10_report_manifest.json,True,351

@@ -1,0 +1,7 @@
+head,engine,state,economic_label,n_obs,share,avg_duration_days,median_duration_days,self_transition_prob,mean_probability,profile_score,model_id
+environment,t_hmm,0,S0_TrendFriendly,739,0.41146993318485525,11.36923076923077,5.0,0.912043301759134,0.9938888750463946,,rolling_environment_t_hmm
+environment,t_hmm,1,S1_ChoppyRangeBound,331,0.18429844097995546,5.807017543859649,2.0,0.8303030303030303,0.9923639321047498,,rolling_environment_t_hmm
+environment,t_hmm,2,S2_CarryFriendly,505,0.2811804008908686,12.317073170731707,4.0,0.9188118811881189,0.9869083162096299,,rolling_environment_t_hmm
+environment,t_hmm,3,S3_LowVolCompression,221,0.12305122494432072,5.1395348837209305,1.0,0.8054298642533937,0.9940861647495096,,rolling_environment_t_hmm
+stress_overlay,wasserstein,0,S_STRESS_HighVolMarginLiquidity,809,0.45044543429844097,40.45,28.0,0.9764851485148515,0.565375815823007,,rolling_stress_wasserstein
+stress_overlay,wasserstein,1,S_STRESS_Normal,987,0.549554565701559,49.35,31.0,0.9797365754812564,0.5882707087424716,,rolling_stress_wasserstein

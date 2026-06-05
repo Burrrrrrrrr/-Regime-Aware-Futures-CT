@@ -1,0 +1,13 @@
+{
+  "stage": "stage2_signal_sleeves",
+  "notes": [
+    "Stage2 builds a sleeve -> signal_name -> raw_signal candidate panel with t-asof data only.",
+    "Basis currently uses a futures curve proxy until spot/index benchmarks are connected.",
+    "Liquidity stress candidates are emitted for risk overlay and confidence haircuts, not direct alpha."
+  ],
+  "artifacts": {
+    "signal_sleeves": "/home/ljgao/ljgao_code/CTA/outputs/stage2_signal_sleeves/signal_sleeves.parquet",
+    "signal_metadata": "/home/ljgao/ljgao_code/CTA/outputs/stage2_signal_sleeves/signal_metadata.csv",
+    "signal_quality_report": "/home/ljgao/ljgao_code/CTA/outputs/stage2_signal_sleeves/signal_quality_report.csv"
+  }
+}

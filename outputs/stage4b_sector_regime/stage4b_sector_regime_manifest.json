@@ -1,0 +1,33 @@
+{
+  "stage": "stage4b_sector_regime",
+  "notes": [
+    "Stage4 sector regime uses Stage3 scope=sector features.",
+    "Environment primary model is Student-t HMM; Student-t mixture benchmark is written.",
+    "Stress primary model is rolling Wasserstein distance; stress T-HMM and Student-t mixture benchmarks are written.",
+    "Entity-level preprocessing uses GARCH shock extraction, entity-aware residualisation, and robust scaling."
+  ],
+  "artifacts": {
+    "sector_environment_probabilities": "/home/ljgao/ljgao_code/CTA/outputs/stage4b_sector_regime/sector_environment_probabilities.parquet",
+    "sector_environment_benchmark_probabilities": "/home/ljgao/ljgao_code/CTA/outputs/stage4b_sector_regime/sector_environment_benchmark_probabilities.parquet",
+    "sector_stress_probabilities": "/home/ljgao/ljgao_code/CTA/outputs/stage4b_sector_regime/sector_stress_probabilities.parquet",
+    "sector_stress_t_hmm_benchmark_probabilities": "/home/ljgao/ljgao_code/CTA/outputs/stage4b_sector_regime/sector_stress_t_hmm_benchmark_probabilities.parquet",
+    "sector_stress_t_mixture_benchmark_probabilities": "/home/ljgao/ljgao_code/CTA/outputs/stage4b_sector_regime/sector_stress_t_mixture_benchmark_probabilities.parquet",
+    "sector_environment_timeline": "/home/ljgao/ljgao_code/CTA/outputs/stage4b_sector_regime/sector_environment_timeline.parquet",
+    "sector_stress_timeline": "/home/ljgao/ljgao_code/CTA/outputs/stage4b_sector_regime/sector_stress_timeline.parquet",
+    "sector_state_profile": "/home/ljgao/ljgao_code/CTA/outputs/stage4b_sector_regime/sector_state_profile.csv",
+    "sector_model_selection_report": "/home/ljgao/ljgao_code/CTA/outputs/stage4b_sector_regime/sector_model_selection_report.csv",
+    "sector_regime_model_audit": "/home/ljgao/ljgao_code/CTA/outputs/stage4b_sector_regime/sector_regime_model_audit.csv",
+    "sector_environment_feature_matrix_scaled": "/home/ljgao/ljgao_code/CTA/outputs/stage4b_sector_regime/sector_environment_feature_matrix_scaled.parquet",
+    "sector_stress_feature_matrix_scaled": "/home/ljgao/ljgao_code/CTA/outputs/stage4b_sector_regime/sector_stress_feature_matrix_scaled.parquet",
+    "sector_garch_fit_summary": "/home/ljgao/ljgao_code/CTA/outputs/stage4b_sector_regime/sector_garch_fit_summary.csv",
+    "sector_garch_conditional_volatility": "/home/ljgao/ljgao_code/CTA/outputs/stage4b_sector_regime/sector_garch_conditional_volatility.parquet",
+    "sector_garch_residuals": "/home/ljgao/ljgao_code/CTA/outputs/stage4b_sector_regime/sector_garch_residuals.parquet",
+    "sector_garch_standardized_residuals": "/home/ljgao/ljgao_code/CTA/outputs/stage4b_sector_regime/sector_garch_standardized_residuals.parquet",
+    "sector_residualisation_diagnostics": "/home/ljgao/ljgao_code/CTA/outputs/stage4b_sector_regime/sector_residualisation_diagnostics.csv",
+    "sector_residualisation_coefficients": "/home/ljgao/ljgao_code/CTA/outputs/stage4b_sector_regime/sector_residualisation_coefficients.csv",
+    "sector_feature_selection_report": "/home/ljgao/ljgao_code/CTA/outputs/stage4b_sector_regime/sector_feature_selection_report.csv",
+    "sector_scaling_quality_report": "/home/ljgao/ljgao_code/CTA/outputs/stage4b_sector_regime/sector_scaling_quality_report.csv",
+    "sector_selected_model_params": "/home/ljgao/ljgao_code/CTA/outputs/stage4b_sector_regime/sector_selected_model_params.json",
+    "sector_regime_diagnostics": "/home/ljgao/ljgao_code/CTA/outputs/stage4b_sector_regime/sector_regime_diagnostics.md"
+  }
+}

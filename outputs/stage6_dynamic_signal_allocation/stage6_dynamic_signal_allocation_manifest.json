@@ -1,0 +1,11 @@
+{
+  "stage": "stage6_dynamic_signal_allocation",
+  "notes": [
+    "Stage A outputs alpha confidence, not final portfolio risk budgets."
+  ],
+  "artifacts": {
+    "signal_weight_map": "/home/ljgao/ljgao_code/CTA/outputs/stage6_dynamic_signal_allocation/signal_weight_map.csv",
+    "dynamic_alpha_signal": "/home/ljgao/ljgao_code/CTA/outputs/stage6_dynamic_signal_allocation/dynamic_alpha_signal.parquet",
+    "alpha_confidence": "/home/ljgao/ljgao_code/CTA/outputs/stage6_dynamic_signal_allocation/alpha_confidence.csv"
+  }
+}

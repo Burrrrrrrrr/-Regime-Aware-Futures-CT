@@ -1,0 +1,14 @@
+source_name,exchange,as_of_date,status,rows,raw_path,error
+akshare.futures_settle,DCE,2026-06-02,unsupported_by_akshare,0,,AkShare futures_settle documentation does not support this market.
+akshare.futures_contract_info_cffex,CFFEX,2026-06-02,ok,732,/home/ljgao/ljgao_code/CTA/data_raw/stage0/20260602/akshare.futures_contract_info_cffex.CFFEX.csv,
+akshare.futures_contract_info_shfe,SHFE,2026-06-02,ok,302,/home/ljgao/ljgao_code/CTA/data_raw/stage0/20260602/akshare.futures_contract_info_shfe.SHFE.csv,
+akshare.futures_contract_info_ine,INE,2026-06-02,ok,64,/home/ljgao/ljgao_code/CTA/data_raw/stage0/20260602/akshare.futures_contract_info_ine.INE.csv,
+akshare.futures_contract_info_dce,DCE,2026-06-02,error,0,,JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+akshare.futures_contract_info_czce,CZCE,2026-06-02,ok,241,/home/ljgao/ljgao_code/CTA/data_raw/stage0/20260602/akshare.futures_contract_info_czce.CZCE.csv,
+akshare.futures_settle,CFFEX,2026-06-02,empty,0,/home/ljgao/ljgao_code/CTA/data_raw/stage0/20260602/akshare.futures_settle.CFFEX.csv,
+akshare.futures_settle,SHFE,2026-06-02,ok,302,/home/ljgao/ljgao_code/CTA/data_raw/stage0/20260602/akshare.futures_settle.SHFE.csv,
+akshare.futures_settle,INE,2026-06-02,ok,64,/home/ljgao/ljgao_code/CTA/data_raw/stage0/20260602/akshare.futures_settle.INE.csv,
+akshare.futures_settle,CZCE,2026-06-02,ok,241,/home/ljgao/ljgao_code/CTA/data_raw/stage0/20260602/akshare.futures_settle.CZCE.csv,
+akshare.futures_rule,ALL,2026-06-02,ok,158,/home/ljgao/ljgao_code/CTA/data_raw/stage0/20260602/akshare.futures_rule.ALL.csv,
+akshare.futures_comm_js,ALL,2026-06-02,ok,90,/home/ljgao/ljgao_code/CTA/data_raw/stage0/20260602/akshare.futures_comm_js.ALL.csv,
+akshare.tool_trade_date_hist_sina,ALL,2026-06-02,ok,8797,/home/ljgao/ljgao_code/CTA/data_raw/stage0/20260602/akshare.tool_trade_date_hist_sina.ALL.csv,

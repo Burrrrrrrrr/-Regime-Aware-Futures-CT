@@ -1,0 +1,33 @@
+{
+  "stage": "stage4c_instrument_regime",
+  "notes": [
+    "Stage4 instrument regime uses Stage3 scope=instrument features.",
+    "Environment primary model is Student-t HMM; Student-t mixture benchmark is written.",
+    "Stress primary model is rolling Wasserstein distance; stress T-HMM and Student-t mixture benchmarks are written.",
+    "Entity-level preprocessing uses GARCH shock extraction, entity-aware residualisation, and robust scaling."
+  ],
+  "artifacts": {
+    "instrument_environment_probabilities": "/home/ljgao/ljgao_code/CTA/outputs/stage4c_instrument_regime/instrument_environment_probabilities.parquet",
+    "instrument_environment_benchmark_probabilities": "/home/ljgao/ljgao_code/CTA/outputs/stage4c_instrument_regime/instrument_environment_benchmark_probabilities.parquet",
+    "instrument_stress_probabilities": "/home/ljgao/ljgao_code/CTA/outputs/stage4c_instrument_regime/instrument_stress_probabilities.parquet",
+    "instrument_stress_t_hmm_benchmark_probabilities": "/home/ljgao/ljgao_code/CTA/outputs/stage4c_instrument_regime/instrument_stress_t_hmm_benchmark_probabilities.parquet",
+    "instrument_stress_t_mixture_benchmark_probabilities": "/home/ljgao/ljgao_code/CTA/outputs/stage4c_instrument_regime/instrument_stress_t_mixture_benchmark_probabilities.parquet",
+    "instrument_environment_timeline": "/home/ljgao/ljgao_code/CTA/outputs/stage4c_instrument_regime/instrument_environment_timeline.parquet",
+    "instrument_stress_timeline": "/home/ljgao/ljgao_code/CTA/outputs/stage4c_instrument_regime/instrument_stress_timeline.parquet",
+    "instrument_state_profile": "/home/ljgao/ljgao_code/CTA/outputs/stage4c_instrument_regime/instrument_state_profile.csv",
+    "instrument_model_selection_report": "/home/ljgao/ljgao_code/CTA/outputs/stage4c_instrument_regime/instrument_model_selection_report.csv",
+    "instrument_regime_model_audit": "/home/ljgao/ljgao_code/CTA/outputs/stage4c_instrument_regime/instrument_regime_model_audit.csv",
+    "instrument_environment_feature_matrix_scaled": "/home/ljgao/ljgao_code/CTA/outputs/stage4c_instrument_regime/instrument_environment_feature_matrix_scaled.parquet",
+    "instrument_stress_feature_matrix_scaled": "/home/ljgao/ljgao_code/CTA/outputs/stage4c_instrument_regime/instrument_stress_feature_matrix_scaled.parquet",
+    "instrument_garch_fit_summary": "/home/ljgao/ljgao_code/CTA/outputs/stage4c_instrument_regime/instrument_garch_fit_summary.csv",
+    "instrument_garch_conditional_volatility": "/home/ljgao/ljgao_code/CTA/outputs/stage4c_instrument_regime/instrument_garch_conditional_volatility.parquet",
+    "instrument_garch_residuals": "/home/ljgao/ljgao_code/CTA/outputs/stage4c_instrument_regime/instrument_garch_residuals.parquet",
+    "instrument_garch_standardized_residuals": "/home/ljgao/ljgao_code/CTA/outputs/stage4c_instrument_regime/instrument_garch_standardized_residuals.parquet",
+    "instrument_residualisation_diagnostics": "/home/ljgao/ljgao_code/CTA/outputs/stage4c_instrument_regime/instrument_residualisation_diagnostics.csv",
+    "instrument_residualisation_coefficients": "/home/ljgao/ljgao_code/CTA/outputs/stage4c_instrument_regime/instrument_residualisation_coefficients.csv",
+    "instrument_feature_selection_report": "/home/ljgao/ljgao_code/CTA/outputs/stage4c_instrument_regime/instrument_feature_selection_report.csv",
+    "instrument_scaling_quality_report": "/home/ljgao/ljgao_code/CTA/outputs/stage4c_instrument_regime/instrument_scaling_quality_report.csv",
+    "instrument_selected_model_params": "/home/ljgao/ljgao_code/CTA/outputs/stage4c_instrument_regime/instrument_selected_model_params.json",
+    "instrument_regime_diagnostics": "/home/ljgao/ljgao_code/CTA/outputs/stage4c_instrument_regime/instrument_regime_diagnostics.md"
+  }
+}

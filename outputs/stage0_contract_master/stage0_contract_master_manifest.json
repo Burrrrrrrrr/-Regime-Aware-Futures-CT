@@ -1,0 +1,24 @@
+{
+  "stage": "stage0_contract_master",
+  "notes": [
+    "Some AkShare calls failed; see raw_source_audit.csv for exact interface errors.",
+    "DCE futures_settle is unsupported by AkShare; DCE fee/margin/risk rows need futures_rule, futures_comm_js, official notices, or Tushare fallback."
+  ],
+  "artifacts": {
+    "product_master": "/home/ljgao/ljgao_code/CTA/outputs/stage0_contract_master/product_master.csv",
+    "contract_master": "/home/ljgao/ljgao_code/CTA/outputs/stage0_contract_master/contract_master.csv",
+    "clean_contract_master": "/home/ljgao/ljgao_code/CTA/outputs/stage0_contract_master/clean_contract_master.csv",
+    "universe_freeze": "/home/ljgao/ljgao_code/CTA/outputs/stage0_contract_master/universe_freeze.csv",
+    "fee_rule_history": "/home/ljgao/ljgao_code/CTA/outputs/stage0_contract_master/fee_rule_history.csv",
+    "margin_rule_history": "/home/ljgao/ljgao_code/CTA/outputs/stage0_contract_master/margin_rule_history.csv",
+    "risk_rule_history": "/home/ljgao/ljgao_code/CTA/outputs/stage0_contract_master/risk_rule_history.csv",
+    "trading_calendar": "/home/ljgao/ljgao_code/CTA/outputs/stage0_contract_master/trading_calendar.csv",
+    "trading_sessions": "/home/ljgao/ljgao_code/CTA/outputs/stage0_contract_master/trading_sessions.csv",
+    "roll_audit": "/home/ljgao/ljgao_code/CTA/outputs/stage0_contract_master/roll_rule_audit.csv",
+    "data_source_registry": "/home/ljgao/ljgao_code/CTA/outputs/stage0_contract_master/data_source_registry.csv",
+    "raw_source_audit": "/home/ljgao/ljgao_code/CTA/outputs/stage0_contract_master/raw_source_audit.csv",
+    "universe_snapshot": "/home/ljgao/ljgao_code/CTA/outputs/stage0_contract_master/universe_snapshot.json",
+    "roll_rule_snapshot": "/home/ljgao/ljgao_code/CTA/outputs/stage0_contract_master/roll_rule_snapshot.json",
+    "raw_source_files": "/home/ljgao/ljgao_code/CTA/outputs/stage0_contract_master/raw_source_files.json"
+  }
+}

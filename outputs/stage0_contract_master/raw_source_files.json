@@ -1,0 +1,13 @@
+{
+  "akshare.futures_contract_info_cffex.CFFEX": "/home/ljgao/ljgao_code/CTA/data_raw/stage0/20260602/akshare.futures_contract_info_cffex.CFFEX.csv",
+  "akshare.futures_contract_info_shfe.SHFE": "/home/ljgao/ljgao_code/CTA/data_raw/stage0/20260602/akshare.futures_contract_info_shfe.SHFE.csv",
+  "akshare.futures_contract_info_ine.INE": "/home/ljgao/ljgao_code/CTA/data_raw/stage0/20260602/akshare.futures_contract_info_ine.INE.csv",
+  "akshare.futures_contract_info_czce.CZCE": "/home/ljgao/ljgao_code/CTA/data_raw/stage0/20260602/akshare.futures_contract_info_czce.CZCE.csv",
+  "akshare.futures_settle.CFFEX": "/home/ljgao/ljgao_code/CTA/data_raw/stage0/20260602/akshare.futures_settle.CFFEX.csv",
+  "akshare.futures_settle.SHFE": "/home/ljgao/ljgao_code/CTA/data_raw/stage0/20260602/akshare.futures_settle.SHFE.csv",
+  "akshare.futures_settle.INE": "/home/ljgao/ljgao_code/CTA/data_raw/stage0/20260602/akshare.futures_settle.INE.csv",
+  "akshare.futures_settle.CZCE": "/home/ljgao/ljgao_code/CTA/data_raw/stage0/20260602/akshare.futures_settle.CZCE.csv",
+  "akshare.futures_rule.ALL": "/home/ljgao/ljgao_code/CTA/data_raw/stage0/20260602/akshare.futures_rule.ALL.csv",
+  "akshare.futures_comm_js.ALL": "/home/ljgao/ljgao_code/CTA/data_raw/stage0/20260602/akshare.futures_comm_js.ALL.csv",
+  "akshare.tool_trade_date_hist_sina.ALL": "/home/ljgao/ljgao_code/CTA/data_raw/stage0/20260602/akshare.tool_trade_date_hist_sina.ALL.csv"
+}

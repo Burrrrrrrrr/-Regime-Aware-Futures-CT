@@ -1,0 +1,17 @@
+artifact,path,exists,size_bytes
+product_master,/home/ljgao/ljgao_code/CTA/outputs/stage0_contract_master/product_master.csv,True,10105
+contract_master,/home/ljgao/ljgao_code/CTA/outputs/stage0_contract_master/contract_master.csv,True,59115
+clean_contract_master,/home/ljgao/ljgao_code/CTA/outputs/stage0_contract_master/clean_contract_master.csv,True,38821
+universe_freeze,/home/ljgao/ljgao_code/CTA/outputs/stage0_contract_master/universe_freeze.csv,True,3949
+fee_rule_history,/home/ljgao/ljgao_code/CTA/outputs/stage0_contract_master/fee_rule_history.csv,True,36457
+margin_rule_history,/home/ljgao/ljgao_code/CTA/outputs/stage0_contract_master/margin_rule_history.csv,True,37479
+risk_rule_history,/home/ljgao/ljgao_code/CTA/outputs/stage0_contract_master/risk_rule_history.csv,True,39269
+trading_calendar,/home/ljgao/ljgao_code/CTA/outputs/stage0_contract_master/trading_calendar.csv,True,2970587
+trading_sessions,/home/ljgao/ljgao_code/CTA/outputs/stage0_contract_master/trading_sessions.csv,True,4119
+roll_audit,/home/ljgao/ljgao_code/CTA/outputs/stage0_contract_master/roll_rule_audit.csv,True,66086
+data_source_registry,/home/ljgao/ljgao_code/CTA/outputs/stage0_contract_master/data_source_registry.csv,True,3776
+raw_source_audit,/home/ljgao/ljgao_code/CTA/outputs/stage0_contract_master/raw_source_audit.csv,True,1857
+universe_snapshot,/home/ljgao/ljgao_code/CTA/outputs/stage0_contract_master/universe_snapshot.json,True,2371
+roll_rule_snapshot,/home/ljgao/ljgao_code/CTA/outputs/stage0_contract_master/roll_rule_snapshot.json,True,1004
+raw_source_files,/home/ljgao/ljgao_code/CTA/outputs/stage0_contract_master/raw_source_files.json,True,1432
+manifest,/home/ljgao/ljgao_code/CTA/outputs/stage0_contract_master/stage0_contract_master_manifest.json,True,1927

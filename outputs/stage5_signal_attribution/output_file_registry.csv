@@ -1,0 +1,5 @@
+artifact,path,exists,size_bytes
+conditional_signal_performance,/home/ljgao/ljgao_code/CTA/outputs/stage5_signal_attribution/conditional_signal_performance.csv,True,118
+signal_state_tests,/home/ljgao/ljgao_code/CTA/outputs/stage5_signal_attribution/signal_state_tests.csv,True,73
+signal_decay,/home/ljgao/ljgao_code/CTA/outputs/stage5_signal_attribution/signal_decay.csv,True,36
+manifest,/home/ljgao/ljgao_code/CTA/outputs/stage5_signal_attribution/stage5_signal_attribution_manifest.json,True,537

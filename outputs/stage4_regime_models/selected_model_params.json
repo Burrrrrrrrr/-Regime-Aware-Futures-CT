@@ -1,0 +1,3312 @@
+{
+  "environment_t_hmm": [
+    {
+      "fit_end": "2018-12-31",
+      "k": 4,
+      "df": 8.0,
+      "seed": 11,
+      "transition": [
+        [
+          0.9827502155066151,
+          0.017246336233089903,
+          1.7241247584872432e-06,
+          1.724135536552047e-06
+        ],
+        [
+          0.012418705852956523,
+          0.977490341061744,
+          0.010090231275496223,
+          7.21809803204938e-07
+        ],
+        [
+          2.694911854325177e-07,
+          0.004368796069781135,
+          0.9877142030586472,
+          0.007916731380386344
+        ],
+        [
+          5.820389848997343e-07,
+          0.005843751348026946,
+          0.011257570188651943,
+          0.9828980964243361
+        ]
+      ],
+      "features": [
+        "universe.basis_proxy_zscore_median_60",
+        "universe.large_move_reversal_pressure_5",
+        "universe.low_vol_compression_ratio",
+        "universe.ma_alignment_breadth_20_120",
+        "universe.trend_breadth_120",
+        "universe.trend_breadth_20",
+        "universe.trend_breadth_60",
+        "sector.agriculture.carry_breadth_positive",
+        "sector.agriculture.trend_breadth_60",
+        "sector.black.carry_breadth_positive",
+        "sector.black.trend_breadth_60",
+        "sector.black.trend_efficiency_median_20",
+        "sector.energy_chem.carry_breadth_positive",
+        "sector.energy_chem.trend_breadth_60",
+        "sector.financial_index.carry_breadth_positive",
+        "sector.financial_index.trend_breadth_60",
+        "sector.metals.carry_breadth_positive",
+        "sector.metals.trend_breadth_60",
+        "sector.treasury.carry_breadth_positive",
+        "sector.treasury.trend_breadth_60"
+      ],
+      "label_map": {
+        "2": "S0_TrendFriendly",
+        "3": "S1_ChoppyRangeBound",
+        "1": "S2_CarryFriendly",
+        "0": "S3_LowVolCompression"
+      }
+    },
+    {
+      "fit_end": "2019-03-29",
+      "k": 4,
+      "df": 8.0,
+      "seed": 11,
+      "transition": [
+        [
+          0.9822048006758352,
+          0.01144221344961616,
+          0.006352317434030118,
+          6.684405185436575e-07
+        ],
+        [
+          0.0048403699711037475,
+          0.9885907864520963,
+          2.6996108994587645e-07,
+          0.006568573615710095
+        ],
+        [
+          1.1083000018440763e-06,
+          1.1015380107130946e-06,
+          0.9890171400299546,
+          0.010980650132032761
+        ],
+        [
+          0.005017616454400873,
+          0.007138911136917854,
+          4.988275296837844e-07,
+          0.9878429735811516
+        ]
+      ],
+      "features": [
+        "universe.basis_proxy_zscore_median_60",
+        "universe.large_move_reversal_pressure_5",
+        "universe.low_vol_compression_ratio",
+        "universe.ma_alignment_breadth_20_120",
+        "universe.trend_breadth_120",
+        "universe.trend_breadth_20",
+        "universe.trend_breadth_60",
+        "sector.agriculture.carry_breadth_positive",
+        "sector.agriculture.trend_breadth_60",
+        "sector.black.carry_breadth_positive",
+        "sector.black.trend_breadth_60",
+        "sector.black.trend_efficiency_median_20",
+        "sector.energy_chem.carry_breadth_positive",
+        "sector.energy_chem.trend_breadth_60",
+        "sector.financial_index.carry_breadth_positive",
+        "sector.financial_index.trend_breadth_60",
+        "sector.metals.carry_breadth_positive",
+        "sector.metals.trend_breadth_60",
+        "sector.treasury.carry_breadth_positive",
+        "sector.treasury.trend_breadth_60"
+      ],
+      "label_map": {
+        "1": "S0_TrendFriendly",
+        "3": "S1_ChoppyRangeBound",
+        "0": "S2_CarryFriendly",
+        "2": "S3_LowVolCompression"
+      }
+    },
+    {
+      "fit_end": "2019-06-28",
+      "k": 4,
+      "df": 8.0,
+      "seed": 11,
+      "transition": [
+        [
+          0.9626161078230433,
+          1.102498478955491e-06,
+          0.018691304428033753,
+          0.018691485250444062
+        ],
+        [
+          0.014250255160986682,
+          0.9857383121920683,
+          1.071964252099788e-05,
+          7.130044238443228e-07
+        ],
+        [
+          0.0046416498010155025,
+          0.004637380999991176,
+          0.9787106737195367,
+          0.012010295479456621
+        ],
+        [
+          0.002398402725743008,
+          0.0023978111747336847,
+          0.006214259465811257,
+          0.9889895266337121
+        ]
+      ],
+      "features": [
+        "universe.basis_proxy_zscore_median_60",
+        "universe.large_move_reversal_pressure_5",
+        "universe.low_vol_compression_ratio",
+        "universe.ma_alignment_breadth_20_120",
+        "universe.trend_breadth_120",
+        "universe.trend_breadth_20",
+        "universe.trend_breadth_60",
+        "sector.agriculture.carry_breadth_positive",
+        "sector.agriculture.trend_breadth_60",
+        "sector.black.carry_breadth_positive",
+        "sector.black.trend_breadth_60",
+        "sector.black.trend_efficiency_median_20",
+        "sector.energy_chem.carry_breadth_positive",
+        "sector.energy_chem.trend_breadth_60",
+        "sector.financial_index.carry_breadth_positive",
+        "sector.financial_index.trend_breadth_60",
+        "sector.metals.carry_breadth_positive",
+        "sector.metals.trend_breadth_60",
+        "sector.treasury.carry_breadth_positive",
+        "sector.treasury.trend_breadth_60"
+      ],
+      "label_map": {
+        "3": "S0_TrendFriendly",
+        "2": "S1_ChoppyRangeBound",
+        "1": "S2_CarryFriendly",
+        "0": "S3_LowVolCompression"
+      }
+    },
+    {
+      "fit_end": "2019-09-30",
+      "k": 4,
+      "df": 8.0,
+      "seed": 11,
+      "transition": [
+        [
+          0.9809800333721849,
+          0.012371502047027296,
+          6.708641222278736e-07,
+          0.006647793716665583
+        ],
+        [
+          0.003924236599068756,
+          0.9775725731763804,
+          0.012280496463507463,
+          0.006222693761043354
+        ],
+        [
+          0.0046159585864915574,
+          0.027023535585972158,
+          0.9683600431370735,
+          4.6269046277267945e-07
+        ],
+        [
+          1.0406023452792869e-06,
+          0.01988841826309253,
+          0.010136935616395748,
+          0.9699736055181665
+        ]
+      ],
+      "features": [
+        "universe.basis_proxy_zscore_median_60",
+        "universe.large_move_reversal_pressure_5",
+        "universe.low_vol_compression_ratio",
+        "universe.ma_alignment_breadth_20_120",
+        "universe.trend_breadth_120",
+        "universe.trend_breadth_20",
+        "universe.trend_breadth_60",
+        "sector.agriculture.carry_breadth_positive",
+        "sector.agriculture.trend_breadth_60",
+        "sector.black.carry_breadth_positive",
+        "sector.black.trend_breadth_60",
+        "sector.black.trend_efficiency_median_20",
+        "sector.energy_chem.carry_breadth_positive",
+        "sector.energy_chem.trend_breadth_60",
+        "sector.financial_index.carry_breadth_positive",
+        "sector.financial_index.trend_breadth_60",
+        "sector.metals.carry_breadth_positive",
+        "sector.metals.trend_breadth_60",
+        "sector.treasury.carry_breadth_positive",
+        "sector.treasury.trend_breadth_60"
+      ],
+      "label_map": {
+        "1": "S0_TrendFriendly",
+        "2": "S1_ChoppyRangeBound",
+        "0": "S2_CarryFriendly",
+        "3": "S3_LowVolCompression"
+      }
+    },
+    {
+      "fit_end": "2019-12-31",
+      "k": 4,
+      "df": 8.0,
+      "seed": 11,
+      "transition": [
+        [
+          0.9201022393612985,
+          0.053760443942130795,
+          0.017786159186541174,
+          0.008351157510029503
+        ],
+        [
+          0.012534728114833185,
+          0.9711823801185203,
+          6.341445705462835e-07,
+          0.01628225762207603
+        ],
+        [
+          0.021546627587173732,
+          6.87450309236515e-07,
+          0.971625383576038,
+          0.006827301386479
+        ],
+        [
+          4.578571406162766e-07,
+          0.034198664589878434,
+          0.00914328223837053,
+          0.9566575953146104
+        ]
+      ],
+      "features": [
+        "universe.basis_proxy_zscore_median_60",
+        "universe.large_move_reversal_pressure_5",
+        "universe.low_vol_compression_ratio",
+        "universe.ma_alignment_breadth_20_120",
+        "universe.trend_breadth_120",
+        "universe.trend_breadth_20",
+        "universe.trend_breadth_60",
+        "sector.agriculture.carry_breadth_positive",
+        "sector.agriculture.trend_breadth_60",
+        "sector.black.carry_breadth_positive",
+        "sector.black.trend_breadth_60",
+        "sector.black.trend_efficiency_median_20",
+        "sector.energy_chem.carry_breadth_positive",
+        "sector.energy_chem.trend_breadth_60",
+        "sector.financial_index.carry_breadth_positive",
+        "sector.financial_index.trend_breadth_60",
+        "sector.metals.carry_breadth_positive",
+        "sector.metals.trend_breadth_60",
+        "sector.treasury.carry_breadth_positive",
+        "sector.treasury.trend_breadth_60"
+      ],
+      "label_map": {
+        "1": "S0_TrendFriendly",
+        "3": "S1_ChoppyRangeBound",
+        "2": "S2_CarryFriendly",
+        "0": "S3_LowVolCompression"
+      }
+    },
+    {
+      "fit_end": "2020-03-31",
+      "k": 4,
+      "df": 8.0,
+      "seed": 11,
+      "transition": [
+        [
+          0.9788175956271363,
+          0.00706143025663934,
+          0.007094970133839976,
+          0.00702600398238444
+        ],
+        [
+          0.014066102582647528,
+          0.9859324900875787,
+          7.030449025165616e-07,
+          7.042848712487366e-07
+        ],
+        [
+          0.0016615205800070622,
+          1.913509957301294e-07,
+          0.9949291645802749,
+          0.0034091234887223356
+        ],
+        [
+          5.651335803968944e-07,
+          0.0056517952886232774,
+          0.011594127103308526,
+          0.9827535124744877
+        ]
+      ],
+      "features": [
+        "universe.basis_proxy_zscore_median_60",
+        "universe.large_move_reversal_pressure_5",
+        "universe.low_vol_compression_ratio",
+        "universe.ma_alignment_breadth_20_120",
+        "universe.trend_breadth_120",
+        "universe.trend_breadth_20",
+        "universe.trend_breadth_60",
+        "sector.agriculture.carry_breadth_positive",
+        "sector.agriculture.trend_breadth_60",
+        "sector.black.carry_breadth_positive",
+        "sector.black.trend_breadth_60",
+        "sector.black.trend_efficiency_median_20",
+        "sector.energy_chem.carry_breadth_positive",
+        "sector.energy_chem.trend_breadth_60",
+        "sector.financial_index.carry_breadth_positive",
+        "sector.financial_index.trend_breadth_60",
+        "sector.metals.carry_breadth_positive",
+        "sector.metals.trend_breadth_60",
+        "sector.treasury.carry_breadth_positive",
+        "sector.treasury.trend_breadth_60"
+      ],
+      "label_map": {
+        "2": "S0_TrendFriendly",
+        "3": "S1_ChoppyRangeBound",
+        "1": "S2_CarryFriendly",
+        "0": "S3_LowVolCompression"
+      }
+    },
+    {
+      "fit_end": "2020-06-30",
+      "k": 4,
+      "df": 8.0,
+      "seed": 11,
+      "transition": [
+        [
+          0.9838268589198964,
+          0.00268318819638227,
+          0.006749266294655019,
+          0.006740686589066396
+        ],
+        [
+          0.0052496863326237115,
+          0.9591340082442704,
+          0.025562722522509858,
+          0.010053582900595739
+        ],
+        [
+          0.011855245429162647,
+          0.08651771894225385,
+          0.9016264433420146,
+          5.922865690542157e-07
+        ],
+        [
+          8.091307837339371e-07,
+          0.05097749474697377,
+          0.00802743972292881,
+          0.9409942563993138
+        ]
+      ],
+      "features": [
+        "universe.basis_proxy_zscore_median_60",
+        "universe.large_move_reversal_pressure_5",
+        "universe.low_vol_compression_ratio",
+        "universe.ma_alignment_breadth_20_120",
+        "universe.trend_breadth_120",
+        "universe.trend_breadth_20",
+        "universe.trend_breadth_60",
+        "sector.agriculture.carry_breadth_positive",
+        "sector.agriculture.trend_breadth_60",
+        "sector.black.carry_breadth_positive",
+        "sector.black.trend_breadth_60",
+        "sector.black.trend_efficiency_median_20",
+        "sector.energy_chem.carry_breadth_positive",
+        "sector.energy_chem.trend_breadth_60",
+        "sector.financial_index.carry_breadth_positive",
+        "sector.financial_index.trend_breadth_60",
+        "sector.metals.carry_breadth_positive",
+        "sector.metals.trend_breadth_60",
+        "sector.treasury.carry_breadth_positive",
+        "sector.treasury.trend_breadth_60"
+      ],
+      "label_map": {
+        "2": "S0_TrendFriendly",
+        "0": "S1_ChoppyRangeBound",
+        "1": "S2_CarryFriendly",
+        "3": "S3_LowVolCompression"
+      }
+    },
+    {
+      "fit_end": "2020-09-30",
+      "k": 4,
+      "df": 8.0,
+      "seed": 11,
+      "transition": [
+        [
+          0.9763703626284648,
+          0.006382029895231281,
+          0.006305233040084057,
+          0.010942374436220058
+        ],
+        [
+          2.1403520334964804e-05,
+          0.938963925111715,
+          0.05140486278205855,
+          0.009609808585891283
+        ],
+        [
+          0.006540997233043565,
+          0.007161503812586049,
+          0.962827899950688,
+          0.023469599003682378
+        ],
+        [
+          0.021070058506840874,
+          6.141553691887202e-07,
+          0.09374574639788483,
+          0.885183580939905
+        ]
+      ],
+      "features": [
+        "universe.basis_proxy_zscore_median_60",
+        "universe.large_move_reversal_pressure_5",
+        "universe.low_vol_compression_ratio",
+        "universe.ma_alignment_breadth_20_120",
+        "universe.trend_breadth_120",
+        "universe.trend_breadth_20",
+        "universe.trend_breadth_60",
+        "sector.agriculture.carry_breadth_positive",
+        "sector.agriculture.trend_breadth_60",
+        "sector.black.carry_breadth_positive",
+        "sector.black.trend_breadth_60",
+        "sector.black.trend_efficiency_median_20",
+        "sector.energy_chem.carry_breadth_positive",
+        "sector.energy_chem.trend_breadth_60",
+        "sector.financial_index.carry_breadth_positive",
+        "sector.financial_index.trend_breadth_60",
+        "sector.metals.carry_breadth_positive",
+        "sector.metals.trend_breadth_60",
+        "sector.treasury.carry_breadth_positive",
+        "sector.treasury.trend_breadth_60"
+      ],
+      "label_map": {
+        "3": "S0_TrendFriendly",
+        "0": "S1_ChoppyRangeBound",
+        "2": "S2_CarryFriendly",
+        "1": "S3_LowVolCompression"
+      }
+    },
+    {
+      "fit_end": "2020-12-31",
+      "k": 4,
+      "df": 8.0,
+      "seed": 11,
+      "transition": [
+        [
+          0.7767466745234811,
+          1.0087577400396496e-06,
+          0.20315590465904457,
+          0.020096412059734215
+        ],
+        [
+          0.007950071004021335,
+          0.9680391114530482,
+          0.02401001916890824,
+          7.983740222294042e-07
+        ],
+        [
+          0.026922393193747722,
+          0.002823655172962119,
+          0.9646416235414794,
+          0.005612328091810783
+        ],
+        [
+          0.006500662359492478,
+          0.006498763004454541,
+          0.006529162677175953,
+          0.980471411958877
+        ]
+      ],
+      "features": [
+        "universe.basis_proxy_zscore_median_60",
+        "universe.large_move_reversal_pressure_5",
+        "universe.low_vol_compression_ratio",
+        "universe.ma_alignment_breadth_20_120",
+        "universe.trend_breadth_120",
+        "universe.trend_breadth_20",
+        "universe.trend_breadth_60",
+        "sector.agriculture.carry_breadth_positive",
+        "sector.agriculture.trend_breadth_60",
+        "sector.black.carry_breadth_positive",
+        "sector.black.trend_breadth_60",
+        "sector.black.trend_efficiency_median_20",
+        "sector.energy_chem.carry_breadth_positive",
+        "sector.energy_chem.trend_breadth_60",
+        "sector.financial_index.carry_breadth_positive",
+        "sector.financial_index.trend_breadth_60",
+        "sector.metals.carry_breadth_positive",
+        "sector.metals.trend_breadth_60",
+        "sector.treasury.carry_breadth_positive",
+        "sector.treasury.trend_breadth_60"
+      ],
+      "label_map": {
+        "0": "S0_TrendFriendly",
+        "3": "S1_ChoppyRangeBound",
+        "2": "S2_CarryFriendly",
+        "1": "S3_LowVolCompression"
+      }
+    },
+    {
+      "fit_end": "2021-03-31",
+      "k": 4,
+      "df": 8.0,
+      "seed": 11,
+      "transition": [
+        [
+          0.9680783073528124,
+          0.023969154357663287,
+          0.007951739481230005,
+          7.988082942956439e-07
+        ],
+        [
+          0.002605683230369566,
+          0.9655470723852921,
+          0.026497457033620612,
+          0.005349787350717693
+        ],
+        [
+          1.0016089683634563e-06,
+          0.21363512034557885,
+          0.766421894668962,
+          0.01994198337649063
+        ],
+        [
+          0.006502475737834098,
+          0.0069151662304207506,
+          0.00650408976243456,
+          0.9800782682693107
+        ]
+      ],
+      "features": [
+        "universe.basis_proxy_zscore_median_60",
+        "universe.large_move_reversal_pressure_5",
+        "universe.low_vol_compression_ratio",
+        "universe.ma_alignment_breadth_20_120",
+        "universe.trend_breadth_120",
+        "universe.trend_breadth_20",
+        "universe.trend_breadth_60",
+        "sector.agriculture.carry_breadth_positive",
+        "sector.agriculture.trend_breadth_60",
+        "sector.black.carry_breadth_positive",
+        "sector.black.trend_breadth_60",
+        "sector.black.trend_efficiency_median_20",
+        "sector.energy_chem.carry_breadth_positive",
+        "sector.energy_chem.trend_breadth_60",
+        "sector.financial_index.carry_breadth_positive",
+        "sector.financial_index.trend_breadth_60",
+        "sector.metals.carry_breadth_positive",
+        "sector.metals.trend_breadth_60",
+        "sector.treasury.carry_breadth_positive",
+        "sector.treasury.trend_breadth_60"
+      ],
+      "label_map": {
+        "2": "S0_TrendFriendly",
+        "3": "S1_ChoppyRangeBound",
+        "1": "S2_CarryFriendly",
+        "0": "S3_LowVolCompression"
+      }
+    },
+    {
+      "fit_end": "2021-06-30",
+      "k": 4,
+      "df": 8.0,
+      "seed": 11,
+      "transition": [
+        [
+          0.6579928879315918,
+          0.28683144330978394,
+          0.004255300357463861,
+          0.05092036840116025
+        ],
+        [
+          0.10482354262401354,
+          0.8652454737464013,
+          0.00023726456497609696,
+          0.02969371906460908
+        ],
+        [
+          0.009611321045479371,
+          0.009489546083356403,
+          0.571734139165758,
+          0.4091649937054062
+        ],
+        [
+          0.0338879184200128,
+          0.044391234245833654,
+          0.11344812087012124,
+          0.8082727264640323
+        ]
+      ],
+      "features": [
+        "universe.basis_proxy_zscore_median_60",
+        "universe.large_move_reversal_pressure_5",
+        "universe.low_vol_compression_ratio",
+        "universe.ma_alignment_breadth_20_120",
+        "universe.trend_breadth_120",
+        "universe.trend_breadth_20",
+        "universe.trend_breadth_60",
+        "sector.agriculture.carry_breadth_positive",
+        "sector.agriculture.trend_breadth_60",
+        "sector.black.carry_breadth_positive",
+        "sector.black.trend_breadth_60",
+        "sector.black.trend_efficiency_median_20",
+        "sector.energy_chem.carry_breadth_positive",
+        "sector.energy_chem.trend_breadth_60",
+        "sector.financial_index.carry_breadth_positive",
+        "sector.financial_index.trend_breadth_60",
+        "sector.metals.carry_breadth_positive",
+        "sector.metals.trend_breadth_60",
+        "sector.treasury.carry_breadth_positive",
+        "sector.treasury.trend_breadth_60"
+      ],
+      "label_map": {
+        "1": "S0_TrendFriendly",
+        "0": "S1_ChoppyRangeBound",
+        "3": "S2_CarryFriendly",
+        "2": "S3_LowVolCompression"
+      }
+    },
+    {
+      "fit_end": "2021-09-30",
+      "k": 4,
+      "df": 8.0,
+      "seed": 11,
+      "transition": [
+        [
+          0.5652803087434387,
+          0.030060638863836683,
+          0.009310635080908377,
+          0.39534841731181625
+        ],
+        [
+          0.0090858019000015,
+          0.6452236540974207,
+          0.294025783296273,
+          0.05166476070630489
+        ],
+        [
+          0.002500522251706944,
+          0.10119651828693141,
+          0.8674370607365836,
+          0.028865898724778054
+        ],
+        [
+          0.11002933812292197,
+          0.03526563258191257,
+          0.04827134319924131,
+          0.8064336860959241
+        ]
+      ],
+      "features": [
+        "universe.basis_proxy_zscore_median_60",
+        "universe.large_move_reversal_pressure_5",
+        "universe.low_vol_compression_ratio",
+        "universe.ma_alignment_breadth_20_120",
+        "universe.trend_breadth_120",
+        "universe.trend_breadth_20",
+        "universe.trend_breadth_60",
+        "sector.agriculture.carry_breadth_positive",
+        "sector.agriculture.trend_breadth_60",
+        "sector.black.carry_breadth_positive",
+        "sector.black.trend_breadth_60",
+        "sector.black.trend_efficiency_median_20",
+        "sector.energy_chem.carry_breadth_positive",
+        "sector.energy_chem.trend_breadth_60",
+        "sector.financial_index.carry_breadth_positive",
+        "sector.financial_index.trend_breadth_60",
+        "sector.metals.carry_breadth_positive",
+        "sector.metals.trend_breadth_60",
+        "sector.treasury.carry_breadth_positive",
+        "sector.treasury.trend_breadth_60"
+      ],
+      "label_map": {
+        "2": "S0_TrendFriendly",
+        "1": "S1_ChoppyRangeBound",
+        "3": "S2_CarryFriendly",
+        "0": "S3_LowVolCompression"
+      }
+    },
+    {
+      "fit_end": "2021-12-31",
+      "k": 4,
+      "df": 8.0,
+      "seed": 11,
+      "transition": [
+        [
+          0.8846460541677923,
+          0.001228847745913369,
+          0.10309707629117684,
+          0.011028021795117486
+        ],
+        [
+          0.018958604271432988,
+          0.5622190782876262,
+          0.03368500325981543,
+          0.38513731418112535
+        ],
+        [
+          0.3447014725641246,
+          0.010482184470549561,
+          0.6407618807357403,
+          0.004054462229585589
+        ],
+        [
+          0.02570795664309298,
+          0.13666526696597814,
+          3.1924808933552114e-07,
+          0.8376264571428396
+        ]
+      ],
+      "features": [
+        "universe.basis_proxy_zscore_median_60",
+        "universe.large_move_reversal_pressure_5",
+        "universe.low_vol_compression_ratio",
+        "universe.ma_alignment_breadth_20_120",
+        "universe.trend_breadth_120",
+        "universe.trend_breadth_20",
+        "universe.trend_breadth_60",
+        "sector.agriculture.carry_breadth_positive",
+        "sector.agriculture.trend_breadth_60",
+        "sector.black.carry_breadth_positive",
+        "sector.black.trend_breadth_60",
+        "sector.black.trend_efficiency_median_20",
+        "sector.energy_chem.carry_breadth_positive",
+        "sector.energy_chem.trend_breadth_60",
+        "sector.financial_index.carry_breadth_positive",
+        "sector.financial_index.trend_breadth_60",
+        "sector.metals.carry_breadth_positive",
+        "sector.metals.trend_breadth_60",
+        "sector.treasury.carry_breadth_positive",
+        "sector.treasury.trend_breadth_60"
+      ],
+      "label_map": {
+        "0": "S0_TrendFriendly",
+        "2": "S1_ChoppyRangeBound",
+        "3": "S2_CarryFriendly",
+        "1": "S3_LowVolCompression"
+      }
+    },
+    {
+      "fit_end": "2022-03-31",
+      "k": 4,
+      "df": 8.0,
+      "seed": 11,
+      "transition": [
+        [
+          0.6358218343501448,
+          0.004016405521899727,
+          0.010071191751365964,
+          0.3500905683765895
+        ],
+        [
+          3.111002985363898e-07,
+          0.8378334526325218,
+          0.1330947483003075,
+          0.029071487966872114
+        ],
+        [
+          0.03288812034337324,
+          0.3848375700927184,
+          0.5633155399747511,
+          0.01895876958915715
+        ],
+        [
+          0.09976805958787617,
+          0.011928103609891577,
+          0.001160164318511191,
+          0.8871436724837211
+        ]
+      ],
+      "features": [
+        "universe.basis_proxy_zscore_median_60",
+        "universe.large_move_reversal_pressure_5",
+        "universe.low_vol_compression_ratio",
+        "universe.ma_alignment_breadth_20_120",
+        "universe.trend_breadth_120",
+        "universe.trend_breadth_20",
+        "universe.trend_breadth_60",
+        "sector.agriculture.carry_breadth_positive",
+        "sector.agriculture.trend_breadth_60",
+        "sector.black.carry_breadth_positive",
+        "sector.black.trend_breadth_60",
+        "sector.black.trend_efficiency_median_20",
+        "sector.energy_chem.carry_breadth_positive",
+        "sector.energy_chem.trend_breadth_60",
+        "sector.financial_index.carry_breadth_positive",
+        "sector.financial_index.trend_breadth_60",
+        "sector.metals.carry_breadth_positive",
+        "sector.metals.trend_breadth_60",
+        "sector.treasury.carry_breadth_positive",
+        "sector.treasury.trend_breadth_60"
+      ],
+      "label_map": {
+        "3": "S0_TrendFriendly",
+        "0": "S1_ChoppyRangeBound",
+        "1": "S2_CarryFriendly",
+        "2": "S3_LowVolCompression"
+      }
+    },
+    {
+      "fit_end": "2022-06-30",
+      "k": 4,
+      "df": 8.0,
+      "seed": 11,
+      "transition": [
+        [
+          0.8418479967148251,
+          0.13235957197113668,
+          3.1151786191420694e-07,
+          0.025792119796176256
+        ],
+        [
+          0.3833607742106588,
+          0.5502664588825802,
+          0.047541776955584585,
+          0.018830989951176547
+        ],
+        [
+          0.003860290930643061,
+          0.015699664867629064,
+          0.6382614017385813,
+          0.3421786424631466
+        ],
+        [
+          0.010219435643147954,
+          0.001104607608390615,
+          0.09812148809853762,
+          0.8905544686499238
+        ]
+      ],
+      "features": [
+        "universe.basis_proxy_zscore_median_60",
+        "universe.large_move_reversal_pressure_5",
+        "universe.low_vol_compression_ratio",
+        "universe.ma_alignment_breadth_20_120",
+        "universe.trend_breadth_120",
+        "universe.trend_breadth_20",
+        "universe.trend_breadth_60",
+        "sector.agriculture.carry_breadth_positive",
+        "sector.agriculture.trend_breadth_60",
+        "sector.black.carry_breadth_positive",
+        "sector.black.trend_breadth_60",
+        "sector.black.trend_efficiency_median_20",
+        "sector.energy_chem.carry_breadth_positive",
+        "sector.energy_chem.trend_breadth_60",
+        "sector.financial_index.carry_breadth_positive",
+        "sector.financial_index.trend_breadth_60",
+        "sector.metals.carry_breadth_positive",
+        "sector.metals.trend_breadth_60",
+        "sector.treasury.carry_breadth_positive",
+        "sector.treasury.trend_breadth_60"
+      ],
+      "label_map": {
+        "3": "S0_TrendFriendly",
+        "2": "S1_ChoppyRangeBound",
+        "0": "S2_CarryFriendly",
+        "1": "S3_LowVolCompression"
+      }
+    },
+    {
+      "fit_end": "2022-09-30",
+      "k": 4,
+      "df": 8.0,
+      "seed": 11,
+      "transition": [
+        [
+          0.8899059685484013,
+          0.0040764946149881975,
+          0.10091829998115287,
+          0.005099236855457576
+        ],
+        [
+          0.012036890674478263,
+          0.9026682982587655,
+          0.03387626614477102,
+          0.051418544921985124
+        ],
+        [
+          0.3096990902173971,
+          0.029368204993093134,
+          0.6287176629616394,
+          0.03221504182787023
+        ],
+        [
+          0.015936902292804124,
+          0.06534180117696695,
+          0.022001122537091425,
+          0.8967201739931374
+        ]
+      ],
+      "features": [
+        "universe.basis_proxy_zscore_median_60",
+        "universe.large_move_reversal_pressure_5",
+        "universe.low_vol_compression_ratio",
+        "universe.ma_alignment_breadth_20_120",
+        "universe.trend_breadth_120",
+        "universe.trend_breadth_20",
+        "universe.trend_breadth_60",
+        "sector.agriculture.carry_breadth_positive",
+        "sector.agriculture.trend_breadth_60",
+        "sector.black.carry_breadth_positive",
+        "sector.black.trend_breadth_60",
+        "sector.black.trend_efficiency_median_20",
+        "sector.energy_chem.carry_breadth_positive",
+        "sector.energy_chem.trend_breadth_60",
+        "sector.financial_index.carry_breadth_positive",
+        "sector.financial_index.trend_breadth_60",
+        "sector.metals.carry_breadth_positive",
+        "sector.metals.trend_breadth_60",
+        "sector.treasury.carry_breadth_positive",
+        "sector.treasury.trend_breadth_60"
+      ],
+      "label_map": {
+        "0": "S0_TrendFriendly",
+        "2": "S1_ChoppyRangeBound",
+        "3": "S2_CarryFriendly",
+        "1": "S3_LowVolCompression"
+      }
+    },
+    {
+      "fit_end": "2022-12-30",
+      "k": 4,
+      "df": 8.0,
+      "seed": 11,
+      "transition": [
+        [
+          0.9044440635115373,
+          0.01730101168703701,
+          0.0319876250848397,
+          0.046267299716586024
+        ],
+        [
+          0.006225116352820118,
+          0.8882429583500682,
+          0.10178182440992235,
+          0.0037501008871893182
+        ],
+        [
+          0.032431961454106616,
+          0.3104973321561961,
+          0.6188106938473616,
+          0.038260012542335534
+        ],
+        [
+          0.053502233940402336,
+          0.014772856025974536,
+          0.030151628173904595,
+          0.9015732818597184
+        ]
+      ],
+      "features": [
+        "universe.basis_proxy_zscore_median_60",
+        "universe.large_move_reversal_pressure_5",
+        "universe.low_vol_compression_ratio",
+        "universe.ma_alignment_breadth_20_120",
+        "universe.trend_breadth_120",
+        "universe.trend_breadth_20",
+        "universe.trend_breadth_60",
+        "sector.agriculture.carry_breadth_positive",
+        "sector.agriculture.trend_breadth_60",
+        "sector.black.carry_breadth_positive",
+        "sector.black.trend_breadth_60",
+        "sector.black.trend_efficiency_median_20",
+        "sector.energy_chem.carry_breadth_positive",
+        "sector.energy_chem.trend_breadth_60",
+        "sector.financial_index.carry_breadth_positive",
+        "sector.financial_index.trend_breadth_60",
+        "sector.metals.carry_breadth_positive",
+        "sector.metals.trend_breadth_60",
+        "sector.treasury.carry_breadth_positive",
+        "sector.treasury.trend_breadth_60"
+      ],
+      "label_map": {
+        "1": "S0_TrendFriendly",
+        "2": "S1_ChoppyRangeBound",
+        "3": "S2_CarryFriendly",
+        "0": "S3_LowVolCompression"
+      }
+    },
+    {
+      "fit_end": "2023-03-31",
+      "k": 4,
+      "df": 8.0,
+      "seed": 11,
+      "transition": [
+        [
+          0.8931964700471143,
+          0.09739360869343631,
+          0.0038226176603563147,
+          0.005587303599092985
+        ],
+        [
+          0.316192159129381,
+          0.6166237178572898,
+          0.034061932080054674,
+          0.03312219093327463
+        ],
+        [
+          0.015636162915394484,
+          0.02730434700353633,
+          0.9061565134700961,
+          0.05090297661097299
+        ],
+        [
+          0.016646318043123092,
+          0.03169595077084667,
+          0.04363822824522456,
+          0.9080195029408057
+        ]
+      ],
+      "features": [
+        "universe.basis_proxy_zscore_median_60",
+        "universe.large_move_reversal_pressure_5",
+        "universe.low_vol_compression_ratio",
+        "universe.ma_alignment_breadth_20_120",
+        "universe.trend_breadth_120",
+        "universe.trend_breadth_20",
+        "universe.trend_breadth_60",
+        "sector.agriculture.carry_breadth_positive",
+        "sector.agriculture.trend_breadth_60",
+        "sector.black.carry_breadth_positive",
+        "sector.black.trend_breadth_60",
+        "sector.black.trend_efficiency_median_20",
+        "sector.energy_chem.carry_breadth_positive",
+        "sector.energy_chem.trend_breadth_60",
+        "sector.financial_index.carry_breadth_positive",
+        "sector.financial_index.trend_breadth_60",
+        "sector.metals.carry_breadth_positive",
+        "sector.metals.trend_breadth_60",
+        "sector.treasury.carry_breadth_positive",
+        "sector.treasury.trend_breadth_60"
+      ],
+      "label_map": {
+        "0": "S0_TrendFriendly",
+        "1": "S1_ChoppyRangeBound",
+        "2": "S2_CarryFriendly",
+        "3": "S3_LowVolCompression"
+      }
+    },
+    {
+      "fit_end": "2023-06-30",
+      "k": 4,
+      "df": 8.0,
+      "seed": 11,
+      "transition": [
+        [
+          0.905432472274404,
+          0.013813402166983103,
+          0.050853852049683,
+          0.029900273508929733
+        ],
+        [
+          0.0035554061277306456,
+          0.8990385044683217,
+          0.006469068677081257,
+          0.09093702072686637
+        ],
+        [
+          0.04379260364025745,
+          0.02036437423265951,
+          0.9041565191871683,
+          0.031686502939914686
+        ],
+        [
+          0.03568047653685458,
+          0.31481388236294056,
+          0.03289242432460937,
+          0.6166132167755956
+        ]
+      ],
+      "features": [
+        "universe.basis_proxy_zscore_median_60",
+        "universe.large_move_reversal_pressure_5",
+        "universe.low_vol_compression_ratio",
+        "universe.ma_alignment_breadth_20_120",
+        "universe.trend_breadth_120",
+        "universe.trend_breadth_20",
+        "universe.trend_breadth_60",
+        "sector.agriculture.carry_breadth_positive",
+        "sector.agriculture.trend_breadth_60",
+        "sector.black.carry_breadth_positive",
+        "sector.black.trend_breadth_60",
+        "sector.black.trend_efficiency_median_20",
+        "sector.energy_chem.carry_breadth_positive",
+        "sector.energy_chem.trend_breadth_60",
+        "sector.financial_index.carry_breadth_positive",
+        "sector.financial_index.trend_breadth_60",
+        "sector.metals.carry_breadth_positive",
+        "sector.metals.trend_breadth_60",
+        "sector.treasury.carry_breadth_positive",
+        "sector.treasury.trend_breadth_60"
+      ],
+      "label_map": {
+        "1": "S0_TrendFriendly",
+        "3": "S1_ChoppyRangeBound",
+        "0": "S2_CarryFriendly",
+        "2": "S3_LowVolCompression"
+      }
+    },
+    {
+      "fit_end": "2023-09-28",
+      "k": 4,
+      "df": 8.0,
+      "seed": 11,
+      "transition": [
+        [
+          0.9369071588891593,
+          0.006933697863555719,
+          0.01072565680966503,
+          0.04543348643761974
+        ],
+        [
+          0.006970916896619797,
+          0.6599664735871761,
+          0.3019145970927944,
+          0.031148012423409817
+        ],
+        [
+          0.0022892414304580668,
+          0.09528234328138808,
+          0.8988734383623428,
+          0.0035549769258110438
+        ],
+        [
+          0.05258002922512648,
+          0.028193462211294023,
+          0.01464158692270851,
+          0.9045849216408709
+        ]
+      ],
+      "features": [
+        "universe.basis_proxy_zscore_median_60",
+        "universe.large_move_reversal_pressure_5",
+        "universe.low_vol_compression_ratio",
+        "universe.ma_alignment_breadth_20_120",
+        "universe.trend_breadth_120",
+        "universe.trend_breadth_20",
+        "universe.trend_breadth_60",
+        "sector.agriculture.carry_breadth_positive",
+        "sector.agriculture.trend_breadth_60",
+        "sector.black.carry_breadth_positive",
+        "sector.black.trend_breadth_60",
+        "sector.black.trend_efficiency_median_20",
+        "sector.energy_chem.carry_breadth_positive",
+        "sector.energy_chem.trend_breadth_60",
+        "sector.financial_index.carry_breadth_positive",
+        "sector.financial_index.trend_breadth_60",
+        "sector.metals.carry_breadth_positive",
+        "sector.metals.trend_breadth_60",
+        "sector.treasury.carry_breadth_positive",
+        "sector.treasury.trend_breadth_60"
+      ],
+      "label_map": {
+        "2": "S0_TrendFriendly",
+        "1": "S1_ChoppyRangeBound",
+        "3": "S2_CarryFriendly",
+        "0": "S3_LowVolCompression"
+      }
+    },
+    {
+      "fit_end": "2023-12-29",
+      "k": 4,
+      "df": 8.0,
+      "seed": 11,
+      "transition": [
+        [
+          0.9295138732682068,
+          0.006925125365782814,
+          0.006504027151644285,
+          0.05705697421436613
+        ],
+        [
+          0.006632523645857965,
+          0.6601679572979381,
+          0.3026720911302809,
+          0.03052742792592312
+        ],
+        [
+          1.227413910493205e-07,
+          0.09525150887964315,
+          0.8981168383374023,
+          0.006631530041563641
+        ],
+        [
+          0.05924387037363117,
+          0.025623651354234472,
+          0.015588334658288664,
+          0.8995441436138457
+        ]
+      ],
+      "features": [
+        "universe.basis_proxy_zscore_median_60",
+        "universe.large_move_reversal_pressure_5",
+        "universe.low_vol_compression_ratio",
+        "universe.ma_alignment_breadth_20_120",
+        "universe.trend_breadth_120",
+        "universe.trend_breadth_20",
+        "universe.trend_breadth_60",
+        "sector.agriculture.carry_breadth_positive",
+        "sector.agriculture.trend_breadth_60",
+        "sector.black.carry_breadth_positive",
+        "sector.black.trend_breadth_60",
+        "sector.black.trend_efficiency_median_20",
+        "sector.energy_chem.carry_breadth_positive",
+        "sector.energy_chem.trend_breadth_60",
+        "sector.financial_index.carry_breadth_positive",
+        "sector.financial_index.trend_breadth_60",
+        "sector.metals.carry_breadth_positive",
+        "sector.metals.trend_breadth_60",
+        "sector.treasury.carry_breadth_positive",
+        "sector.treasury.trend_breadth_60"
+      ],
+      "label_map": {
+        "2": "S0_TrendFriendly",
+        "1": "S1_ChoppyRangeBound",
+        "3": "S2_CarryFriendly",
+        "0": "S3_LowVolCompression"
+      }
+    },
+    {
+      "fit_end": "2024-03-29",
+      "k": 4,
+      "df": 8.0,
+      "seed": 11,
+      "transition": [
+        [
+          0.9014207822706586,
+          8.514154197770643e-08,
+          0.0882923129235106,
+          0.010286819664288783
+        ],
+        [
+          0.012567670116338501,
+          0.5971454709383969,
+          0.007306253952633462,
+          0.3829806049926312
+        ],
+        [
+          0.33153764093158955,
+          0.0031689678901120973,
+          0.663116229928585,
+          0.0021771612497133047
+        ],
+        [
+          0.026820620553063924,
+          0.14440438088420465,
+          2.6285999370485597e-07,
+          0.8287747357027377
+        ]
+      ],
+      "features": [
+        "universe.basis_proxy_zscore_median_60",
+        "universe.large_move_reversal_pressure_5",
+        "universe.low_vol_compression_ratio",
+        "universe.ma_alignment_breadth_20_120",
+        "universe.trend_breadth_120",
+        "universe.trend_breadth_20",
+        "universe.trend_breadth_60",
+        "sector.agriculture.carry_breadth_positive",
+        "sector.agriculture.trend_breadth_60",
+        "sector.black.carry_breadth_positive",
+        "sector.black.trend_breadth_60",
+        "sector.black.trend_efficiency_median_20",
+        "sector.energy_chem.carry_breadth_positive",
+        "sector.energy_chem.trend_breadth_60",
+        "sector.financial_index.carry_breadth_positive",
+        "sector.financial_index.trend_breadth_60",
+        "sector.metals.carry_breadth_positive",
+        "sector.metals.trend_breadth_60",
+        "sector.treasury.carry_breadth_positive",
+        "sector.treasury.trend_breadth_60"
+      ],
+      "label_map": {
+        "2": "S0_TrendFriendly",
+        "3": "S1_ChoppyRangeBound",
+        "0": "S2_CarryFriendly",
+        "1": "S3_LowVolCompression"
+      }
+    },
+    {
+      "fit_end": "2024-06-28",
+      "k": 4,
+      "df": 8.0,
+      "seed": 11,
+      "transition": [
+        [
+          0.6874527243913134,
+          0.005899465433377849,
+          0.3046715356887337,
+          0.00197627448657513
+        ],
+        [
+          0.025958985945768117,
+          0.6009547427582748,
+          0.011341806170675895,
+          0.36174446512528113
+        ],
+        [
+          0.08807337685473542,
+          0.0008557438677000561,
+          0.8995761660779202,
+          0.011494713199644237
+        ],
+        [
+          2.578909468074808e-07,
+          0.15220853168935697,
+          0.030090808131739977,
+          0.8177004022879562
+        ]
+      ],
+      "features": [
+        "universe.basis_proxy_zscore_median_60",
+        "universe.large_move_reversal_pressure_5",
+        "universe.low_vol_compression_ratio",
+        "universe.ma_alignment_breadth_20_120",
+        "universe.trend_breadth_120",
+        "universe.trend_breadth_20",
+        "universe.trend_breadth_60",
+        "sector.agriculture.carry_breadth_positive",
+        "sector.agriculture.trend_breadth_60",
+        "sector.black.carry_breadth_positive",
+        "sector.black.trend_breadth_60",
+        "sector.black.trend_efficiency_median_20",
+        "sector.energy_chem.carry_breadth_positive",
+        "sector.energy_chem.trend_breadth_60",
+        "sector.financial_index.carry_breadth_positive",
+        "sector.financial_index.trend_breadth_60",
+        "sector.metals.carry_breadth_positive",
+        "sector.metals.trend_breadth_60",
+        "sector.treasury.carry_breadth_positive",
+        "sector.treasury.trend_breadth_60"
+      ],
+      "label_map": {
+        "2": "S0_TrendFriendly",
+        "0": "S1_ChoppyRangeBound",
+        "3": "S2_CarryFriendly",
+        "1": "S3_LowVolCompression"
+      }
+    },
+    {
+      "fit_end": "2024-09-30",
+      "k": 4,
+      "df": 8.0,
+      "seed": 11,
+      "transition": [
+        [
+          0.9794731742633873,
+          4.08719246238486e-07,
+          4.0270790312146913e-07,
+          0.020526014309463252
+        ],
+        [
+          0.005692533260850251,
+          0.9797802048580468,
+          0.0028710853743449164,
+          0.011656176506757964
+        ],
+        [
+          5.089928634101744e-07,
+          0.005097787181440109,
+          0.9694059045887035,
+          0.025495799236993067
+        ],
+        [
+          0.002926527665232169,
+          0.004486620253901319,
+          0.003685643995999834,
+          0.9889012080848667
+        ]
+      ],
+      "features": [
+        "universe.basis_proxy_zscore_median_60",
+        "universe.large_move_reversal_pressure_5",
+        "universe.low_vol_compression_ratio",
+        "universe.ma_alignment_breadth_20_120",
+        "universe.trend_breadth_120",
+        "universe.trend_breadth_20",
+        "universe.trend_breadth_60",
+        "sector.agriculture.carry_breadth_positive",
+        "sector.agriculture.trend_breadth_60",
+        "sector.black.carry_breadth_positive",
+        "sector.black.trend_breadth_60",
+        "sector.black.trend_efficiency_median_20",
+        "sector.energy_chem.carry_breadth_positive",
+        "sector.energy_chem.trend_breadth_60",
+        "sector.financial_index.carry_breadth_positive",
+        "sector.financial_index.trend_breadth_60",
+        "sector.metals.carry_breadth_positive",
+        "sector.metals.trend_breadth_60",
+        "sector.treasury.carry_breadth_positive",
+        "sector.treasury.trend_breadth_60"
+      ],
+      "label_map": {
+        "3": "S0_TrendFriendly",
+        "2": "S1_ChoppyRangeBound",
+        "0": "S2_CarryFriendly",
+        "1": "S3_LowVolCompression"
+      }
+    },
+    {
+      "fit_end": "2024-12-31",
+      "k": 4,
+      "df": 8.0,
+      "seed": 11,
+      "transition": [
+        [
+          0.9918499130861955,
+          0.0034265869835574834,
+          0.0032710754398585003,
+          0.001452424490388435
+        ],
+        [
+          0.008711226216074503,
+          0.9845556972964865,
+          0.0032239525037691934,
+          0.003509123983669634
+        ],
+        [
+          0.020148923527594176,
+          3.119359559010138e-07,
+          0.9798504519401074,
+          3.1259634259832644e-07
+        ],
+        [
+          0.0049022344001676006,
+          0.00046231792619625295,
+          0.00978285141332241,
+          0.9848525962603137
+        ]
+      ],
+      "features": [
+        "universe.basis_proxy_zscore_median_60",
+        "universe.large_move_reversal_pressure_5",
+        "universe.low_vol_compression_ratio",
+        "universe.ma_alignment_breadth_20_120",
+        "universe.trend_breadth_120",
+        "universe.trend_breadth_20",
+        "universe.trend_breadth_60",
+        "sector.agriculture.carry_breadth_positive",
+        "sector.agriculture.trend_breadth_60",
+        "sector.black.carry_breadth_positive",
+        "sector.black.trend_breadth_60",
+        "sector.black.trend_efficiency_median_20",
+        "sector.energy_chem.carry_breadth_positive",
+        "sector.energy_chem.trend_breadth_60",
+        "sector.financial_index.carry_breadth_positive",
+        "sector.financial_index.trend_breadth_60",
+        "sector.metals.carry_breadth_positive",
+        "sector.metals.trend_breadth_60",
+        "sector.treasury.carry_breadth_positive",
+        "sector.treasury.trend_breadth_60"
+      ],
+      "label_map": {
+        "0": "S0_TrendFriendly",
+        "3": "S1_ChoppyRangeBound",
+        "2": "S2_CarryFriendly",
+        "1": "S3_LowVolCompression"
+      }
+    },
+    {
+      "fit_end": "2025-03-31",
+      "k": 4,
+      "df": 8.0,
+      "seed": 11,
+      "transition": [
+        [
+          0.9829682575170497,
+          5.317702262304988e-07,
+          0.004921805898936099,
+          0.012109404813787954
+        ],
+        [
+          0.0044114719956142075,
+          0.9778904966034186,
+          0.01359856238687542,
+          0.004099469014091702
+        ],
+        [
+          0.0007594744596595914,
+          0.002272693212236821,
+          0.9872476808945667,
+          0.009720151433536812
+        ],
+        [
+          0.0029384053484534075,
+          0.003849331688639675,
+          0.022525587229518928,
+          0.970686675733388
+        ]
+      ],
+      "features": [
+        "universe.basis_proxy_zscore_median_60",
+        "universe.large_move_reversal_pressure_5",
+        "universe.low_vol_compression_ratio",
+        "universe.ma_alignment_breadth_20_120",
+        "universe.trend_breadth_120",
+        "universe.trend_breadth_20",
+        "universe.trend_breadth_60",
+        "sector.agriculture.carry_breadth_positive",
+        "sector.agriculture.trend_breadth_60",
+        "sector.black.carry_breadth_positive",
+        "sector.black.trend_breadth_60",
+        "sector.black.trend_efficiency_median_20",
+        "sector.energy_chem.carry_breadth_positive",
+        "sector.energy_chem.trend_breadth_60",
+        "sector.financial_index.carry_breadth_positive",
+        "sector.financial_index.trend_breadth_60",
+        "sector.metals.carry_breadth_positive",
+        "sector.metals.trend_breadth_60",
+        "sector.treasury.carry_breadth_positive",
+        "sector.treasury.trend_breadth_60"
+      ],
+      "label_map": {
+        "2": "S0_TrendFriendly",
+        "0": "S1_ChoppyRangeBound",
+        "1": "S2_CarryFriendly",
+        "3": "S3_LowVolCompression"
+      }
+    },
+    {
+      "fit_end": "2025-06-30",
+      "k": 4,
+      "df": 8.0,
+      "seed": 11,
+      "transition": [
+        [
+          0.9560439990268599,
+          0.0075113646126651655,
+          0.00452468722301331,
+          0.03191994913746172
+        ],
+        [
+          0.00719508227685894,
+          0.9904034035218532,
+          1.2136615048032943e-07,
+          0.0024013928351373586
+        ],
+        [
+          0.014965491485576814,
+          7.170420653879354e-07,
+          0.9512067660372131,
+          0.03382702543514459
+        ],
+        [
+          0.03134575052770249,
+          0.004568335783690277,
+          0.005605082883555833,
+          0.9584808308050514
+        ]
+      ],
+      "features": [
+        "universe.basis_proxy_zscore_median_60",
+        "universe.large_move_reversal_pressure_5",
+        "universe.low_vol_compression_ratio",
+        "universe.ma_alignment_breadth_20_120",
+        "universe.trend_breadth_120",
+        "universe.trend_breadth_20",
+        "universe.trend_breadth_60",
+        "sector.agriculture.carry_breadth_positive",
+        "sector.agriculture.trend_breadth_60",
+        "sector.black.carry_breadth_positive",
+        "sector.black.trend_breadth_60",
+        "sector.black.trend_efficiency_median_20",
+        "sector.energy_chem.carry_breadth_positive",
+        "sector.energy_chem.trend_breadth_60",
+        "sector.financial_index.carry_breadth_positive",
+        "sector.financial_index.trend_breadth_60",
+        "sector.metals.carry_breadth_positive",
+        "sector.metals.trend_breadth_60",
+        "sector.treasury.carry_breadth_positive",
+        "sector.treasury.trend_breadth_60"
+      ],
+      "label_map": {
+        "1": "S0_TrendFriendly",
+        "2": "S1_ChoppyRangeBound",
+        "0": "S2_CarryFriendly",
+        "3": "S3_LowVolCompression"
+      }
+    },
+    {
+      "fit_end": "2025-09-30",
+      "k": 4,
+      "df": 8.0,
+      "seed": 11,
+      "transition": [
+        [
+          0.9761461797979594,
+          0.01678159841489949,
+          0.003234628179004876,
+          0.0038375936081362656
+        ],
+        [
+          0.013198804534542866,
+          0.9152724532209148,
+          0.06860932966302102,
+          0.002919412581521345
+        ],
+        [
+          0.00248968364564028,
+          0.16812964898179253,
+          0.8293804237911327,
+          2.435814344943441e-07
+        ],
+        [
+          0.0020472917048020758,
+          0.014849534235720798,
+          0.0055451173951596945,
+          0.9775580566643175
+        ]
+      ],
+      "features": [
+        "universe.basis_proxy_zscore_median_60",
+        "universe.large_move_reversal_pressure_5",
+        "universe.low_vol_compression_ratio",
+        "universe.ma_alignment_breadth_20_120",
+        "universe.trend_breadth_120",
+        "universe.trend_breadth_20",
+        "universe.trend_breadth_60",
+        "sector.agriculture.carry_breadth_positive",
+        "sector.agriculture.trend_breadth_60",
+        "sector.black.carry_breadth_positive",
+        "sector.black.trend_breadth_60",
+        "sector.black.trend_efficiency_median_20",
+        "sector.energy_chem.carry_breadth_positive",
+        "sector.energy_chem.trend_breadth_60",
+        "sector.financial_index.carry_breadth_positive",
+        "sector.financial_index.trend_breadth_60",
+        "sector.metals.carry_breadth_positive",
+        "sector.metals.trend_breadth_60",
+        "sector.treasury.carry_breadth_positive",
+        "sector.treasury.trend_breadth_60"
+      ],
+      "label_map": {
+        "2": "S0_TrendFriendly",
+        "0": "S1_ChoppyRangeBound",
+        "1": "S2_CarryFriendly",
+        "3": "S3_LowVolCompression"
+      }
+    },
+    {
+      "fit_end": "2025-12-31",
+      "k": 4,
+      "df": 8.0,
+      "seed": 11,
+      "transition": [
+        [
+          0.9169239986468135,
+          0.0027895838345148574,
+          0.013762598852736282,
+          0.06652381866593533
+        ],
+        [
+          0.014596402718787904,
+          0.9779314503663917,
+          0.0018287317681484993,
+          0.005643415146671851
+        ],
+        [
+          0.016112623321617364,
+          0.003586576917037907,
+          0.977175908551172,
+          0.003124891210172794
+        ],
+        [
+          0.16795318340685872,
+          9.897724651322567e-06,
+          0.002532454183995843,
+          0.8295044646844941
+        ]
+      ],
+      "features": [
+        "universe.basis_proxy_zscore_median_60",
+        "universe.large_move_reversal_pressure_5",
+        "universe.low_vol_compression_ratio",
+        "universe.ma_alignment_breadth_20_120",
+        "universe.trend_breadth_120",
+        "universe.trend_breadth_20",
+        "universe.trend_breadth_60",
+        "sector.agriculture.carry_breadth_positive",
+        "sector.agriculture.trend_breadth_60",
+        "sector.black.carry_breadth_positive",
+        "sector.black.trend_breadth_60",
+        "sector.black.trend_efficiency_median_20",
+        "sector.energy_chem.carry_breadth_positive",
+        "sector.energy_chem.trend_breadth_60",
+        "sector.financial_index.carry_breadth_positive",
+        "sector.financial_index.trend_breadth_60",
+        "sector.metals.carry_breadth_positive",
+        "sector.metals.trend_breadth_60",
+        "sector.treasury.carry_breadth_positive",
+        "sector.treasury.trend_breadth_60"
+      ],
+      "label_map": {
+        "3": "S0_TrendFriendly",
+        "2": "S1_ChoppyRangeBound",
+        "0": "S2_CarryFriendly",
+        "1": "S3_LowVolCompression"
+      }
+    },
+    {
+      "fit_end": "2026-03-31",
+      "k": 4,
+      "df": 8.0,
+      "seed": 11,
+      "transition": [
+        [
+          0.829503100972668,
+          7.105540933245299e-05,
+          0.16782231419547208,
+          0.002603529422527489
+        ],
+        [
+          0.0055010600023741975,
+          0.9775217880932844,
+          0.014779013122154685,
+          0.002198138782186657
+        ],
+        [
+          0.06653970004277995,
+          0.0027898060994096,
+          0.916917438060299,
+          0.01375305579751134
+        ],
+        [
+          0.002931366806149102,
+          0.0034238426008687457,
+          0.014896284899136652,
+          0.9787485056938455
+        ]
+      ],
+      "features": [
+        "universe.basis_proxy_zscore_median_60",
+        "universe.large_move_reversal_pressure_5",
+        "universe.low_vol_compression_ratio",
+        "universe.ma_alignment_breadth_20_120",
+        "universe.trend_breadth_120",
+        "universe.trend_breadth_20",
+        "universe.trend_breadth_60",
+        "sector.agriculture.carry_breadth_positive",
+        "sector.agriculture.trend_breadth_60",
+        "sector.black.carry_breadth_positive",
+        "sector.black.trend_breadth_60",
+        "sector.black.trend_efficiency_median_20",
+        "sector.energy_chem.carry_breadth_positive",
+        "sector.energy_chem.trend_breadth_60",
+        "sector.financial_index.carry_breadth_positive",
+        "sector.financial_index.trend_breadth_60",
+        "sector.metals.carry_breadth_positive",
+        "sector.metals.trend_breadth_60",
+        "sector.treasury.carry_breadth_positive",
+        "sector.treasury.trend_breadth_60"
+      ],
+      "label_map": {
+        "0": "S0_TrendFriendly",
+        "3": "S1_ChoppyRangeBound",
+        "2": "S2_CarryFriendly",
+        "1": "S3_LowVolCompression"
+      }
+    }
+  ],
+  "environment_t_mixture": [
+    {
+      "fit_end": "2018-12-31",
+      "k": 4,
+      "df": 8.0,
+      "seed": 11,
+      "label_map": {
+        "2": "S0_TrendFriendly",
+        "3": "S1_ChoppyRangeBound",
+        "1": "S2_CarryFriendly",
+        "0": "S3_LowVolCompression"
+      }
+    },
+    {
+      "fit_end": "2019-03-29",
+      "k": 4,
+      "df": 8.0,
+      "seed": 11,
+      "label_map": {
+        "1": "S0_TrendFriendly",
+        "3": "S1_ChoppyRangeBound",
+        "0": "S2_CarryFriendly",
+        "2": "S3_LowVolCompression"
+      }
+    },
+    {
+      "fit_end": "2019-06-28",
+      "k": 4,
+      "df": 8.0,
+      "seed": 11,
+      "label_map": {
+        "3": "S0_TrendFriendly",
+        "2": "S1_ChoppyRangeBound",
+        "1": "S2_CarryFriendly",
+        "0": "S3_LowVolCompression"
+      }
+    },
+    {
+      "fit_end": "2019-09-30",
+      "k": 4,
+      "df": 8.0,
+      "seed": 11,
+      "label_map": {
+        "1": "S0_TrendFriendly",
+        "2": "S1_ChoppyRangeBound",
+        "0": "S2_CarryFriendly",
+        "3": "S3_LowVolCompression"
+      }
+    },
+    {
+      "fit_end": "2019-12-31",
+      "k": 4,
+      "df": 8.0,
+      "seed": 11,
+      "label_map": {
+        "1": "S0_TrendFriendly",
+        "3": "S1_ChoppyRangeBound",
+        "2": "S2_CarryFriendly",
+        "0": "S3_LowVolCompression"
+      }
+    },
+    {
+      "fit_end": "2020-03-31",
+      "k": 4,
+      "df": 8.0,
+      "seed": 11,
+      "label_map": {
+        "2": "S0_TrendFriendly",
+        "3": "S1_ChoppyRangeBound",
+        "1": "S2_CarryFriendly",
+        "0": "S3_LowVolCompression"
+      }
+    },
+    {
+      "fit_end": "2020-06-30",
+      "k": 4,
+      "df": 8.0,
+      "seed": 11,
+      "label_map": {
+        "2": "S0_TrendFriendly",
+        "0": "S1_ChoppyRangeBound",
+        "1": "S2_CarryFriendly",
+        "3": "S3_LowVolCompression"
+      }
+    },
+    {
+      "fit_end": "2020-09-30",
+      "k": 4,
+      "df": 8.0,
+      "seed": 11,
+      "label_map": {
+        "3": "S0_TrendFriendly",
+        "0": "S1_ChoppyRangeBound",
+        "2": "S2_CarryFriendly",
+        "1": "S3_LowVolCompression"
+      }
+    },
+    {
+      "fit_end": "2020-12-31",
+      "k": 4,
+      "df": 8.0,
+      "seed": 11,
+      "label_map": {
+        "0": "S0_TrendFriendly",
+        "3": "S1_ChoppyRangeBound",
+        "2": "S2_CarryFriendly",
+        "1": "S3_LowVolCompression"
+      }
+    },
+    {
+      "fit_end": "2021-03-31",
+      "k": 4,
+      "df": 8.0,
+      "seed": 11,
+      "label_map": {
+        "2": "S0_TrendFriendly",
+        "3": "S1_ChoppyRangeBound",
+        "1": "S2_CarryFriendly",
+        "0": "S3_LowVolCompression"
+      }
+    },
+    {
+      "fit_end": "2021-06-30",
+      "k": 4,
+      "df": 8.0,
+      "seed": 11,
+      "label_map": {
+        "1": "S0_TrendFriendly",
+        "2": "S1_ChoppyRangeBound",
+        "3": "S2_CarryFriendly",
+        "0": "S3_LowVolCompression"
+      }
+    },
+    {
+      "fit_end": "2021-09-30",
+      "k": 4,
+      "df": 8.0,
+      "seed": 11,
+      "label_map": {
+        "2": "S0_TrendFriendly",
+        "0": "S1_ChoppyRangeBound",
+        "3": "S2_CarryFriendly",
+        "1": "S3_LowVolCompression"
+      }
+    },
+    {
+      "fit_end": "2021-12-31",
+      "k": 4,
+      "df": 8.0,
+      "seed": 11,
+      "label_map": {
+        "0": "S0_TrendFriendly",
+        "1": "S1_ChoppyRangeBound",
+        "3": "S2_CarryFriendly",
+        "2": "S3_LowVolCompression"
+      }
+    },
+    {
+      "fit_end": "2022-03-31",
+      "k": 4,
+      "df": 8.0,
+      "seed": 11,
+      "label_map": {
+        "3": "S0_TrendFriendly",
+        "2": "S1_ChoppyRangeBound",
+        "1": "S2_CarryFriendly",
+        "0": "S3_LowVolCompression"
+      }
+    },
+    {
+      "fit_end": "2022-06-30",
+      "k": 4,
+      "df": 8.0,
+      "seed": 11,
+      "label_map": {
+        "3": "S0_TrendFriendly",
+        "2": "S1_ChoppyRangeBound",
+        "0": "S2_CarryFriendly",
+        "1": "S3_LowVolCompression"
+      }
+    },
+    {
+      "fit_end": "2022-09-30",
+      "k": 4,
+      "df": 8.0,
+      "seed": 11,
+      "label_map": {
+        "0": "S0_TrendFriendly",
+        "2": "S1_ChoppyRangeBound",
+        "3": "S2_CarryFriendly",
+        "1": "S3_LowVolCompression"
+      }
+    },
+    {
+      "fit_end": "2022-12-30",
+      "k": 4,
+      "df": 8.0,
+      "seed": 11,
+      "label_map": {
+        "2": "S0_TrendFriendly",
+        "3": "S1_ChoppyRangeBound",
+        "1": "S2_CarryFriendly",
+        "0": "S3_LowVolCompression"
+      }
+    },
+    {
+      "fit_end": "2023-03-31",
+      "k": 4,
+      "df": 8.0,
+      "seed": 11,
+      "label_map": {
+        "0": "S0_TrendFriendly",
+        "1": "S1_ChoppyRangeBound",
+        "2": "S2_CarryFriendly",
+        "3": "S3_LowVolCompression"
+      }
+    },
+    {
+      "fit_end": "2023-06-30",
+      "k": 4,
+      "df": 8.0,
+      "seed": 11,
+      "label_map": {
+        "3": "S0_TrendFriendly",
+        "0": "S1_ChoppyRangeBound",
+        "1": "S2_CarryFriendly",
+        "2": "S3_LowVolCompression"
+      }
+    },
+    {
+      "fit_end": "2023-09-28",
+      "k": 4,
+      "df": 8.0,
+      "seed": 11,
+      "label_map": {
+        "1": "S0_TrendFriendly",
+        "3": "S1_ChoppyRangeBound",
+        "2": "S2_CarryFriendly",
+        "0": "S3_LowVolCompression"
+      }
+    },
+    {
+      "fit_end": "2023-12-29",
+      "k": 4,
+      "df": 8.0,
+      "seed": 11,
+      "label_map": {
+        "1": "S0_TrendFriendly",
+        "3": "S1_ChoppyRangeBound",
+        "2": "S2_CarryFriendly",
+        "0": "S3_LowVolCompression"
+      }
+    },
+    {
+      "fit_end": "2024-03-29",
+      "k": 4,
+      "df": 8.0,
+      "seed": 11,
+      "label_map": {
+        "2": "S0_TrendFriendly",
+        "3": "S1_ChoppyRangeBound",
+        "0": "S2_CarryFriendly",
+        "1": "S3_LowVolCompression"
+      }
+    },
+    {
+      "fit_end": "2024-06-28",
+      "k": 4,
+      "df": 8.0,
+      "seed": 11,
+      "label_map": {
+        "2": "S0_TrendFriendly",
+        "0": "S1_ChoppyRangeBound",
+        "3": "S2_CarryFriendly",
+        "1": "S3_LowVolCompression"
+      }
+    },
+    {
+      "fit_end": "2024-09-30",
+      "k": 4,
+      "df": 8.0,
+      "seed": 11,
+      "label_map": {
+        "3": "S0_TrendFriendly",
+        "1": "S1_ChoppyRangeBound",
+        "2": "S2_CarryFriendly",
+        "0": "S3_LowVolCompression"
+      }
+    },
+    {
+      "fit_end": "2024-12-31",
+      "k": 4,
+      "df": 8.0,
+      "seed": 11,
+      "label_map": {
+        "0": "S0_TrendFriendly",
+        "1": "S1_ChoppyRangeBound",
+        "2": "S2_CarryFriendly",
+        "3": "S3_LowVolCompression"
+      }
+    },
+    {
+      "fit_end": "2025-03-31",
+      "k": 4,
+      "df": 8.0,
+      "seed": 11,
+      "label_map": {
+        "2": "S0_TrendFriendly",
+        "3": "S1_ChoppyRangeBound",
+        "1": "S2_CarryFriendly",
+        "0": "S3_LowVolCompression"
+      }
+    },
+    {
+      "fit_end": "2025-06-30",
+      "k": 4,
+      "df": 8.0,
+      "seed": 11,
+      "label_map": {
+        "1": "S0_TrendFriendly",
+        "2": "S1_ChoppyRangeBound",
+        "0": "S2_CarryFriendly",
+        "3": "S3_LowVolCompression"
+      }
+    },
+    {
+      "fit_end": "2025-09-30",
+      "k": 4,
+      "df": 8.0,
+      "seed": 11,
+      "label_map": {
+        "2": "S0_TrendFriendly",
+        "0": "S1_ChoppyRangeBound",
+        "1": "S2_CarryFriendly",
+        "3": "S3_LowVolCompression"
+      }
+    },
+    {
+      "fit_end": "2025-12-31",
+      "k": 4,
+      "df": 8.0,
+      "seed": 11,
+      "label_map": {
+        "3": "S0_TrendFriendly",
+        "2": "S1_ChoppyRangeBound",
+        "0": "S2_CarryFriendly",
+        "1": "S3_LowVolCompression"
+      }
+    },
+    {
+      "fit_end": "2026-03-31",
+      "k": 4,
+      "df": 8.0,
+      "seed": 11,
+      "label_map": {
+        "0": "S0_TrendFriendly",
+        "3": "S1_ChoppyRangeBound",
+        "2": "S2_CarryFriendly",
+        "1": "S3_LowVolCompression"
+      }
+    }
+  ],
+  "stress_wasserstein": [
+    {
+      "selected_run_id": "stress_wasserstein_w40_k2_seed11",
+      "fit_end": "2018-12-31",
+      "medoids": [
+        258,
+        345
+      ]
+    },
+    {
+      "selected_run_id": "stress_wasserstein_w40_k2_seed11",
+      "fit_end": "2019-03-29",
+      "medoids": [
+        67,
+        201
+      ]
+    },
+    {
+      "selected_run_id": "stress_wasserstein_w40_k2_seed11",
+      "fit_end": "2019-06-28",
+      "medoids": [
+        146,
+        450
+      ]
+    },
+    {
+      "selected_run_id": "stress_wasserstein_w40_k2_seed11",
+      "fit_end": "2019-09-30",
+      "medoids": [
+        13,
+        519
+      ]
+    },
+    {
+      "selected_run_id": "stress_wasserstein_w40_k2_seed11",
+      "fit_end": "2019-12-31",
+      "medoids": [
+        20,
+        458
+      ]
+    },
+    {
+      "selected_run_id": "stress_wasserstein_w40_k2_seed11",
+      "fit_end": "2020-03-31",
+      "medoids": [
+        143,
+        421
+      ]
+    },
+    {
+      "selected_run_id": "stress_wasserstein_w40_k2_seed11",
+      "fit_end": "2020-06-30",
+      "medoids": [
+        288,
+        356
+      ]
+    },
+    {
+      "selected_run_id": "stress_wasserstein_w40_k2_seed11",
+      "fit_end": "2020-09-30",
+      "medoids": [
+        217,
+        276
+      ]
+    },
+    {
+      "selected_run_id": "stress_wasserstein_w40_k2_seed11",
+      "fit_end": "2020-12-31",
+      "medoids": [
+        216,
+        478
+      ]
+    },
+    {
+      "selected_run_id": "stress_wasserstein_w40_k2_seed11",
+      "fit_end": "2021-03-31",
+      "medoids": [
+        104,
+        159
+      ]
+    },
+    {
+      "selected_run_id": "stress_wasserstein_w40_k2_seed11",
+      "fit_end": "2021-06-30",
+      "medoids": [
+        47,
+        100
+      ]
+    },
+    {
+      "selected_run_id": "stress_wasserstein_w40_k2_seed11",
+      "fit_end": "2021-09-30",
+      "medoids": [
+        32,
+        100
+      ]
+    },
+    {
+      "selected_run_id": "stress_wasserstein_w40_k2_seed11",
+      "fit_end": "2021-12-31",
+      "medoids": [
+        105,
+        206
+      ]
+    },
+    {
+      "selected_run_id": "stress_wasserstein_w40_k2_seed11",
+      "fit_end": "2022-03-31",
+      "medoids": [
+        48,
+        148
+      ]
+    },
+    {
+      "selected_run_id": "stress_wasserstein_w40_k2_seed11",
+      "fit_end": "2022-06-30",
+      "medoids": [
+        288,
+        510
+      ]
+    },
+    {
+      "selected_run_id": "stress_wasserstein_w40_k2_seed11",
+      "fit_end": "2022-09-30",
+      "medoids": [
+        180,
+        256
+      ]
+    },
+    {
+      "selected_run_id": "stress_wasserstein_w40_k2_seed11",
+      "fit_end": "2022-12-30",
+      "medoids": [
+        148,
+        197
+      ]
+    },
+    {
+      "selected_run_id": "stress_wasserstein_w40_k2_seed11",
+      "fit_end": "2023-03-31",
+      "medoids": [
+        68,
+        104
+      ]
+    },
+    {
+      "selected_run_id": "stress_wasserstein_w40_k2_seed11",
+      "fit_end": "2023-06-30",
+      "medoids": [
+        45,
+        283
+      ]
+    },
+    {
+      "selected_run_id": "stress_wasserstein_w40_k2_seed11",
+      "fit_end": "2023-09-28",
+      "medoids": [
+        326,
+        400
+      ]
+    },
+    {
+      "selected_run_id": "stress_wasserstein_w40_k2_seed11",
+      "fit_end": "2023-12-29",
+      "medoids": [
+        266,
+        342
+      ]
+    },
+    {
+      "selected_run_id": "stress_wasserstein_w40_k2_seed11",
+      "fit_end": "2024-03-29",
+      "medoids": [
+        208,
+        288
+      ]
+    },
+    {
+      "selected_run_id": "stress_wasserstein_w40_k2_seed11",
+      "fit_end": "2024-06-28",
+      "medoids": [
+        221,
+        250
+      ]
+    },
+    {
+      "selected_run_id": "stress_wasserstein_w40_k2_seed11",
+      "fit_end": "2024-09-30",
+      "medoids": [
+        157,
+        186
+      ]
+    },
+    {
+      "selected_run_id": "stress_wasserstein_w40_k2_seed11",
+      "fit_end": "2024-12-31",
+      "medoids": [
+        100,
+        253
+      ]
+    },
+    {
+      "selected_run_id": "stress_wasserstein_w40_k2_seed11",
+      "fit_end": "2025-03-31",
+      "medoids": [
+        47,
+        91
+      ]
+    },
+    {
+      "selected_run_id": "stress_wasserstein_w40_k2_seed11",
+      "fit_end": "2025-06-30",
+      "medoids": [
+        47,
+        456
+      ]
+    },
+    {
+      "selected_run_id": "stress_wasserstein_w40_k2_seed11",
+      "fit_end": "2025-09-30",
+      "medoids": [
+        29,
+        139
+      ]
+    },
+    {
+      "selected_run_id": "stress_wasserstein_w40_k2_seed11",
+      "fit_end": "2025-12-31",
+      "medoids": [
+        6,
+        330
+      ]
+    },
+    {
+      "selected_run_id": "stress_wasserstein_w40_k2_seed11",
+      "fit_end": "2026-03-31",
+      "medoids": [
+        273,
+        394
+      ]
+    }
+  ],
+  "stress_t_hmm": [
+    {
+      "fit_end": "2018-12-31",
+      "k": 2,
+      "df": 8.0,
+      "seed": 11,
+      "transition": [
+        [
+          0.9948684805883237,
+          0.00513151941167633
+        ],
+        [
+          0.01824782738558439,
+          0.9817521726144156
+        ]
+      ],
+      "label_map": {
+        "0": "S_STRESS_Normal",
+        "1": "S_STRESS_HighVolMarginLiquidity"
+      }
+    },
+    {
+      "fit_end": "2019-03-29",
+      "k": 2,
+      "df": 8.0,
+      "seed": 11,
+      "transition": [
+        [
+          0.9936818506433404,
+          0.006318149356659643
+        ],
+        [
+          0.02336091268985417,
+          0.9766390873101458
+        ]
+      ],
+      "label_map": {
+        "0": "S_STRESS_Normal",
+        "1": "S_STRESS_HighVolMarginLiquidity"
+      }
+    },
+    {
+      "fit_end": "2019-06-28",
+      "k": 2,
+      "df": 8.0,
+      "seed": 11,
+      "transition": [
+        [
+          0.9727928006338388,
+          0.027207199366161235
+        ],
+        [
+          0.015957161441485335,
+          0.9840428385585146
+        ]
+      ],
+      "label_map": {
+        "0": "S_STRESS_HighVolMarginLiquidity",
+        "1": "S_STRESS_Normal"
+      }
+    },
+    {
+      "fit_end": "2019-09-30",
+      "k": 2,
+      "df": 8.0,
+      "seed": 11,
+      "transition": [
+        [
+          0.9830138105408317,
+          0.01698618945916822
+        ],
+        [
+          0.03141314173600246,
+          0.9685868582639976
+        ]
+      ],
+      "label_map": {
+        "0": "S_STRESS_Normal",
+        "1": "S_STRESS_HighVolMarginLiquidity"
+      }
+    },
+    {
+      "fit_end": "2019-12-31",
+      "k": 2,
+      "df": 8.0,
+      "seed": 11,
+      "transition": [
+        [
+          0.9692798166397442,
+          0.03072018336025594
+        ],
+        [
+          0.01690250866117316,
+          0.9830974913388267
+        ]
+      ],
+      "label_map": {
+        "0": "S_STRESS_HighVolMarginLiquidity",
+        "1": "S_STRESS_Normal"
+      }
+    },
+    {
+      "fit_end": "2020-03-31",
+      "k": 2,
+      "df": 8.0,
+      "seed": 11,
+      "transition": [
+        [
+          0.9990008993005195,
+          0.0009991006994804121
+        ],
+        [
+          1.9607766450520356e-06,
+          0.999998039223355
+        ]
+      ],
+      "label_map": {
+        "0": "S_STRESS_Normal",
+        "1": "S_STRESS_HighVolMarginLiquidity"
+      }
+    },
+    {
+      "fit_end": "2020-06-30",
+      "k": 2,
+      "df": 8.0,
+      "seed": 11,
+      "transition": [
+        [
+          0.9900632015164423,
+          0.00993679848355769
+        ],
+        [
+          0.02432149192554046,
+          0.9756785080744597
+        ]
+      ],
+      "label_map": {
+        "0": "S_STRESS_Normal",
+        "1": "S_STRESS_HighVolMarginLiquidity"
+      }
+    },
+    {
+      "fit_end": "2020-09-30",
+      "k": 2,
+      "df": 8.0,
+      "seed": 11,
+      "transition": [
+        [
+          0.9825620996332342,
+          0.017437900366765964
+        ],
+        [
+          0.031545999502983056,
+          0.968454000497017
+        ]
+      ],
+      "label_map": {
+        "0": "S_STRESS_Normal",
+        "1": "S_STRESS_HighVolMarginLiquidity"
+      }
+    },
+    {
+      "fit_end": "2020-12-31",
+      "k": 2,
+      "df": 8.0,
+      "seed": 11,
+      "transition": [
+        [
+          0.96774228978368,
+          0.03225771021631999
+        ],
+        [
+          0.016701682935392995,
+          0.983298317064607
+        ]
+      ],
+      "label_map": {
+        "0": "S_STRESS_HighVolMarginLiquidity",
+        "1": "S_STRESS_Normal"
+      }
+    },
+    {
+      "fit_end": "2021-03-31",
+      "k": 2,
+      "df": 8.0,
+      "seed": 11,
+      "transition": [
+        [
+          0.9828829597738217,
+          0.01711704022617827
+        ],
+        [
+          0.030077482390205943,
+          0.969922517609794
+        ]
+      ],
+      "label_map": {
+        "0": "S_STRESS_Normal",
+        "1": "S_STRESS_HighVolMarginLiquidity"
+      }
+    },
+    {
+      "fit_end": "2021-06-30",
+      "k": 2,
+      "df": 8.0,
+      "seed": 11,
+      "transition": [
+        [
+          0.9824880650288997,
+          0.017511934971100252
+        ],
+        [
+          0.028915350856743943,
+          0.971084649143256
+        ]
+      ],
+      "label_map": {
+        "0": "S_STRESS_Normal",
+        "1": "S_STRESS_HighVolMarginLiquidity"
+      }
+    },
+    {
+      "fit_end": "2021-09-30",
+      "k": 2,
+      "df": 8.0,
+      "seed": 11,
+      "transition": [
+        [
+          0.9829980247608981,
+          0.017001975239101855
+        ],
+        [
+          0.03075029540642611,
+          0.9692497045935738
+        ]
+      ],
+      "label_map": {
+        "0": "S_STRESS_Normal",
+        "1": "S_STRESS_HighVolMarginLiquidity"
+      }
+    },
+    {
+      "fit_end": "2021-12-31",
+      "k": 2,
+      "df": 8.0,
+      "seed": 11,
+      "transition": [
+        [
+          0.9820620757700331,
+          0.017937924229966904
+        ],
+        [
+          0.030898622806360534,
+          0.9691013771936395
+        ]
+      ],
+      "label_map": {
+        "0": "S_STRESS_Normal",
+        "1": "S_STRESS_HighVolMarginLiquidity"
+      }
+    },
+    {
+      "fit_end": "2022-03-31",
+      "k": 2,
+      "df": 8.0,
+      "seed": 11,
+      "transition": [
+        [
+          0.9813207035624983,
+          0.018679296437501637
+        ],
+        [
+          0.030595383656110774,
+          0.9694046163438893
+        ]
+      ],
+      "label_map": {
+        "0": "S_STRESS_Normal",
+        "1": "S_STRESS_HighVolMarginLiquidity"
+      }
+    },
+    {
+      "fit_end": "2022-06-30",
+      "k": 2,
+      "df": 8.0,
+      "seed": 11,
+      "transition": [
+        [
+          0.9821532310977905,
+          0.017846768902209507
+        ],
+        [
+          0.0013616284045061113,
+          0.9986383715954938
+        ]
+      ],
+      "label_map": {
+        "0": "S_STRESS_HighVolMarginLiquidity",
+        "1": "S_STRESS_Normal"
+      }
+    },
+    {
+      "fit_end": "2022-09-30",
+      "k": 2,
+      "df": 8.0,
+      "seed": 11,
+      "transition": [
+        [
+          0.9860064866497559,
+          0.013993513350244052
+        ],
+        [
+          0.01944054464599845,
+          0.9805594553540015
+        ]
+      ],
+      "label_map": {
+        "0": "S_STRESS_Normal",
+        "1": "S_STRESS_HighVolMarginLiquidity"
+      }
+    },
+    {
+      "fit_end": "2022-12-30",
+      "k": 2,
+      "df": 8.0,
+      "seed": 11,
+      "transition": [
+        [
+          0.9854933966004082,
+          0.014506603399591794
+        ],
+        [
+          0.021014775083073513,
+          0.9789852249169264
+        ]
+      ],
+      "label_map": {
+        "0": "S_STRESS_Normal",
+        "1": "S_STRESS_HighVolMarginLiquidity"
+      }
+    },
+    {
+      "fit_end": "2023-03-31",
+      "k": 2,
+      "df": 8.0,
+      "seed": 11,
+      "transition": [
+        [
+          0.976764974053095,
+          0.02323502594690499
+        ],
+        [
+          0.014962063023415555,
+          0.9850379369765844
+        ]
+      ],
+      "label_map": {
+        "0": "S_STRESS_HighVolMarginLiquidity",
+        "1": "S_STRESS_Normal"
+      }
+    },
+    {
+      "fit_end": "2023-06-30",
+      "k": 2,
+      "df": 8.0,
+      "seed": 11,
+      "transition": [
+        [
+          0.9787341274978649,
+          0.0212658725021351
+        ],
+        [
+          0.015519391851468384,
+          0.9844806081485317
+        ]
+      ],
+      "label_map": {
+        "0": "S_STRESS_HighVolMarginLiquidity",
+        "1": "S_STRESS_Normal"
+      }
+    },
+    {
+      "fit_end": "2023-09-28",
+      "k": 2,
+      "df": 8.0,
+      "seed": 11,
+      "transition": [
+        [
+          0.9845817555975317,
+          0.01541824440246826
+        ],
+        [
+          0.02182193416131745,
+          0.9781780658386825
+        ]
+      ],
+      "label_map": {
+        "0": "S_STRESS_Normal",
+        "1": "S_STRESS_HighVolMarginLiquidity"
+      }
+    },
+    {
+      "fit_end": "2023-12-29",
+      "k": 2,
+      "df": 8.0,
+      "seed": 11,
+      "transition": [
+        [
+          0.9764230148788409,
+          0.023576985121159157
+        ],
+        [
+          0.01763448216640212,
+          0.9823655178335979
+        ]
+      ],
+      "label_map": {
+        "0": "S_STRESS_HighVolMarginLiquidity",
+        "1": "S_STRESS_Normal"
+      }
+    },
+    {
+      "fit_end": "2024-03-29",
+      "k": 2,
+      "df": 8.0,
+      "seed": 11,
+      "transition": [
+        [
+          0.9747324040829514,
+          0.025267595917048573
+        ],
+        [
+          0.019892205149264545,
+          0.9801077948507354
+        ]
+      ],
+      "label_map": {
+        "0": "S_STRESS_HighVolMarginLiquidity",
+        "1": "S_STRESS_Normal"
+      }
+    },
+    {
+      "fit_end": "2024-06-28",
+      "k": 2,
+      "df": 8.0,
+      "seed": 11,
+      "transition": [
+        [
+          0.9745732912885393,
+          0.025426708711460733
+        ],
+        [
+          0.01935641664544949,
+          0.9806435833545505
+        ]
+      ],
+      "label_map": {
+        "0": "S_STRESS_HighVolMarginLiquidity",
+        "1": "S_STRESS_Normal"
+      }
+    },
+    {
+      "fit_end": "2024-09-30",
+      "k": 2,
+      "df": 8.0,
+      "seed": 11,
+      "transition": [
+        [
+          0.980123759757005,
+          0.01987624024299492
+        ],
+        [
+          0.02504697894760414,
+          0.9749530210523958
+        ]
+      ],
+      "label_map": {
+        "0": "S_STRESS_Normal",
+        "1": "S_STRESS_HighVolMarginLiquidity"
+      }
+    },
+    {
+      "fit_end": "2024-12-31",
+      "k": 2,
+      "df": 8.0,
+      "seed": 11,
+      "transition": [
+        [
+          0.9782408415356254,
+          0.021759158464374557
+        ],
+        [
+          0.016251576224267837,
+          0.9837484237757321
+        ]
+      ],
+      "label_map": {
+        "0": "S_STRESS_HighVolMarginLiquidity",
+        "1": "S_STRESS_Normal"
+      }
+    },
+    {
+      "fit_end": "2025-03-31",
+      "k": 2,
+      "df": 8.0,
+      "seed": 11,
+      "transition": [
+        [
+          0.9813153075591929,
+          0.018684692440807046
+        ],
+        [
+          0.0238643273323531,
+          0.9761356726676469
+        ]
+      ],
+      "label_map": {
+        "0": "S_STRESS_Normal",
+        "1": "S_STRESS_HighVolMarginLiquidity"
+      }
+    },
+    {
+      "fit_end": "2025-06-30",
+      "k": 2,
+      "df": 8.0,
+      "seed": 11,
+      "transition": [
+        [
+          0.9826773474222151,
+          0.01732265257778474
+        ],
+        [
+          0.022114260910665613,
+          0.9778857390893343
+        ]
+      ],
+      "label_map": {
+        "0": "S_STRESS_Normal",
+        "1": "S_STRESS_HighVolMarginLiquidity"
+      }
+    },
+    {
+      "fit_end": "2025-09-30",
+      "k": 2,
+      "df": 8.0,
+      "seed": 11,
+      "transition": [
+        [
+          0.9829338289065731,
+          0.0170661710934269
+        ],
+        [
+          0.022960869614225787,
+          0.9770391303857742
+        ]
+      ],
+      "label_map": {
+        "0": "S_STRESS_Normal",
+        "1": "S_STRESS_HighVolMarginLiquidity"
+      }
+    },
+    {
+      "fit_end": "2025-12-31",
+      "k": 2,
+      "df": 8.0,
+      "seed": 11,
+      "transition": [
+        [
+          0.9828126045605627,
+          0.017187395439437335
+        ],
+        [
+          0.023691581777991827,
+          0.9763084182220083
+        ]
+      ],
+      "label_map": {
+        "0": "S_STRESS_Normal",
+        "1": "S_STRESS_HighVolMarginLiquidity"
+      }
+    },
+    {
+      "fit_end": "2026-03-31",
+      "k": 2,
+      "df": 8.0,
+      "seed": 11,
+      "transition": [
+        [
+          0.9808998520929078,
+          0.019100147907092233
+        ],
+        [
+          0.023243630176441852,
+          0.9767563698235582
+        ]
+      ],
+      "label_map": {
+        "0": "S_STRESS_Normal",
+        "1": "S_STRESS_HighVolMarginLiquidity"
+      }
+    }
+  ],
+  "stress_t_mixture": [
+    {
+      "fit_end": "2018-12-31",
+      "k": 2,
+      "df": 8.0,
+      "seed": 11,
+      "label_map": {
+        "0": "S_STRESS_Normal",
+        "1": "S_STRESS_HighVolMarginLiquidity"
+      }
+    },
+    {
+      "fit_end": "2019-03-29",
+      "k": 2,
+      "df": 8.0,
+      "seed": 11,
+      "label_map": {
+        "0": "S_STRESS_Normal",
+        "1": "S_STRESS_HighVolMarginLiquidity"
+      }
+    },
+    {
+      "fit_end": "2019-06-28",
+      "k": 2,
+      "df": 8.0,
+      "seed": 11,
+      "label_map": {
+        "0": "S_STRESS_HighVolMarginLiquidity",
+        "1": "S_STRESS_Normal"
+      }
+    },
+    {
+      "fit_end": "2019-09-30",
+      "k": 2,
+      "df": 8.0,
+      "seed": 11,
+      "label_map": {
+        "0": "S_STRESS_Normal",
+        "1": "S_STRESS_HighVolMarginLiquidity"
+      }
+    },
+    {
+      "fit_end": "2019-12-31",
+      "k": 2,
+      "df": 8.0,
+      "seed": 11,
+      "label_map": {
+        "0": "S_STRESS_HighVolMarginLiquidity",
+        "1": "S_STRESS_Normal"
+      }
+    },
+    {
+      "fit_end": "2020-03-31",
+      "k": 2,
+      "df": 8.0,
+      "seed": 11,
+      "label_map": {
+        "0": "S_STRESS_Normal",
+        "1": "S_STRESS_HighVolMarginLiquidity"
+      }
+    },
+    {
+      "fit_end": "2020-06-30",
+      "k": 2,
+      "df": 8.0,
+      "seed": 11,
+      "label_map": {
+        "0": "S_STRESS_Normal",
+        "1": "S_STRESS_HighVolMarginLiquidity"
+      }
+    },
+    {
+      "fit_end": "2020-09-30",
+      "k": 2,
+      "df": 8.0,
+      "seed": 11,
+      "label_map": {
+        "0": "S_STRESS_Normal",
+        "1": "S_STRESS_HighVolMarginLiquidity"
+      }
+    },
+    {
+      "fit_end": "2020-12-31",
+      "k": 2,
+      "df": 8.0,
+      "seed": 11,
+      "label_map": {
+        "0": "S_STRESS_HighVolMarginLiquidity",
+        "1": "S_STRESS_Normal"
+      }
+    },
+    {
+      "fit_end": "2021-03-31",
+      "k": 2,
+      "df": 8.0,
+      "seed": 11,
+      "label_map": {
+        "0": "S_STRESS_Normal",
+        "1": "S_STRESS_HighVolMarginLiquidity"
+      }
+    },
+    {
+      "fit_end": "2021-06-30",
+      "k": 2,
+      "df": 8.0,
+      "seed": 11,
+      "label_map": {
+        "0": "S_STRESS_Normal",
+        "1": "S_STRESS_HighVolMarginLiquidity"
+      }
+    },
+    {
+      "fit_end": "2021-09-30",
+      "k": 2,
+      "df": 8.0,
+      "seed": 11,
+      "label_map": {
+        "0": "S_STRESS_Normal",
+        "1": "S_STRESS_HighVolMarginLiquidity"
+      }
+    },
+    {
+      "fit_end": "2021-12-31",
+      "k": 2,
+      "df": 8.0,
+      "seed": 11,
+      "label_map": {
+        "0": "S_STRESS_Normal",
+        "1": "S_STRESS_HighVolMarginLiquidity"
+      }
+    },
+    {
+      "fit_end": "2022-03-31",
+      "k": 2,
+      "df": 8.0,
+      "seed": 11,
+      "label_map": {
+        "0": "S_STRESS_Normal",
+        "1": "S_STRESS_HighVolMarginLiquidity"
+      }
+    },
+    {
+      "fit_end": "2022-06-30",
+      "k": 2,
+      "df": 8.0,
+      "seed": 11,
+      "label_map": {
+        "0": "S_STRESS_HighVolMarginLiquidity",
+        "1": "S_STRESS_Normal"
+      }
+    },
+    {
+      "fit_end": "2022-09-30",
+      "k": 2,
+      "df": 8.0,
+      "seed": 11,
+      "label_map": {
+        "0": "S_STRESS_Normal",
+        "1": "S_STRESS_HighVolMarginLiquidity"
+      }
+    },
+    {
+      "fit_end": "2022-12-30",
+      "k": 2,
+      "df": 8.0,
+      "seed": 11,
+      "label_map": {
+        "0": "S_STRESS_Normal",
+        "1": "S_STRESS_HighVolMarginLiquidity"
+      }
+    },
+    {
+      "fit_end": "2023-03-31",
+      "k": 2,
+      "df": 8.0,
+      "seed": 11,
+      "label_map": {
+        "0": "S_STRESS_HighVolMarginLiquidity",
+        "1": "S_STRESS_Normal"
+      }
+    },
+    {
+      "fit_end": "2023-06-30",
+      "k": 2,
+      "df": 8.0,
+      "seed": 11,
+      "label_map": {
+        "0": "S_STRESS_HighVolMarginLiquidity",
+        "1": "S_STRESS_Normal"
+      }
+    },
+    {
+      "fit_end": "2023-09-28",
+      "k": 2,
+      "df": 8.0,
+      "seed": 11,
+      "label_map": {
+        "0": "S_STRESS_Normal",
+        "1": "S_STRESS_HighVolMarginLiquidity"
+      }
+    },
+    {
+      "fit_end": "2023-12-29",
+      "k": 2,
+      "df": 8.0,
+      "seed": 11,
+      "label_map": {
+        "0": "S_STRESS_HighVolMarginLiquidity",
+        "1": "S_STRESS_Normal"
+      }
+    },
+    {
+      "fit_end": "2024-03-29",
+      "k": 2,
+      "df": 8.0,
+      "seed": 11,
+      "label_map": {
+        "0": "S_STRESS_HighVolMarginLiquidity",
+        "1": "S_STRESS_Normal"
+      }
+    },
+    {
+      "fit_end": "2024-06-28",
+      "k": 2,
+      "df": 8.0,
+      "seed": 11,
+      "label_map": {
+        "0": "S_STRESS_HighVolMarginLiquidity",
+        "1": "S_STRESS_Normal"
+      }
+    },
+    {
+      "fit_end": "2024-09-30",
+      "k": 2,
+      "df": 8.0,
+      "seed": 11,
+      "label_map": {
+        "0": "S_STRESS_Normal",
+        "1": "S_STRESS_HighVolMarginLiquidity"
+      }
+    },
+    {
+      "fit_end": "2024-12-31",
+      "k": 2,
+      "df": 8.0,
+      "seed": 11,
+      "label_map": {
+        "0": "S_STRESS_HighVolMarginLiquidity",
+        "1": "S_STRESS_Normal"
+      }
+    },
+    {
+      "fit_end": "2025-03-31",
+      "k": 2,
+      "df": 8.0,
+      "seed": 11,
+      "label_map": {
+        "0": "S_STRESS_Normal",
+        "1": "S_STRESS_HighVolMarginLiquidity"
+      }
+    },
+    {
+      "fit_end": "2025-06-30",
+      "k": 2,
+      "df": 8.0,
+      "seed": 11,
+      "label_map": {
+        "0": "S_STRESS_Normal",
+        "1": "S_STRESS_HighVolMarginLiquidity"
+      }
+    },
+    {
+      "fit_end": "2025-09-30",
+      "k": 2,
+      "df": 8.0,
+      "seed": 11,
+      "label_map": {
+        "0": "S_STRESS_Normal",
+        "1": "S_STRESS_HighVolMarginLiquidity"
+      }
+    },
+    {
+      "fit_end": "2025-12-31",
+      "k": 2,
+      "df": 8.0,
+      "seed": 11,
+      "label_map": {
+        "0": "S_STRESS_Normal",
+        "1": "S_STRESS_HighVolMarginLiquidity"
+      }
+    },
+    {
+      "fit_end": "2026-03-31",
+      "k": 2,
+      "df": 8.0,
+      "seed": 11,
+      "label_map": {
+        "0": "S_STRESS_Normal",
+        "1": "S_STRESS_HighVolMarginLiquidity"
+      }
+    }
+  ]
+}

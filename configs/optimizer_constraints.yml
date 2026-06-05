@@ -1,0 +1,41 @@
+version: 1
+description: "Regime-conditioned risk constraints for futures portfolio optimizer."
+
+objective:
+  form: "mu'w - lambda*w'Sigma*w - cost(abs(w-w_prev)) - eta*margin_penalty(w)"
+  solver_priority: [CLARABEL, OSQP, ECOS, SCS]
+
+regime_constraints:
+  S0_TrendFriendly:
+    target_vol: 0.16
+    margin_cap: 0.40
+    risk_aversion: 1.0
+    turnover_cap: 0.30
+  S1_ChoppyRangeBound:
+    target_vol: 0.10
+    margin_cap: 0.32
+    risk_aversion: 1.6
+    turnover_cap: 0.15
+  S2_CarryFriendly:
+    target_vol: 0.12
+    margin_cap: 0.35
+    risk_aversion: 1.2
+    turnover_cap: 0.12
+  S3_LowVolCompression:
+    target_vol: 0.10
+    margin_cap: 0.30
+    risk_aversion: 1.4
+    turnover_cap: 0.12
+  STRESS:
+    target_vol: 0.07
+    margin_cap: 0.25
+    risk_aversion: 2.5
+    turnover_cap: 0.10
+    only_allow_derisk_or_strong_signal: true
+
+static_limits:
+  max_single_contract_risk_contribution: 0.15
+  max_sector_risk_contribution: 0.35
+  max_trade_adv_fraction: 0.05
+  no_new_risk_if_limit_hit: true
+  no_position_beyond_roll_cutoff: true

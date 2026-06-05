@@ -1,0 +1,29 @@
+version: 1
+description: "No-lookahead futures roll rules."
+
+research_series:
+  method: back_adjusted_continuous
+  price_field: close
+  record_adjustment_factors: true
+
+tradable_series:
+  method: concrete_contract
+  price_field_for_pnl: settlement
+  execution_price_field: open_or_vwap
+
+roll_policy:
+  primary_rule: fixed_window_with_volume_oi_confirmation
+  roll_window_days_before_expiry: 7
+  confirmation_uses_asof: t_minus_1
+  volume_oi_confirmation:
+    enabled: true
+    next_contract_must_exceed_current_volume: true
+    next_contract_must_exceed_current_open_interest: true
+    min_confirm_days: 1
+  fallback_rule: fixed_days_before_last_trade
+  fallback_days_before_last_trade: 5
+
+guards:
+  forbid_same_day_post_close_volume_for_pre_open_roll: true
+  forbid_full_history_main_contract_labels: true
+  freeze_rule_before_test: true

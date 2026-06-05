@@ -1,0 +1,12 @@
+{
+  "stage": "stage9_ablation_robustness",
+  "notes": [
+    "Compare E0/E1/E2/E3/E4 before making any full-pipeline claim."
+  ],
+  "artifacts": {
+    "experiment_comparison": "/home/ljgao/ljgao_code/CTA/outputs/stage9_ablation_robustness/experiment_comparison.csv",
+    "ablation_results": "/home/ljgao/ljgao_code/CTA/outputs/stage9_ablation_robustness/ablation_results.csv",
+    "robustness_results": "/home/ljgao/ljgao_code/CTA/outputs/stage9_ablation_robustness/robustness_results.csv",
+    "statistical_tests": "/home/ljgao/ljgao_code/CTA/outputs/stage9_ablation_robustness/statistical_tests.csv"
+  }
+}

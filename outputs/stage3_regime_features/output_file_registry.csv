@@ -1,0 +1,5 @@
+artifact,path,exists,size_bytes
+regime_feature_panel,/home/ljgao/ljgao_code/CTA/outputs/stage3_regime_features/regime_feature_panel.parquet,True,36208073
+regime_feature_metadata,/home/ljgao/ljgao_code/CTA/outputs/stage3_regime_features/regime_feature_metadata.csv,True,151362
+regime_feature_quality_report,/home/ljgao/ljgao_code/CTA/outputs/stage3_regime_features/regime_feature_quality_report.csv,True,383903
+manifest,/home/ljgao/ljgao_code/CTA/outputs/stage3_regime_features/stage3_regime_features_manifest.json,True,773

@@ -1,0 +1,6 @@
+artifact,path,exists,size_bytes
+target_weights,/home/ljgao/ljgao_code/CTA/outputs/stage8_optimizer_backtest/target_weights.parquet,True,4471
+optimizer_status,/home/ljgao/ljgao_code/CTA/outputs/stage8_optimizer_backtest/optimizer_status.csv,True,106
+trade_ledger,/home/ljgao/ljgao_code/CTA/outputs/stage8_optimizer_backtest/trade_ledger.csv,True,87
+strategy_daily_returns,/home/ljgao/ljgao_code/CTA/outputs/stage8_optimizer_backtest/strategy_daily_returns.csv,True,80
+manifest,/home/ljgao/ljgao_code/CTA/outputs/stage8_optimizer_backtest/stage8_optimizer_backtest_manifest.json,True,625

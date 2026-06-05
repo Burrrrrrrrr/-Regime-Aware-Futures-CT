@@ -1,0 +1,43 @@
+version: 1
+description: "Backtest and experiment protocol."
+
+execution:
+  signal_generated_at: t_close
+  trade_at: t_plus_1
+  default_execution_price: open
+  conservative_execution_price: vwap_or_close
+
+experiments:
+  E0_Baseline_CTA:
+    dynamic_signal_allocation: false
+    dynamic_risk_constraints: false
+  E1_StageA_Only:
+    dynamic_signal_allocation: true
+    dynamic_risk_constraints: false
+  E2_StageB_Only:
+    dynamic_signal_allocation: false
+    dynamic_risk_constraints: true
+  E3_Full_Model:
+    dynamic_signal_allocation: true
+    dynamic_risk_constraints: true
+  E4_Stress_Overlay_Only:
+    stress_alpha_haircut: true
+    stress_risk_tightening: true
+
+robustness:
+  cost_multipliers: [0.0, 1.0, 2.0, 3.0]
+  rebalance_frequencies: [daily, weekly, semi_weekly]
+  regime_k_values: [3, 4, 5]
+  randomized_regime_label_tests: 1000
+
+metrics:
+  - annual_return
+  - sharpe
+  - sortino
+  - calmar
+  - max_drawdown
+  - expected_shortfall
+  - turnover
+  - cost_to_gross_pnl
+  - margin_usage
+  - risk_contribution

@@ -1,0 +1,136 @@
+{
+  "version": 1,
+  "description": "First-pass liquid China futures universe. Freeze before OOS testing.",
+  "selection_rules": {
+    "min_listed_years": 3,
+    "min_median_daily_amount": null,
+    "min_median_open_interest": null,
+    "require_margin_and_fee_metadata": true,
+    "do_not_select_by_backtest_performance": true
+  },
+  "sectors": {
+    "financial_index": {
+      "exchange": "CFFEX",
+      "instruments": [
+        "IF",
+        "IH",
+        "IC",
+        "IM"
+      ],
+      "risks": [
+        "policy",
+        "basis",
+        "dividend",
+        "roll"
+      ]
+    },
+    "treasury": {
+      "exchange": "CFFEX",
+      "instruments": [
+        "TS",
+        "TF",
+        "T",
+        "TL"
+      ],
+      "risks": [
+        "duration",
+        "liquidity",
+        "delivery_month"
+      ]
+    },
+    "black": {
+      "exchange": "mixed",
+      "instruments": [
+        "RB",
+        "HC",
+        "I",
+        "JM",
+        "J"
+      ],
+      "risks": [
+        "policy",
+        "inventory",
+        "delivery",
+        "limit_hit"
+      ]
+    },
+    "metals": {
+      "exchange": "SHFE",
+      "instruments": [
+        "CU",
+        "AL",
+        "ZN",
+        "AU",
+        "AG"
+      ],
+      "risks": [
+        "fx",
+        "overseas_gap",
+        "night_session"
+      ]
+    },
+    "energy_chem": {
+      "exchange": "mixed",
+      "instruments": [
+        "SC",
+        "FU",
+        "BU",
+        "TA",
+        "MA"
+      ],
+      "risks": [
+        "geo",
+        "storage",
+        "delivery",
+        "overseas_gap"
+      ]
+    },
+    "agriculture": {
+      "exchange": "mixed",
+      "instruments": [
+        "M",
+        "Y",
+        "P",
+        "C",
+        "SR",
+        "CF"
+      ],
+      "risks": [
+        "weather",
+        "import_policy",
+        "seasonality"
+      ]
+    }
+  },
+  "instrument_exchange": {
+    "IF": "CFFEX",
+    "IH": "CFFEX",
+    "IC": "CFFEX",
+    "IM": "CFFEX",
+    "TS": "CFFEX",
+    "TF": "CFFEX",
+    "T": "CFFEX",
+    "TL": "CFFEX",
+    "RB": "SHFE",
+    "HC": "SHFE",
+    "I": "DCE",
+    "JM": "DCE",
+    "J": "DCE",
+    "CU": "SHFE",
+    "AL": "SHFE",
+    "ZN": "SHFE",
+    "AU": "SHFE",
+    "AG": "SHFE",
+    "SC": "INE",
+    "FU": "SHFE",
+    "BU": "SHFE",
+    "TA": "CZCE",
+    "MA": "CZCE",
+    "M": "DCE",
+    "Y": "DCE",
+    "P": "DCE",
+    "C": "DCE",
+    "SR": "CZCE",
+    "CF": "CZCE"
+  }
+}

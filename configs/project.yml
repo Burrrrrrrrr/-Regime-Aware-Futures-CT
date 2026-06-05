@@ -1,0 +1,47 @@
+version: 1
+project: regime_aware_futures_cta
+proposal_docx: Regime_Aware_Futures_CTA_Proposal.docx
+
+research_principles:
+  no_test_set_tuning: true
+  use_filtered_probability_only: true
+  futures_pnl_uses_tradable_contracts: true
+  separate_research_and_trading_series: true
+
+paths:
+  raw_data_dir: data_raw
+  processed_data_dir: data_processed
+  outputs_dir: outputs
+  reports_dir: reports
+
+protocol:
+  signal_time: "t_close_or_settlement"
+  earliest_execution_time: "t_plus_1"
+  default_execution_price: "t_plus_1_vwap_or_open"
+  annual_trading_days: 252
+
+splits:
+  rolling_train_years: 5
+  rolling_validation_years: 1
+  final_test_fraction: 0.25
+  crisis_subsamples:
+    - equity_crash
+    - covid_shock
+    - commodity_spike
+    - margin_rule_change
+    - correlation_stress
+
+stages:
+  - stage0_contract_master
+  - stage1_tradable_futures_panel
+  - stage2_signal_sleeves
+  - stage3_regime_features
+  - stage4_regime_models
+  - stage4b_sector_regime
+  - stage4c_instrument_regime
+  - stage5_signal_attribution
+  - stage6_dynamic_signal_allocation
+  - stage7_risk_model
+  - stage8_optimizer_backtest
+  - stage9_ablation_robustness
+  - stage10_report

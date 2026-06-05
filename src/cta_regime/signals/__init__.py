@@ -1,0 +1,1 @@
+"""Dynamic signal allocation."""

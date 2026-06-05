@@ -1,0 +1,34 @@
+{
+  "stage": "stage4_regime_models",
+  "notes": [
+    "Stage4 uses expanding OOS refits; all emitted regime probabilities are filtered and audited.",
+    "Environment primary model is Student-t HMM; Student-t mixture is written as benchmark.",
+    "Stress primary model is rolling Wasserstein distance; stress T-HMM and t-mixture benchmarks are written.",
+    "GARCH dependencies are loaded from project-local .deps when needed."
+  ],
+  "artifacts": {
+    "regime_feature_matrix_raw": "/home/ljgao/ljgao_code/CTA/outputs/stage4_regime_models/regime_feature_matrix_raw.parquet",
+    "environment_feature_matrix_scaled": "/home/ljgao/ljgao_code/CTA/outputs/stage4_regime_models/environment_feature_matrix_scaled.parquet",
+    "stress_feature_matrix_scaled": "/home/ljgao/ljgao_code/CTA/outputs/stage4_regime_models/stress_feature_matrix_scaled.parquet",
+    "environment_regime_probabilities": "/home/ljgao/ljgao_code/CTA/outputs/stage4_regime_models/environment_regime_probabilities.parquet",
+    "environment_benchmark_probabilities": "/home/ljgao/ljgao_code/CTA/outputs/stage4_regime_models/environment_benchmark_probabilities.parquet",
+    "stress_overlay_probabilities": "/home/ljgao/ljgao_code/CTA/outputs/stage4_regime_models/stress_overlay_probabilities.parquet",
+    "stress_t_hmm_benchmark_probabilities": "/home/ljgao/ljgao_code/CTA/outputs/stage4_regime_models/stress_t_hmm_benchmark_probabilities.parquet",
+    "stress_t_mixture_benchmark_probabilities": "/home/ljgao/ljgao_code/CTA/outputs/stage4_regime_models/stress_t_mixture_benchmark_probabilities.parquet",
+    "environment_regime_timeline": "/home/ljgao/ljgao_code/CTA/outputs/stage4_regime_models/environment_regime_timeline.parquet",
+    "stress_regime_timeline": "/home/ljgao/ljgao_code/CTA/outputs/stage4_regime_models/stress_regime_timeline.parquet",
+    "state_profile": "/home/ljgao/ljgao_code/CTA/outputs/stage4_regime_models/state_profile.csv",
+    "transition_matrix": "/home/ljgao/ljgao_code/CTA/outputs/stage4_regime_models/transition_matrix.csv",
+    "model_selection_report": "/home/ljgao/ljgao_code/CTA/outputs/stage4_regime_models/model_selection_report.csv",
+    "garch_fit_summary": "/home/ljgao/ljgao_code/CTA/outputs/stage4_regime_models/garch_fit_summary.csv",
+    "garch_conditional_volatility": "/home/ljgao/ljgao_code/CTA/outputs/stage4_regime_models/garch_conditional_volatility.parquet",
+    "garch_residuals": "/home/ljgao/ljgao_code/CTA/outputs/stage4_regime_models/garch_residuals.parquet",
+    "garch_standardized_residuals": "/home/ljgao/ljgao_code/CTA/outputs/stage4_regime_models/garch_standardized_residuals.parquet",
+    "residualisation_diagnostics": "/home/ljgao/ljgao_code/CTA/outputs/stage4_regime_models/residualisation_diagnostics.csv",
+    "residualisation_coefficients": "/home/ljgao/ljgao_code/CTA/outputs/stage4_regime_models/residualisation_coefficients.csv",
+    "scaling_quality_report": "/home/ljgao/ljgao_code/CTA/outputs/stage4_regime_models/scaling_quality_report.csv",
+    "regime_model_audit": "/home/ljgao/ljgao_code/CTA/outputs/stage4_regime_models/regime_model_audit.csv",
+    "selected_model_params": "/home/ljgao/ljgao_code/CTA/outputs/stage4_regime_models/selected_model_params.json",
+    "regime_diagnostics": "/home/ljgao/ljgao_code/CTA/outputs/stage4_regime_models/regime_diagnostics.md"
+  }
+}

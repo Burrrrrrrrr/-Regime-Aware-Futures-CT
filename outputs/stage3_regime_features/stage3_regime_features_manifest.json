@@ -1,0 +1,13 @@
+{
+  "stage": "stage3_regime_features",
+  "notes": [
+    "Stage3 builds regime features from Stage1 market panels and Stage2 candidate signals using t-asof data.",
+    "Environment features describe trend, volatility, correlation, carry, dispersion, and choppiness.",
+    "Stress overlay features describe drawdown, limits, margin, roll, liquidity, and missing-price pressure."
+  ],
+  "artifacts": {
+    "regime_feature_panel": "/home/ljgao/ljgao_code/CTA/outputs/stage3_regime_features/regime_feature_panel.parquet",
+    "regime_feature_metadata": "/home/ljgao/ljgao_code/CTA/outputs/stage3_regime_features/regime_feature_metadata.csv",
+    "regime_feature_quality_report": "/home/ljgao/ljgao_code/CTA/outputs/stage3_regime_features/regime_feature_quality_report.csv"
+  }
+}

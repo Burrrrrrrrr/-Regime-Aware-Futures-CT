@@ -1,0 +1,162 @@
+source_name,market,start_date,end_date,status,rows,raw_path,error
+akshare.get_futures_daily,CFFEX,2016-01-01,2016-12-31,cache_hit,4392,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.CFFEX.20160101_20161231.csv,
+akshare.get_futures_daily,CFFEX,2017-01-01,2017-12-31,cache_hit,4392,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.CFFEX.20170101_20171231.csv,
+akshare.get_futures_daily,CFFEX,2018-01-01,2018-12-31,cache_hit,4644,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.CFFEX.20180101_20181231.csv,
+akshare.get_futures_daily,CFFEX,2019-01-01,2019-12-31,cache_hit,5124,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.CFFEX.20190101_20191231.csv,
+akshare.get_futures_daily,CFFEX,2020-01-01,2020-12-31,error,0,,"ConnectionError: HTTPConnectionPool(host='www.cffex.com.cn', port=80): Read timed out."
+akshare.get_futures_daily,CFFEX,2020-01-01,2020-03-31,ok,1218,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.CFFEX.20200101_20200331.csv,
+akshare.get_futures_daily,CFFEX,2020-04-01,2020-06-30,ok,1239,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.CFFEX.20200401_20200630.csv,
+akshare.get_futures_daily,CFFEX,2020-07-01,2020-09-30,ok,1386,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.CFFEX.20200701_20200930.csv,
+akshare.get_futures_daily,CFFEX,2020-10-01,2020-12-31,ok,1260,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.CFFEX.20201001_20201231.csv,
+akshare.get_futures_daily,CFFEX,2021-01-01,2021-12-31,error,0,,"ConnectionError: HTTPConnectionPool(host='www.cffex.com.cn', port=80): Read timed out."
+akshare.get_futures_daily,CFFEX,2021-01-01,2021-03-31,ok,1218,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.CFFEX.20210101_20210331.csv,
+akshare.get_futures_daily,CFFEX,2021-04-01,2021-06-30,ok,1260,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.CFFEX.20210401_20210630.csv,
+akshare.get_futures_daily,CFFEX,2021-07-01,2021-09-30,ok,1344,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.CFFEX.20210701_20210930.csv,
+akshare.get_futures_daily,CFFEX,2021-10-01,2021-12-31,ok,1281,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.CFFEX.20211001_20211231.csv,
+akshare.get_futures_daily,CFFEX,2022-01-01,2022-12-31,ok,5522,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.CFFEX.20220101_20221231.csv,
+akshare.get_futures_daily,CFFEX,2023-01-01,2023-12-31,error,0,,"ConnectionError: HTTPConnectionPool(host='www.cffex.com.cn', port=80): Read timed out."
+akshare.get_futures_daily,CFFEX,2023-01-01,2023-03-31,ok,1475,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.CFFEX.20230101_20230331.csv,
+akshare.get_futures_daily,CFFEX,2023-04-01,2023-06-30,ok,1613,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.CFFEX.20230401_20230630.csv,
+akshare.get_futures_daily,CFFEX,2023-07-01,2023-09-30,ok,1792,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.CFFEX.20230701_20230930.csv,
+akshare.get_futures_daily,CFFEX,2023-10-01,2023-12-31,ok,1680,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.CFFEX.20231001_20231231.csv,
+akshare.get_futures_daily,CFFEX,2024-01-01,2024-12-31,error,0,,"ConnectionError: HTTPConnectionPool(host='www.cffex.com.cn', port=80): Read timed out."
+akshare.get_futures_daily,CFFEX,2024-01-01,2024-03-31,ok,1624,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.CFFEX.20240101_20240331.csv,
+akshare.get_futures_daily,CFFEX,2024-04-01,2024-06-30,ok,1652,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.CFFEX.20240401_20240630.csv,
+akshare.get_futures_daily,CFFEX,2024-07-01,2024-09-30,ok,1792,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.CFFEX.20240701_20240930.csv,
+akshare.get_futures_daily,CFFEX,2024-10-01,2024-12-31,ok,1708,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.CFFEX.20241001_20241231.csv,
+akshare.get_futures_daily,CFFEX,2025-01-01,2025-12-31,error,0,,"ReadTimeout: HTTPConnectionPool(host='www.cffex.com.cn', port=80): Read timed out. (read timeout=None)"
+akshare.get_futures_daily,CFFEX,2025-01-01,2025-03-31,ok,1596,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.CFFEX.20250101_20250331.csv,
+akshare.get_futures_daily,CFFEX,2025-04-01,2025-06-30,ok,1680,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.CFFEX.20250401_20250630.csv,
+akshare.get_futures_daily,CFFEX,2025-07-01,2025-09-30,ok,1848,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.CFFEX.20250701_20250930.csv,
+akshare.get_futures_daily,CFFEX,2025-10-01,2025-12-31,ok,1680,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.CFFEX.20251001_20251231.csv,
+akshare.get_futures_daily,CFFEX,2026-01-01,2026-06-02,cache_hit,2716,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.CFFEX.20260101_20260602.csv,
+akshare.get_futures_daily,SHFE,2016-01-01,2016-12-31,cache_hit,39264,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.SHFE.20160101_20161231.csv,
+akshare.get_futures_daily,SHFE,2017-01-01,2017-12-31,cache_hit,39302,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.SHFE.20170101_20171231.csv,
+akshare.get_futures_daily,SHFE,2018-01-01,2018-12-31,cache_hit,39826,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.SHFE.20180101_20181231.csv,
+akshare.get_futures_daily,SHFE,2019-01-01,2019-12-31,cache_hit,48512,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.SHFE.20190101_20191231.csv,
+akshare.get_futures_daily,SHFE,2020-01-01,2020-12-31,cache_hit,54568,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.SHFE.20200101_20201231.csv,
+akshare.get_futures_daily,SHFE,2021-01-01,2021-12-31,cache_hit,59161,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.SHFE.20210101_20211231.csv,
+akshare.get_futures_daily,SHFE,2022-01-01,2022-12-31,cache_hit,59736,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.SHFE.20220101_20221231.csv,
+akshare.get_futures_daily,SHFE,2023-01-01,2023-12-31,cache_hit,63082,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.SHFE.20230101_20231231.csv,
+akshare.get_futures_daily,SHFE,2024-01-01,2024-12-31,cache_hit,67630,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.SHFE.20240101_20241231.csv,
+akshare.get_futures_daily,SHFE,2025-01-01,2025-12-31,cache_hit,70170,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.SHFE.20250101_20251231.csv,
+akshare.get_futures_daily,SHFE,2026-01-01,2026-06-02,cache_hit,29609,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.SHFE.20260101_20260602.csv,
+akshare.get_futures_daily,INE,2016-01-01,2016-12-31,empty,0,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.INE.20160101_20161231.csv,
+akshare.get_futures_daily,INE,2017-01-01,2017-12-31,error,0,,IndexError: single positional indexer is out-of-bounds
+akshare.get_futures_daily,INE,2017-01-01,2017-03-31,empty,0,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.INE.20170101_20170331.csv,
+akshare.get_futures_daily,INE,2017-04-01,2017-06-30,empty,0,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.INE.20170401_20170630.csv,
+akshare.get_futures_daily,INE,2017-07-01,2017-09-30,error,0,,IndexError: single positional indexer is out-of-bounds
+akshare.get_futures_daily,INE,2017-10-01,2017-12-31,error,0,,IndexError: single positional indexer is out-of-bounds
+akshare.get_futures_daily,INE,2018-01-01,2018-12-31,error,0,,IndexError: single positional indexer is out-of-bounds
+akshare.get_futures_daily,INE,2018-01-01,2018-03-31,error,0,,IndexError: single positional indexer is out-of-bounds
+akshare.get_futures_daily,INE,2018-04-01,2018-06-30,error,0,,"ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))"
+akshare.get_futures_daily,INE,2018-07-01,2018-09-30,error,0,,"ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))"
+akshare.get_futures_daily,INE,2018-10-01,2018-12-31,ok,1200,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.INE.20181001_20181231.csv,
+akshare.get_futures_daily,INE,2019-01-01,2019-12-31,cache_hit,5717,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.INE.20190101_20191231.csv,
+akshare.get_futures_daily,INE,2020-01-01,2020-12-31,cache_hit,9380,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.INE.20200101_20201231.csv,
+akshare.get_futures_daily,INE,2021-01-01,2021-12-31,ok,13963,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.INE.20210101_20211231.csv,
+akshare.get_futures_daily,INE,2022-01-01,2022-12-31,ok,13940,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.INE.20220101_20221231.csv,
+akshare.get_futures_daily,INE,2023-01-01,2023-12-31,cache_hit,14726,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.INE.20230101_20231231.csv,
+akshare.get_futures_daily,INE,2024-01-01,2024-12-31,cache_hit,15842,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.INE.20240101_20241231.csv,
+akshare.get_futures_daily,INE,2025-01-01,2025-12-31,ok,15942,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.INE.20250101_20251231.csv,
+akshare.get_futures_daily,INE,2026-01-01,2026-06-02,ok,6523,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.INE.20260101_20260602.csv,
+akshare.get_futures_daily,DCE,2016-01-01,2016-12-31,error,0,,JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+akshare.get_futures_daily,DCE,2016-01-01,2016-03-31,error,0,,JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+akshare.get_futures_daily,DCE,2016-04-01,2016-06-30,error,0,,JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+akshare.get_futures_daily,DCE,2016-07-01,2016-09-30,error,0,,JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+akshare.get_futures_daily,DCE,2016-10-01,2016-12-31,error,0,,JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+akshare.get_futures_daily,DCE,2017-01-01,2017-12-31,error,0,,JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+akshare.get_futures_daily,DCE,2017-01-01,2017-03-31,error,0,,JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+akshare.get_futures_daily,DCE,2017-04-01,2017-06-30,error,0,,JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+akshare.get_futures_daily,DCE,2017-07-01,2017-09-30,error,0,,JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+akshare.get_futures_daily,DCE,2017-10-01,2017-12-31,error,0,,JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+akshare.get_futures_daily,DCE,2018-01-01,2018-12-31,error,0,,JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+akshare.get_futures_daily,DCE,2018-01-01,2018-03-31,error,0,,JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+akshare.get_futures_daily,DCE,2018-04-01,2018-06-30,error,0,,JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+akshare.get_futures_daily,DCE,2018-07-01,2018-09-30,error,0,,JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+akshare.get_futures_daily,DCE,2018-10-01,2018-12-31,error,0,,JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+akshare.get_futures_daily,DCE,2019-01-01,2019-12-31,error,0,,JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+akshare.get_futures_daily,DCE,2019-01-01,2019-03-31,error,0,,JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+akshare.get_futures_daily,DCE,2019-04-01,2019-06-30,error,0,,JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+akshare.get_futures_daily,DCE,2019-07-01,2019-09-30,error,0,,JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+akshare.get_futures_daily,DCE,2019-10-01,2019-12-31,error,0,,JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+akshare.get_futures_daily,DCE,2020-01-01,2020-12-31,error,0,,JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+akshare.get_futures_daily,DCE,2020-01-01,2020-03-31,error,0,,JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+akshare.get_futures_daily,DCE,2020-04-01,2020-06-30,error,0,,JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+akshare.get_futures_daily,DCE,2020-07-01,2020-09-30,error,0,,JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+akshare.get_futures_daily,DCE,2020-10-01,2020-12-31,error,0,,JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+akshare.get_futures_daily,DCE,2021-01-01,2021-12-31,error,0,,JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+akshare.get_futures_daily,DCE,2021-01-01,2021-03-31,error,0,,JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+akshare.get_futures_daily,DCE,2021-04-01,2021-06-30,error,0,,JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+akshare.get_futures_daily,DCE,2021-07-01,2021-09-30,error,0,,JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+akshare.get_futures_daily,DCE,2021-10-01,2021-12-31,error,0,,JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+akshare.get_futures_daily,DCE,2022-01-01,2022-12-31,error,0,,JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+akshare.get_futures_daily,DCE,2022-01-01,2022-03-31,error,0,,JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+akshare.get_futures_daily,DCE,2022-04-01,2022-06-30,error,0,,JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+akshare.get_futures_daily,DCE,2022-07-01,2022-09-30,error,0,,JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+akshare.get_futures_daily,DCE,2022-10-01,2022-12-31,error,0,,JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+akshare.get_futures_daily,DCE,2023-01-01,2023-12-31,error,0,,JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+akshare.get_futures_daily,DCE,2023-01-01,2023-03-31,error,0,,JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+akshare.get_futures_daily,DCE,2023-04-01,2023-06-30,error,0,,JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+akshare.get_futures_daily,DCE,2023-07-01,2023-09-30,error,0,,JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+akshare.get_futures_daily,DCE,2023-10-01,2023-12-31,error,0,,JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+akshare.get_futures_daily,DCE,2024-01-01,2024-12-31,error,0,,JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+akshare.get_futures_daily,DCE,2024-01-01,2024-03-31,error,0,,JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+akshare.get_futures_daily,DCE,2024-04-01,2024-06-30,error,0,,JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+akshare.get_futures_daily,DCE,2024-07-01,2024-09-30,error,0,,JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+akshare.get_futures_daily,DCE,2024-10-01,2024-12-31,error,0,,JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+akshare.get_futures_daily,DCE,2025-01-01,2025-12-31,error,0,,JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+akshare.get_futures_daily,DCE,2025-01-01,2025-03-31,error,0,,JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+akshare.get_futures_daily,DCE,2025-04-01,2025-06-30,error,0,,JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+akshare.get_futures_daily,DCE,2025-07-01,2025-09-30,error,0,,JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+akshare.get_futures_daily,DCE,2025-10-01,2025-12-31,error,0,,JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+akshare.get_futures_daily,DCE,2026-01-01,2026-06-02,error,0,,JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+akshare.get_futures_daily,DCE,2026-01-01,2026-03-31,error,0,,JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+akshare.get_futures_daily,DCE,2026-04-01,2026-06-02,error,0,,JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+akshare.get_futures_daily,CZCE,2016-01-01,2016-12-31,timeout,0,,_AkShareRequestTimeout: AkShare request exceeded 45 seconds
+akshare.get_futures_daily,CZCE,2016-01-01,2016-03-31,ok,7906,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.CZCE.20160101_20160331.csv,
+akshare.get_futures_daily,CZCE,2016-04-01,2016-06-30,ok,8174,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.CZCE.20160401_20160630.csv,
+akshare.get_futures_daily,CZCE,2016-07-01,2016-09-30,ok,8576,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.CZCE.20160701_20160930.csv,
+akshare.get_futures_daily,CZCE,2016-10-01,2016-12-31,ok,8040,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.CZCE.20161001_20161231.csv,
+akshare.get_futures_daily,CZCE,2017-01-01,2017-12-31,error,0,,"ReadTimeout: HTTPSConnectionPool(host='www.czce.com.cn', port=443): Read timed out. (read timeout=None)"
+akshare.get_futures_daily,CZCE,2017-01-01,2017-03-31,ok,7906,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.CZCE.20170101_20170331.csv,
+akshare.get_futures_daily,CZCE,2017-04-01,2017-06-30,ok,8040,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.CZCE.20170401_20170630.csv,
+akshare.get_futures_daily,CZCE,2017-07-01,2017-09-30,ok,8969,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.CZCE.20170701_20170930.csv,
+akshare.get_futures_daily,CZCE,2017-10-01,2017-12-31,ok,8704,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.CZCE.20171001_20171231.csv,
+akshare.get_futures_daily,CZCE,2018-01-01,2018-12-31,error,0,,"ReadTimeout: HTTPSConnectionPool(host='www.czce.com.cn', port=443): Read timed out. (read timeout=None)"
+akshare.get_futures_daily,CZCE,2018-01-01,2018-03-31,ok,8970,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.CZCE.20180101_20180331.csv,
+akshare.get_futures_daily,CZCE,2018-04-01,2018-06-30,ok,9148,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.CZCE.20180401_20180630.csv,
+akshare.get_futures_daily,CZCE,2018-07-01,2018-09-30,ok,9665,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.CZCE.20180701_20180930.csv,
+akshare.get_futures_daily,CZCE,2018-10-01,2018-12-31,ok,9000,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.CZCE.20181001_20181231.csv,
+akshare.get_futures_daily,CZCE,2019-01-01,2019-12-31,error,0,,"SSLError: HTTPSConnectionPool(host='www.czce.com.cn', port=443): Max retries exceeded with url: /cn/DFSStaticFiles/Future/2019/20190814/FutureDataDaily.txt (Caused by SSLError(_AkShareRequestTimeout('AkShare request exceeded 45 seconds')))"
+akshare.get_futures_daily,CZCE,2019-01-01,2019-03-31,ok,8700,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.CZCE.20190101_20190331.csv,
+akshare.get_futures_daily,CZCE,2019-04-01,2019-06-30,ok,9160,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.CZCE.20190401_20190630.csv,
+akshare.get_futures_daily,CZCE,2019-07-01,2019-09-30,ok,10359,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.CZCE.20190701_20190930.csv,
+akshare.get_futures_daily,CZCE,2019-10-01,2019-12-31,ok,10205,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.CZCE.20191001_20191231.csv,
+akshare.get_futures_daily,CZCE,2020-01-01,2020-12-31,error,0,,"ConnectionError: HTTPSConnectionPool(host='www.czce.com.cn', port=443): Read timed out."
+akshare.get_futures_daily,CZCE,2020-01-01,2020-03-31,ok,10124,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.CZCE.20200101_20200331.csv,
+akshare.get_futures_daily,CZCE,2020-04-01,2020-06-30,ok,10346,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.CZCE.20200401_20200630.csv,
+akshare.get_futures_daily,CZCE,2020-07-01,2020-09-30,ok,11730,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.CZCE.20200701_20200930.csv,
+akshare.get_futures_daily,CZCE,2020-10-01,2020-12-31,ok,11132,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.CZCE.20201001_20201231.csv,
+akshare.get_futures_daily,CZCE,2021-01-01,2021-12-31,error,0,,"ReadTimeout: HTTPSConnectionPool(host='www.czce.com.cn', port=443): Read timed out. (read timeout=None)"
+akshare.get_futures_daily,CZCE,2021-01-01,2021-03-31,ok,11100,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.CZCE.20210101_20210331.csv,
+akshare.get_futures_daily,CZCE,2021-04-01,2021-06-30,ok,11850,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.CZCE.20210401_20210630.csv,
+akshare.get_futures_daily,CZCE,2021-07-01,2021-09-30,ok,12672,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.CZCE.20210701_20210930.csv,
+akshare.get_futures_daily,CZCE,2021-10-01,2021-12-31,ok,12078,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.CZCE.20211001_20211231.csv,
+akshare.get_futures_daily,CZCE,2022-01-01,2022-12-31,error,0,,"ConnectionError: HTTPConnectionPool(host='www.czce.com.cn', port=80): Read timed out."
+akshare.get_futures_daily,CZCE,2022-01-01,2022-03-31,ok,11484,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.CZCE.20220101_20220331.csv,
+akshare.get_futures_daily,CZCE,2022-04-01,2022-06-30,ok,11682,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.CZCE.20220401_20220630.csv,
+akshare.get_futures_daily,CZCE,2022-07-01,2022-09-30,ok,12870,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.CZCE.20220701_20220930.csv,
+akshare.get_futures_daily,CZCE,2022-10-01,2022-12-31,ok,11880,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.CZCE.20221001_20221231.csv,
+akshare.get_futures_daily,CZCE,2023-01-01,2023-12-31,error,0,,"ConnectionError: HTTPSConnectionPool(host='www.czce.com.cn', port=443): Max retries exceeded with url: /cn/DFSStaticFiles/Future/2023/20230804/FutureDataDaily.txt (Caused by NewConnectionError(""HTTPSConnection(host='www.czce.com.cn', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable""))"
+akshare.get_futures_daily,CZCE,2023-01-01,2023-03-31,ok,11682,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.CZCE.20230101_20230331.csv,
+akshare.get_futures_daily,CZCE,2023-04-01,2023-06-30,ok,11682,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.CZCE.20230401_20230630.csv,
+akshare.get_futures_daily,CZCE,2023-07-01,2023-09-30,ok,12772,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.CZCE.20230701_20230930.csv,
+akshare.get_futures_daily,CZCE,2023-10-01,2023-12-31,ok,12668,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.CZCE.20231001_20231231.csv,
+akshare.get_futures_daily,CZCE,2024-01-01,2024-12-31,cache_hit,54206,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.CZCE.20240101_20241231.csv,
+akshare.get_futures_daily,CZCE,2025-01-01,2025-12-31,error,0,,"ConnectionError: HTTPSConnectionPool(host='www.czce.com.cn', port=443): Max retries exceeded with url: /cn/DFSStaticFiles/Future/2025/20250730/FutureDataDaily.txt (Caused by NewConnectionError(""HTTPSConnection(host='www.czce.com.cn', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable""))"
+akshare.get_futures_daily,CZCE,2025-01-01,2025-03-31,ok,13346,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.CZCE.20250101_20250331.csv,
+akshare.get_futures_daily,CZCE,2025-04-01,2025-06-30,ok,14011,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.CZCE.20250401_20250630.csv,
+akshare.get_futures_daily,CZCE,2025-07-01,2025-09-30,ok,15712,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.CZCE.20250701_20250930.csv,
+akshare.get_futures_daily,CZCE,2025-10-01,2025-12-31,ok,14463,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.CZCE.20251001_20251231.csv,
+akshare.get_futures_daily,CZCE,2026-01-01,2026-06-02,cache_hit,23387,/home/ljgao/ljgao_code/CTA/data_raw/stage1/20160101_20260602/akshare.get_futures_daily.CZCE.20260101_20260602.csv,

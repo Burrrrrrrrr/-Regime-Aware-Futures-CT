@@ -1,0 +1,16 @@
+version: 1
+description: "Futures transaction cost model with pressure scenarios."
+
+base_cost:
+  fee_source: exchange_or_broker_metadata
+  spread_ticks: 1.0
+  slippage_ticks: 0.5
+  impact_coeff: 0.0
+  roll_cost_multiplier: 1.0
+
+stress_cost:
+  cost_multipliers: [1.0, 2.0, 3.0]
+  stress_regime_extra_impact_multiplier: 1.5
+  limit_hit_extra_slippage_ticks: 2.0
+
+formula: "fee + spread/2 + slippage_ticks*tick_value + impact_coeff*abs(trade)/ADV"

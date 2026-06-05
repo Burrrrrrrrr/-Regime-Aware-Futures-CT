@@ -1,0 +1,6 @@
+artifact,path,exists,size_bytes
+experiment_comparison,/home/ljgao/ljgao_code/CTA/outputs/stage9_ablation_robustness/experiment_comparison.csv,True,128
+ablation_results,/home/ljgao/ljgao_code/CTA/outputs/stage9_ablation_robustness/ablation_results.csv,True,58
+robustness_results,/home/ljgao/ljgao_code/CTA/outputs/stage9_ablation_robustness/robustness_results.csv,True,58
+statistical_tests,/home/ljgao/ljgao_code/CTA/outputs/stage9_ablation_robustness/statistical_tests.csv,True,73
+manifest,/home/ljgao/ljgao_code/CTA/outputs/stage9_ablation_robustness/stage9_ablation_robustness_manifest.json,True,606

@@ -1,0 +1,5 @@
+artifact,path,exists,size_bytes
+signal_sleeves,/home/ljgao/ljgao_code/CTA/outputs/stage2_signal_sleeves/signal_sleeves.parquet,True,74004610
+signal_metadata,/home/ljgao/ljgao_code/CTA/outputs/stage2_signal_sleeves/signal_metadata.csv,True,24636
+signal_quality_report,/home/ljgao/ljgao_code/CTA/outputs/stage2_signal_sleeves/signal_quality_report.csv,True,6064
+manifest,/home/ljgao/ljgao_code/CTA/outputs/stage2_signal_sleeves/stage2_signal_sleeves_manifest.json,True,697

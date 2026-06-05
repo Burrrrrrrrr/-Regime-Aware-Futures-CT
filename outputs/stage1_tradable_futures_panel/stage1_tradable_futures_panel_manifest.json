@@ -1,0 +1,15 @@
+{
+  "stage": "stage1_tradable_futures_panel",
+  "notes": [
+    "Some AkShare daily market calls failed; see daily_source_audit.csv.",
+    "DCE daily data is missing from AkShare get_futures_daily in this run; DCE instruments are flagged in data_quality_report.csv."
+  ],
+  "artifacts": {
+    "tradable_contract_panel": "/home/ljgao/ljgao_code/CTA/outputs/stage1_tradable_futures_panel/tradable_contract_panel.parquet",
+    "research_continuous_panel": "/home/ljgao/ljgao_code/CTA/outputs/stage1_tradable_futures_panel/research_continuous_panel.parquet",
+    "roll_execution_calendar": "/home/ljgao/ljgao_code/CTA/outputs/stage1_tradable_futures_panel/roll_execution_calendar.csv",
+    "data_quality_report": "/home/ljgao/ljgao_code/CTA/outputs/stage1_tradable_futures_panel/data_quality_report.csv",
+    "daily_source_audit": "/home/ljgao/ljgao_code/CTA/outputs/stage1_tradable_futures_panel/daily_source_audit.csv",
+    "raw_source_files": "/home/ljgao/ljgao_code/CTA/outputs/stage1_tradable_futures_panel/raw_source_files.json"
+  }
+}

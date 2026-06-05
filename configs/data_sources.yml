@@ -1,0 +1,59 @@
+version: 1
+description: "Stage0 data-source priorities for China futures metadata and exchange-rule inputs."
+
+stage0:
+  as_of_date: null
+  lookback_calendar_start: "2000-01-01"
+  lookback_calendar_end: "2030-12-31"
+  raw_subdir: stage0
+
+  primary:
+    provider: akshare
+    enabled: true
+    write_raw_snapshots: true
+    contract_info:
+      CFFEX: futures_contract_info_cffex
+      SHFE: futures_contract_info_shfe
+      INE: futures_contract_info_ine
+      DCE: futures_contract_info_dce
+      CZCE: futures_contract_info_czce
+    settlement_parameters:
+      enabled: true
+      markets: [CFFEX, SHFE, INE, CZCE]
+      unsupported_markets: [DCE]
+      function: futures_settle
+    rule_snapshot:
+      enabled: true
+      function: futures_rule
+    commission_snapshot:
+      enabled: true
+      function: futures_comm_js
+    trading_calendar:
+      enabled: true
+      function: tool_trade_date_hist_sina
+
+  official_verification:
+    enabled: true
+    mode: source_registry_and_static_spec_seed
+    note: "Official exchange URLs are recorded as authority references; live parsing is deferred to dedicated exchange parsers."
+
+stage1:
+  description: "First-pass daily futures panel using AkShare get_futures_daily and Stage0 metadata."
+  start_date: "2016-01-01"
+  end_date: null
+  raw_subdir: stage1
+  primary:
+    provider: akshare
+    enabled: true
+    function: get_futures_daily
+    markets: [CFFEX, SHFE, INE, DCE, CZCE]
+    write_raw_snapshots: true
+    chunk_years: 1
+    retry_failed_with_chunk_months: 3
+    request_timeout_seconds: 45
+    reuse_raw_snapshots: true
+  active_contract:
+    decision_uses_prior_trade_date: true
+    rank_by: [open_interest, volume]
+    drop_rows_without_active_price: true
+    note: "Active/next contract for trade_date t is selected from t-1 contract volume/OI when available."

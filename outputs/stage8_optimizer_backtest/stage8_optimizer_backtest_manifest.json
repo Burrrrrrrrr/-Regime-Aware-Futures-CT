@@ -1,0 +1,12 @@
+{
+  "stage": "stage8_optimizer_backtest",
+  "notes": [
+    "Stage B converts alpha into legal futures positions after margin, liquidity, and rounding checks."
+  ],
+  "artifacts": {
+    "target_weights": "/home/ljgao/ljgao_code/CTA/outputs/stage8_optimizer_backtest/target_weights.parquet",
+    "optimizer_status": "/home/ljgao/ljgao_code/CTA/outputs/stage8_optimizer_backtest/optimizer_status.csv",
+    "trade_ledger": "/home/ljgao/ljgao_code/CTA/outputs/stage8_optimizer_backtest/trade_ledger.csv",
+    "strategy_daily_returns": "/home/ljgao/ljgao_code/CTA/outputs/stage8_optimizer_backtest/strategy_daily_returns.csv"
+  }
+}

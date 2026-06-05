@@ -1,0 +1,10 @@
+{
+  "stage": "stage10_report",
+  "notes": [
+    "Report should include failed hypotheses and not only best NAV curves."
+  ],
+  "artifacts": {
+    "final_report_outline": "/home/ljgao/ljgao_code/CTA/outputs/stage10_report/final_report_outline.md",
+    "delivery_manifest": "/home/ljgao/ljgao_code/CTA/outputs/stage10_report/delivery_manifest.csv"
+  }
+}

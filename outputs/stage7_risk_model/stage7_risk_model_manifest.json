@@ -1,0 +1,13 @@
+{
+  "stage": "stage7_risk_model",
+  "notes": [
+    "Risk inputs must use as-of data only and support stress covariance shrinkage."
+  ],
+  "artifacts": {
+    "rolling_covariance_panel": "/home/ljgao/ljgao_code/CTA/outputs/stage7_risk_model/rolling_covariance_panel.parquet",
+    "stress_covariance_panel": "/home/ljgao/ljgao_code/CTA/outputs/stage7_risk_model/stress_covariance_panel.parquet",
+    "margin_panel": "/home/ljgao/ljgao_code/CTA/outputs/stage7_risk_model/margin_panel.csv",
+    "cost_panel": "/home/ljgao/ljgao_code/CTA/outputs/stage7_risk_model/cost_panel.csv",
+    "risk_model_diagnostics": "/home/ljgao/ljgao_code/CTA/outputs/stage7_risk_model/risk_model_diagnostics.csv"
+  }
+}
