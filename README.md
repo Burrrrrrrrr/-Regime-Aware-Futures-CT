@@ -20,8 +20,9 @@ The design follows `Regime_Aware_Futures_CTA_Proposal.docx` and splits the resea
 | Stage2 | `scripts/build_stage2_signal_sleeves.py` | Trend, carry, basis, reversal, volume/OI, liquidity signals. |
 | Stage3 | `scripts/build_stage3_regime_features.py` | Regime feature panel for environment and stress heads. |
 | Stage4 | `scripts/build_stage4_regime_models.py` | Environment regime model and stress overlay probabilities. |
-| Stage4B | `scripts/build_stage4b_sector_regime.py` | Sector-level environment and stress regime probabilities. |
+| Stage4B | `scripts/build_stage4b_sector_regime.py` | Stabilized sector-level environment and stress regime probabilities. |
 | Stage4C | `scripts/build_stage4c_instrument_regime.py` | Instrument-level environment and stress regime probabilities. |
+| Stage4C Interpretation | `scripts/build_stage4c_regime_interpretation.py` | Instrument-level regime driver interpretation, label audit, and plots. |
 | Stage5 | `scripts/build_stage5_signal_attribution.py` | Conditional signal performance by regime. |
 | Stage6 | `scripts/build_stage6_dynamic_signal_allocation.py` | Regime-aware signal sleeve weights and alpha signal. |
 | Stage7 | `scripts/build_stage7_risk_model.py` | Rolling covariance, stress covariance, margin/cost risk inputs. |
@@ -112,17 +113,27 @@ Run sector and instrument regime models:
 ```bash
 python3 scripts/build_stage4b_sector_regime.py
 python3 scripts/build_stage4c_instrument_regime.py
+MPLCONFIGDIR=/tmp/matplotlib python3 scripts/build_stage4c_regime_interpretation.py
 ```
 
 Stage4B and Stage4C consume the Stage3 `scope=sector` and `scope=instrument`
 feature rows. Each sector or instrument is fitted independently with expanding
 yearly OOS refits and filtered probabilities only. The preprocessing protocol
 matches Stage4A: GARCH shock extraction, entity-aware residualisation, and
-robust scaling. The environment primary model is Student-t HMM with Student-t
-mixture benchmark. The stress primary model is rolling Wasserstein distance
-with stress T-HMM and Student-t mixture benchmarks.
+robust scaling. Stage4B sector and Stage4C instrument environment regimes use
+a stabilized Student-t HMM primary with dynamic state count, adaptive
+persistence gates, slow-feature selection, and hysteresis/min-dwell timeline
+stabilization. Stage4B uses slower sector-level persistence targets than
+Stage4C because sector environments are intended to be higher-level market
+context. The Student-t mixture remains a benchmark. The stress primary model
+is rolling Wasserstein distance with stress T-HMM and Student-t mixture
+benchmarks.
 Outputs are written under `outputs/stage4b_sector_regime/` and
-`outputs/stage4c_instrument_regime/`.
+`outputs/stage4c_instrument_regime/`. Stage4B and Stage4C also write
+environment stability diagnostics, feature-role audit, raw timeline, and
+v1-v2 comparison artifacts. Stage4C writes post-processing interpretation
+artifacts under
+`outputs/stage4c_instrument_regime/interpretation/`.
 
 Run tests without loading global pytest plugins:
 
@@ -141,7 +152,7 @@ The wrapper sets `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1` so unrelated environment plu
 
 ## Current State
 
-Stage0 through Stage4C are implemented and have been run on the current daily
-research panel. Stage5 onward still provides stable file contracts and will be
-filled once regime-conditioned signal attribution and portfolio construction are
-connected.
+Stage0 through Stage4C and Stage4C interpretation are implemented and have
+been run on the current daily research panel. Stage5 onward still provides
+stable file contracts and will be filled once regime-conditioned signal
+attribution and portfolio construction are connected.

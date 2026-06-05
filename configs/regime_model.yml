@@ -108,6 +108,8 @@ stage4_hierarchical:
   refit_frequency: yearly
   min_train_observations: 504
   min_feature_coverage: 0.70
+  sector_parallel_workers: 3
+  instrument_parallel_workers: 4
   sector_environment_max_features: 12
   sector_stress_max_features: 10
   instrument_environment_max_features: 10
@@ -119,19 +121,60 @@ stage4_hierarchical:
   max_state_share: 0.90
 
   environment_t_hmm:
-    k_values: [4]
+    k_values: [2, 3, 4]
     df_values: [8]
     seeds: [11]
     max_iter: 12
     tol: 1.0e-4
     sticky: 8.0
+    sticky_values: [8, 16, 32, 64]
+    kmeans_n_init: 1
 
   environment_t_mixture:
-    k_values: [4]
+    k_values: [2, 3, 4]
     df_values: [8]
     seeds: [11]
     max_iter: 12
     tol: 1.0e-4
+    kmeans_n_init: 1
+
+  environment_stabilization:
+    sector_baseline_min_avg_duration_days:
+      financial_index: 8
+      treasury: 12
+      metals: 12
+      black: 12
+      energy_chem: 12
+      agriculture: 15
+    default_min_avg_duration_days: 12
+    fast_feature_share_threshold: 0.40
+    fast_feature_duration_add_days: 3
+    min_target_duration_days: 8
+    max_target_duration_days: 20
+    min_self_transition_prob: 0.80
+    min_state_share: 0.05
+    max_state_share: 0.80
+    switch_margin: 0.10
+    current_state_min_probability: 0.45
+
+  sector_environment_stabilization:
+    sector_baseline_min_avg_duration_days:
+      financial_index: 10
+      treasury: 15
+      metals: 15
+      black: 15
+      energy_chem: 15
+      agriculture: 18
+    default_min_avg_duration_days: 15
+    fast_feature_share_threshold: 0.40
+    fast_feature_duration_add_days: 3
+    min_target_duration_days: 10
+    max_target_duration_days: 25
+    min_self_transition_prob: 0.80
+    min_state_share: 0.05
+    max_state_share: 0.80
+    switch_margin: 0.12
+    current_state_min_probability: 0.45
 
   stress_wasserstein:
     windows: [40]

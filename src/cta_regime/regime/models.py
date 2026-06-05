@@ -10,6 +10,7 @@ This module implements a CTA daily upgrade of the regime_v5 workflow:
 
 from __future__ import annotations
 
+from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
 import json
@@ -19,7 +20,7 @@ from typing import Any
 
 import numpy as np
 import pandas as pd
-from scipy.special import gammaln, logsumexp
+from scipy.special import gammaln
 from scipy.stats import wasserstein_distance
 from sklearn.cluster import KMeans
 
@@ -30,6 +31,16 @@ from cta_regime.schemas import REGIME_PROBABILITY_COLUMNS
 def _stage4_log(message: str, cfg: dict[str, Any]) -> None:
     if bool(cfg.get("stage4", {}).get("verbose", True)):
         print(f"[Stage4] {message}", flush=True)
+
+
+def _fast_logsumexp(values: np.ndarray, axis: int | None = None) -> np.ndarray | float:
+    arr = np.asarray(values, dtype="float64")
+    if axis is None:
+        max_value = float(np.max(arr))
+        return max_value + float(np.log(np.exp(arr - max_value).sum()))
+    max_value = np.max(arr, axis=axis, keepdims=True)
+    summed = np.exp(arr - max_value).sum(axis=axis, keepdims=True)
+    return np.squeeze(max_value + np.log(summed), axis=axis)
 
 
 STATE_PROFILE_COLUMNS = [
@@ -45,6 +56,9 @@ STATE_PROFILE_COLUMNS = [
     "mean_probability",
     "profile_score",
     "model_id",
+    "target_min_avg_duration_days",
+    "stability_status",
+    "passes_stability_gate",
 ]
 
 MODEL_SELECTION_COLUMNS = [
@@ -63,6 +77,13 @@ MODEL_SELECTION_COLUMNS = [
     "max_state_share",
     "avg_confidence",
     "avg_duration_days",
+    "median_duration_days",
+    "min_self_transition_prob",
+    "target_min_avg_duration_days",
+    "stability_status",
+    "stability_penalty",
+    "feature_role_fast_share",
+    "sticky",
     "selected",
     "notes",
 ]
@@ -140,8 +161,46 @@ ENTITY_FEATURE_SELECTION_COLUMNS = [
     "feature_group",
     "coverage",
     "std",
+    "feature_role",
+    "exclusion_reason",
     "selected",
     "rank",
+]
+
+ENTITY_ENVIRONMENT_STABILITY_COLUMNS = [
+    "scope",
+    "sector",
+    "instrument",
+    "target_min_avg_duration_days",
+    "min_dwell_days",
+    "stability_status",
+    "passes_stability_gate",
+    "state_count",
+    "min_state_share",
+    "max_state_share",
+    "min_avg_duration_days",
+    "min_median_duration_days",
+    "min_self_transition_prob",
+    "raw_switch_count",
+    "raw_avg_run_days",
+    "stabilized_switch_count",
+    "stabilized_avg_run_days",
+    "feature_role_fast_share",
+]
+
+ENTITY_ENVIRONMENT_COMPARISON_COLUMNS = [
+    "scope",
+    "sector",
+    "instrument",
+    "previous_available",
+    "v1_switch_count",
+    "v1_avg_run_days",
+    "v1_state_count",
+    "v2_switch_count",
+    "v2_avg_run_days",
+    "v2_state_count",
+    "target_min_avg_duration_days",
+    "stability_status",
 ]
 
 ENTITY_FEATURE_VALUE_COLUMNS = [
@@ -608,14 +667,14 @@ def _log_multivariate_t_diag(x: np.ndarray, means: np.ndarray, variances: np.nda
     return out
 
 
-def _initial_labels(x: np.ndarray, k: int, seed: int) -> np.ndarray:
+def _initial_labels(x: np.ndarray, k: int, seed: int, *, n_init: int = 1) -> np.ndarray:
     if x.shape[0] <= k:
         return np.arange(x.shape[0]) % k
-    return KMeans(n_clusters=k, n_init=10, random_state=seed).fit_predict(x)
+    return KMeans(n_clusters=k, n_init=max(int(n_init), 1), random_state=seed).fit_predict(x)
 
 
-def _init_mixture_params(x: np.ndarray, k: int, seed: int) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    labels = _initial_labels(x, k, seed)
+def _init_mixture_params(x: np.ndarray, k: int, seed: int, *, n_init: int = 1) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    labels = _initial_labels(x, k, seed, n_init=n_init)
     n, p = x.shape
     weights = np.empty(k)
     means = np.empty((k, p))
@@ -635,15 +694,15 @@ def _init_mixture_params(x: np.ndarray, k: int, seed: int) -> tuple[np.ndarray, 
     return weights / weights.sum(), means, variances
 
 
-def fit_student_t_mixture(x: np.ndarray, *, k: int, df: float, seed: int, max_iter: int, tol: float) -> StudentTMixtureResult:
+def fit_student_t_mixture(x: np.ndarray, *, k: int, df: float, seed: int, max_iter: int, tol: float, kmeans_n_init: int = 1) -> StudentTMixtureResult:
     n, p = x.shape
-    weights, means, variances = _init_mixture_params(x, k, seed)
+    weights, means, variances = _init_mixture_params(x, k, seed, n_init=kmeans_n_init)
     posterior = np.full((n, k), 1.0 / k)
     prev = -np.inf
     converged = False
     for iteration in range(1, max_iter + 1):
         weighted = _log_multivariate_t_diag(x, means, variances, df) + np.log(np.maximum(weights, 1e-12))
-        norm = logsumexp(weighted, axis=1)
+        norm = _fast_logsumexp(weighted, axis=1)
         loglik = float(norm.sum())
         posterior = np.exp(weighted - norm[:, None])
         if np.isfinite(prev) and abs(loglik - prev) < tol * (1.0 + abs(prev)):
@@ -665,7 +724,7 @@ def fit_student_t_mixture(x: np.ndarray, *, k: int, df: float, seed: int, max_it
         weights = np.maximum(weights, 1e-4)
         weights = weights / weights.sum()
     weighted = _log_multivariate_t_diag(x, means, variances, df) + np.log(np.maximum(weights, 1e-12))
-    norm = logsumexp(weighted, axis=1)
+    norm = _fast_logsumexp(weighted, axis=1)
     posterior = np.exp(weighted - norm[:, None])
     return StudentTMixtureResult(k, df, seed, converged, iteration, float(norm.sum()), weights, means, variances, posterior)
 
@@ -677,34 +736,31 @@ def _forward_backward(log_emission: np.ndarray, initial: np.ndarray, transition:
     log_alpha = np.empty((n, k), dtype="float64")
     log_beta = np.zeros((n, k), dtype="float64")
     log_alpha[0] = log_initial + log_emission[0]
-    log_alpha[0] -= logsumexp(log_alpha[0])
+    norm0 = float(_fast_logsumexp(log_alpha[0]))
+    loglik = norm0
+    log_alpha[0] -= norm0
     for t in range(1, n):
-        log_alpha[t] = log_emission[t] + logsumexp(log_alpha[t - 1][:, None] + log_transition, axis=0)
-        log_alpha[t] -= logsumexp(log_alpha[t])
+        log_alpha[t] = log_emission[t] + _fast_logsumexp(log_alpha[t - 1][:, None] + log_transition, axis=0)
+        norm_t = float(_fast_logsumexp(log_alpha[t]))
+        loglik += norm_t
+        log_alpha[t] -= norm_t
     for t in range(n - 2, -1, -1):
-        log_beta[t] = logsumexp(log_transition + log_emission[t + 1][None, :] + log_beta[t + 1][None, :], axis=1)
-        log_beta[t] -= logsumexp(log_beta[t])
+        log_beta[t] = _fast_logsumexp(log_transition + log_emission[t + 1][None, :] + log_beta[t + 1][None, :], axis=1)
+        log_beta[t] -= _fast_logsumexp(log_beta[t])
     log_gamma = log_alpha + log_beta
-    log_gamma -= logsumexp(log_gamma, axis=1)[:, None]
+    log_gamma -= _fast_logsumexp(log_gamma, axis=1)[:, None]
     gamma = np.exp(log_gamma)
-    xi = np.zeros((max(n - 1, 0), k, k), dtype="float64")
+    xi_sum = np.zeros((k, k), dtype="float64")
     for t in range(n - 1):
         value = log_alpha[t][:, None] + log_transition + log_emission[t + 1][None, :] + log_beta[t + 1][None, :]
-        value -= logsumexp(value)
-        xi[t] = np.exp(value)
-    # approximate normalized loglik from scaling-free alpha recursions
-    raw = log_initial + log_emission[0]
-    loglik = float(logsumexp(raw))
-    for t in range(1, n):
-        raw = log_emission[t] + logsumexp(raw[:, None] + log_transition, axis=0)
-        loglik += float(logsumexp(raw))
-        raw -= logsumexp(raw)
-    return gamma, xi, np.exp(log_alpha), loglik
+        value -= _fast_logsumexp(value)
+        xi_sum += np.exp(value)
+    return gamma, xi_sum, np.exp(log_alpha), loglik
 
 
-def fit_student_t_hmm(x: np.ndarray, *, k: int, df: float, seed: int, max_iter: int, tol: float, sticky: float) -> StudentTHMMResult:
+def fit_student_t_hmm(x: np.ndarray, *, k: int, df: float, seed: int, max_iter: int, tol: float, sticky: float, kmeans_n_init: int = 1) -> StudentTHMMResult:
     n, p = x.shape
-    labels = _initial_labels(x, k, seed)
+    labels = _initial_labels(x, k, seed, n_init=kmeans_n_init)
     means = np.vstack([x[labels == state].mean(axis=0) if np.any(labels == state) else x.mean(axis=0) for state in range(k)])
     variances = np.vstack([
         np.var(x[labels == state], axis=0) + 1e-5 if np.any(labels == state) else np.var(x, axis=0) + 1e-5
@@ -722,7 +778,7 @@ def fit_student_t_hmm(x: np.ndarray, *, k: int, df: float, seed: int, max_iter: 
     filtered = posterior.copy()
     for iteration in range(1, max_iter + 1):
         log_emission = _log_multivariate_t_diag(x, means, variances, df)
-        gamma, xi, filtered, loglik = _forward_backward(log_emission, initial, transition)
+        gamma, xi_sum, filtered, loglik = _forward_backward(log_emission, initial, transition)
         posterior = gamma
         if np.isfinite(prev) and abs(loglik - prev) < tol * (1.0 + abs(prev)):
             converged = True
@@ -730,7 +786,7 @@ def fit_student_t_hmm(x: np.ndarray, *, k: int, df: float, seed: int, max_iter: 
         prev = loglik
         initial = np.maximum(gamma[0], 1e-6)
         initial /= initial.sum()
-        transition = xi.sum(axis=0) + sticky * np.eye(k) + 1e-4
+        transition = xi_sum + sticky * np.eye(k) + 1e-4
         transition /= transition.sum(axis=1, keepdims=True)
         for state in range(k):
             diff = x - means[state]
@@ -756,7 +812,7 @@ def _filter_hmm_oos(result: StudentTHMMResult, x_pred: np.ndarray) -> np.ndarray
     for t in range(x_pred.shape[0]):
         prior = alpha @ result.transition
         score = np.log(np.maximum(prior, 1e-12)) + log_emission[t]
-        score -= logsumexp(score)
+        score -= _fast_logsumexp(score)
         alpha = np.exp(score)
         out.append(alpha.copy())
     return np.vstack(out)
@@ -766,7 +822,7 @@ def _mixture_oos(result: StudentTMixtureResult, x_pred: np.ndarray) -> np.ndarra
     if x_pred.size == 0:
         return np.empty((0, result.k), dtype="float64")
     weighted = _log_multivariate_t_diag(x_pred, result.means, result.variances, result.df) + np.log(np.maximum(result.weights, 1e-12))
-    norm = logsumexp(weighted, axis=1)
+    norm = _fast_logsumexp(weighted, axis=1)
     return np.exp(weighted - norm[:, None])
 
 
@@ -787,6 +843,51 @@ def _duration_average(labels: np.ndarray) -> float:
     return float(np.mean(lengths))
 
 
+def _run_lengths(labels: np.ndarray | pd.Series | list[Any]) -> list[int]:
+    values = [value for value in list(labels) if not pd.isna(value)]
+    if not values:
+        return []
+    lengths: list[int] = []
+    current = values[0]
+    run = 1
+    for value in values[1:]:
+        if value == current:
+            run += 1
+        else:
+            lengths.append(run)
+            current = value
+            run = 1
+    lengths.append(run)
+    return lengths
+
+
+def _label_transition_self_probs(labels: np.ndarray, state_count: int) -> np.ndarray:
+    if labels.size <= 1:
+        return np.full(state_count, np.nan)
+    counts = np.zeros((state_count, state_count), dtype="float64")
+    for a, b in zip(labels[:-1], labels[1:]):
+        if 0 <= int(a) < state_count and 0 <= int(b) < state_count:
+            counts[int(a), int(b)] += 1.0
+    denom = counts.sum(axis=1)
+    out = np.full(state_count, np.nan)
+    valid = denom > 0
+    out[valid] = np.diag(counts)[valid] / denom[valid]
+    return out
+
+
+def _label_sequence_stats(labels: np.ndarray, state_count: int) -> dict[str, float]:
+    if labels.size == 0:
+        return {"avg_duration_days": np.nan, "median_duration_days": np.nan, "min_self_transition_prob": np.nan}
+    lengths = _run_lengths(labels)
+    self_probs = _label_transition_self_probs(labels.astype(int), state_count)
+    finite_self = self_probs[np.isfinite(self_probs)]
+    return {
+        "avg_duration_days": float(np.mean(lengths)) if lengths else np.nan,
+        "median_duration_days": float(np.median(lengths)) if lengths else np.nan,
+        "min_self_transition_prob": float(finite_self.min()) if finite_self.size else np.nan,
+    }
+
+
 def _count_params_t_hmm(k: int, p: int) -> int:
     return (k - 1) + k * (k - 1) + k * p * 2 + 1
 
@@ -795,9 +896,19 @@ def _count_params_t_mixture(k: int, p: int) -> int:
     return (k - 1) + k * p * 2 + 1
 
 
-def _model_selection_row(head: str, engine: str, run_id: str, result: StudentTHMMResult | StudentTMixtureResult, x: np.ndarray, selected: bool = False) -> dict[str, Any]:
+def _model_selection_row(
+    head: str,
+    engine: str,
+    run_id: str,
+    result: StudentTHMMResult | StudentTMixtureResult,
+    x: np.ndarray,
+    selected: bool = False,
+    *,
+    sticky: float | None = None,
+) -> dict[str, Any]:
     labels = result.posterior.argmax(axis=1)
     shares = np.bincount(labels, minlength=result.k) / max(len(labels), 1)
+    seq_stats = _label_sequence_stats(labels, result.k)
     p = x.shape[1]
     n_params = _count_params_t_hmm(result.k, p) if isinstance(result, StudentTHMMResult) else _count_params_t_mixture(result.k, p)
     aic = 2.0 * n_params - 2.0 * result.loglik
@@ -817,10 +928,131 @@ def _model_selection_row(head: str, engine: str, run_id: str, result: StudentTHM
         "min_state_share": float(shares.min()),
         "max_state_share": float(shares.max()),
         "avg_confidence": float(result.posterior.max(axis=1).mean()),
-        "avg_duration_days": _duration_average(labels),
+        "avg_duration_days": seq_stats["avg_duration_days"],
+        "median_duration_days": seq_stats["median_duration_days"],
+        "min_self_transition_prob": seq_stats["min_self_transition_prob"],
+        "target_min_avg_duration_days": pd.NA,
+        "stability_status": pd.NA,
+        "stability_penalty": pd.NA,
+        "feature_role_fast_share": pd.NA,
+        "sticky": sticky if sticky is not None else pd.NA,
         "selected": selected,
         "notes": "filtered_t_hmm" if isinstance(result, StudentTHMMResult) else "student_t_mixture_benchmark",
     }
+
+
+def _stability_penalty(
+    row: dict[str, Any],
+    *,
+    target_min_avg_duration_days: float,
+    min_median_duration_days: float,
+    min_self_transition_prob: float,
+    min_state_share: float,
+    max_state_share: float,
+) -> float:
+    def value(name: str, fallback: float = 0.0) -> float:
+        numeric = pd.to_numeric(pd.Series([row.get(name)]), errors="coerce").iloc[0]
+        return float(numeric) if np.isfinite(numeric) else fallback
+
+    avg_duration = value("avg_duration_days")
+    median_duration = value("median_duration_days")
+    self_transition = value("min_self_transition_prob")
+    min_share = value("min_state_share")
+    max_share = value("max_state_share")
+    penalty = 0.0
+    penalty += max(0.0, target_min_avg_duration_days - avg_duration) / max(target_min_avg_duration_days, 1.0)
+    penalty += max(0.0, min_median_duration_days - median_duration) / max(min_median_duration_days, 1.0)
+    penalty += max(0.0, min_self_transition_prob - self_transition) / max(min_self_transition_prob, 1e-6)
+    penalty += max(0.0, min_state_share - min_share) / max(min_state_share, 1e-6)
+    penalty += max(0.0, max_share - max_state_share) / max(1.0 - max_state_share, 1e-6)
+    return float(penalty)
+
+
+def _passes_stability_gate(
+    row: dict[str, Any],
+    *,
+    target_min_avg_duration_days: float,
+    min_median_duration_days: float,
+    min_self_transition_prob: float,
+    min_state_share: float,
+    max_state_share: float,
+) -> bool:
+    return (
+        float(row.get("avg_duration_days", 0.0)) >= target_min_avg_duration_days
+        and float(row.get("median_duration_days", 0.0)) >= min_median_duration_days
+        and float(row.get("min_self_transition_prob", 0.0)) >= min_self_transition_prob
+        and float(row.get("min_state_share", 0.0)) >= min_state_share
+        and float(row.get("max_state_share", 1.0)) <= max_state_share
+    )
+
+
+def _choose_t_model_candidate(
+    results: list[tuple[str, Any, dict[str, Any]]],
+    *,
+    min_share: float,
+    max_share: float,
+    target_min_avg_duration_days: float | None = None,
+    min_median_duration_days: float | None = None,
+    min_self_transition_prob: float | None = None,
+    feature_role_fast_share: float | None = None,
+) -> tuple[Any, list[dict[str, Any]]]:
+    if not results:
+        raise ValueError("No model candidates supplied.")
+    rows = [row for _, _, row in results]
+    if target_min_avg_duration_days is None or min_median_duration_days is None or min_self_transition_prob is None:
+        eligible = [
+            item
+            for item in results
+            if item[2]["min_state_share"] >= min_share and item[2]["max_state_share"] <= max_share
+        ]
+        pool = eligible or results
+        selected = min(pool, key=lambda item: (float(item[2]["bic"]), str(item[0])))
+        status = "share_pass" if eligible else "share_fallback"
+        for row in rows:
+            row["stability_status"] = status if row["run_id"] == selected[0] else "not_selected"
+            row["stability_penalty"] = 0.0
+            row["feature_role_fast_share"] = feature_role_fast_share if feature_role_fast_share is not None else pd.NA
+            row["selected"] = row["run_id"] == selected[0]
+        return selected[1], rows
+
+    for _, _, row in results:
+        row["target_min_avg_duration_days"] = float(target_min_avg_duration_days)
+        row["feature_role_fast_share"] = feature_role_fast_share if feature_role_fast_share is not None else pd.NA
+        row["stability_penalty"] = _stability_penalty(
+            row,
+            target_min_avg_duration_days=float(target_min_avg_duration_days),
+            min_median_duration_days=float(min_median_duration_days),
+            min_self_transition_prob=float(min_self_transition_prob),
+            min_state_share=float(min_share),
+            max_state_share=float(max_share),
+        )
+        row["stability_status"] = (
+            "pass"
+            if _passes_stability_gate(
+                row,
+                target_min_avg_duration_days=float(target_min_avg_duration_days),
+                min_median_duration_days=float(min_median_duration_days),
+                min_self_transition_prob=float(min_self_transition_prob),
+                min_state_share=float(min_share),
+                max_state_share=float(max_share),
+            )
+            else "failed"
+        )
+
+    passed = [item for item in results if item[2]["stability_status"] == "pass"]
+    if passed:
+        selected = min(passed, key=lambda item: (float(item[2]["bic"]), int(item[2]["k"]), str(item[0])))
+        selected_status = "pass"
+    else:
+        selected = min(results, key=lambda item: (float(item[2]["stability_penalty"]), int(item[2]["k"]), float(item[2]["bic"]), str(item[0])))
+        selected_status = "fallback_failed"
+    for row in rows:
+        row["selected"] = row["run_id"] == selected[0]
+        if row["selected"]:
+            row["stability_status"] = selected_status
+        elif row["stability_status"] == "pass":
+            row["stability_status"] = "pass_not_selected"
+    return selected[1], rows
 
 
 def _select_t_model(
@@ -829,6 +1061,12 @@ def _select_t_model(
     *,
     head: str,
     engine: str,
+    target_min_avg_duration_days: float | None = None,
+    min_median_duration_days: float | None = None,
+    min_self_transition_prob: float | None = None,
+    feature_role_fast_share: float | None = None,
+    min_state_share: float | None = None,
+    max_state_share: float | None = None,
 ) -> tuple[StudentTHMMResult | StudentTMixtureResult, list[dict[str, Any]]]:
     x = train_scaled.to_numpy(dtype="float64")
     spec = cfg.get("stage4", {}).get("environment_t_hmm" if head == "environment" else "stress_t_hmm", {})
@@ -839,9 +1077,10 @@ def _select_t_model(
     seeds = [int(v) for v in spec.get("seeds", [11, 23])]
     max_iter = int(spec.get("max_iter", 60))
     tol = float(spec.get("tol", 1e-4))
-    sticky = float(spec.get("sticky", 5.0))
-    min_share = float(cfg.get("stage4", {}).get("min_state_share", 0.03))
-    max_share = float(cfg.get("stage4", {}).get("max_state_share", 0.85))
+    kmeans_n_init = int(spec.get("kmeans_n_init", 10))
+    sticky_values = [float(v) for v in spec.get("sticky_values", [spec.get("sticky", 5.0)])]
+    min_share = float(min_state_share if min_state_share is not None else cfg.get("stage4", {}).get("min_state_share", 0.03))
+    max_share = float(max_state_share if max_state_share is not None else cfg.get("stage4", {}).get("max_state_share", 0.85))
     results: list[tuple[str, StudentTHMMResult | StudentTMixtureResult, dict[str, Any]]] = []
     for k in k_values:
         if x.shape[0] <= k:
@@ -849,25 +1088,29 @@ def _select_t_model(
         for df in df_values:
             for seed in seeds:
                 if engine == "t_mixture":
-                    result = fit_student_t_mixture(x, k=k, df=df, seed=seed, max_iter=max_iter, tol=tol)
+                    result = fit_student_t_mixture(x, k=k, df=df, seed=seed, max_iter=max_iter, tol=tol, kmeans_n_init=kmeans_n_init)
+                    run_id = f"{head}_{engine}_k{k}_df{int(df)}_seed{seed}"
+                    row = _model_selection_row(head, engine, run_id, result, x, selected=False)
+                    results.append((run_id, result, row))
                 else:
-                    result = fit_student_t_hmm(x, k=k, df=df, seed=seed, max_iter=max_iter, tol=tol, sticky=sticky)
-                run_id = f"{head}_{engine}_k{k}_df{int(df)}_seed{seed}"
-                row = _model_selection_row(head, engine, run_id, result, x, selected=False)
-                results.append((run_id, result, row))
+                    for sticky in sticky_values:
+                        result = fit_student_t_hmm(x, k=k, df=df, seed=seed, max_iter=max_iter, tol=tol, sticky=sticky, kmeans_n_init=kmeans_n_init)
+                        sticky_label = int(sticky) if float(sticky).is_integer() else sticky
+                        run_id = f"{head}_{engine}_k{k}_df{int(df)}_seed{seed}_sticky{sticky_label}"
+                        row = _model_selection_row(head, engine, run_id, result, x, selected=False, sticky=sticky)
+                        results.append((run_id, result, row))
     if not results:
         raise ValueError(f"No {head} {engine} candidate could be fit.")
-    rows = [row for _, _, row in results]
-    eligible = [
-        item
-        for item in results
-        if item[2]["min_state_share"] >= min_share and item[2]["max_state_share"] <= max_share
-    ]
-    pool = eligible or results
-    selected = min(pool, key=lambda item: (float(item[2]["bic"]), str(item[0])))
-    for row in rows:
-        row["selected"] = row["run_id"] == selected[0]
-    return selected[1], rows
+    selected, rows = _choose_t_model_candidate(
+        results,
+        min_share=min_share,
+        max_share=max_share,
+        target_min_avg_duration_days=target_min_avg_duration_days,
+        min_median_duration_days=min_median_duration_days,
+        min_self_transition_prob=min_self_transition_prob,
+        feature_role_fast_share=feature_role_fast_share,
+    )
+    return selected, rows
 
 
 def _state_profiles(
@@ -904,6 +1147,9 @@ def _state_profiles(
                 "mean_probability": float(probs.mean(skipna=True)),
                 "profile_score": profile_score,
                 "model_id": model_id,
+                "target_min_avg_duration_days": pd.NA,
+                "stability_status": pd.NA,
+                "passes_stability_gate": pd.NA,
             }
         )
     return pd.DataFrame(rows, columns=STATE_PROFILE_COLUMNS)
@@ -1105,6 +1351,103 @@ def _is_entity_stress_feature(feature: str, group: str) -> bool:
     return any(keyword in text for keyword in keywords)
 
 
+def _entity_feature_role(feature: str, group: str) -> tuple[str, str]:
+    text = f"{feature} {group}".lower()
+    slow_environment_tokens = [
+        "momentum_60",
+        "momentum_120",
+        "momentum_combo_20_60_120",
+        "vol_adjusted_momentum_60",
+        "trend_slope_60",
+        "trend_efficiency_60",
+        "ma_cross_20_60",
+        "ma_cross_20_120",
+        "breakout_60",
+        "carry_zscore_60",
+        "carry_zscore_120",
+        "carry_active_next",
+        "annualized_carry_active_next",
+        "backwardation_dummy",
+        "contango_pressure",
+        "basis_proxy_zscore_60",
+        "basis_proxy_zscore_120",
+        "basis_proxy_momentum_60",
+        "basis_proxy_curve_spread",
+        "realized_vol_60",
+        "realized_vol_ratio_20_60",
+        "choppiness_60",
+    ]
+    tactical_tokens = [
+        "volume_oi_divergence_20",
+        "oi_zscore_20",
+        "oi_change_20",
+        "oi_change_5",
+        "volume_zscore_20",
+        "participation_ratio_20",
+        "price_oi_confirmation_20",
+        "price_oi_confirmation_5",
+        "price_volume_confirmation_20",
+        "price_volume_confirmation_5",
+        "bollinger_reversal_20",
+        "overextension_zscore_20",
+        "large_move_reversal_5",
+        "rsi_reversal_14",
+        "reversal_1",
+        "reversal_3",
+        "reversal_5",
+        "reversal_10",
+        "choppiness_20",
+        "momentum_20",
+        "breakout_20",
+        "carry_change_20",
+        "carry_momentum_20",
+        "basis_proxy_change_20",
+        "trend_efficiency_20",
+    ]
+    if any(token in text for token in tactical_tokens):
+        return "tactical_excluded", "fast_or_microstructure_feature"
+    if any(token in text for token in slow_environment_tokens):
+        return "environment_slow", ""
+    if _is_entity_stress_feature(feature, group):
+        return "stress", "stress_overlay_feature"
+    return "tactical_excluded", "not_in_environment_slow_allowlist"
+
+
+def _target_environment_duration(
+    cfg: dict[str, Any],
+    *,
+    scope: str = "instrument",
+    sector: object,
+    feature_role_fast_share: float,
+) -> float:
+    spec = _environment_stabilization_config(cfg, scope=scope)
+    baselines = spec.get("sector_baseline_min_avg_duration_days", {})
+    base = float(baselines.get(str(sector), spec.get("default_min_avg_duration_days", 12)))
+    if feature_role_fast_share >= float(spec.get("fast_feature_share_threshold", 0.40)):
+        base += float(spec.get("fast_feature_duration_add_days", 3))
+    return float(np.clip(base, float(spec.get("min_target_duration_days", 8)), float(spec.get("max_target_duration_days", 20))))
+
+
+def _environment_stabilization_config(cfg: dict[str, Any], *, scope: str = "instrument") -> dict[str, Any]:
+    hcfg = cfg.get("stage4_hierarchical", {})
+    spec = dict(hcfg.get("environment_stabilization", {}))
+    scope_spec = hcfg.get(f"{scope}_environment_stabilization", {})
+    if isinstance(scope_spec, dict):
+        spec.update(scope_spec)
+    return spec
+
+
+def _environment_stabilization_spec(cfg: dict[str, Any], *, scope: str = "instrument") -> dict[str, float]:
+    spec = _environment_stabilization_config(cfg, scope=scope)
+    return {
+        "min_self_transition_prob": float(spec.get("min_self_transition_prob", 0.80)),
+        "min_state_share": float(spec.get("min_state_share", cfg.get("stage4", {}).get("min_state_share", 0.05))),
+        "max_state_share": float(spec.get("max_state_share", cfg.get("stage4", {}).get("max_state_share", 0.80))),
+        "switch_margin": float(spec.get("switch_margin", 0.10)),
+        "current_state_min_probability": float(spec.get("current_state_min_probability", 0.45)),
+    }
+
+
 def _select_entity_features(
     matrix: pd.DataFrame,
     groups: dict[str, str],
@@ -1123,8 +1466,8 @@ def _select_entity_features(
         group = groups.get(str(feature), "")
         coverage = float(matrix[feature].notna().mean())
         std = float(pd.to_numeric(matrix[feature], errors="coerce").std(ddof=0))
-        stress_like = _is_entity_stress_feature(str(feature), group)
-        eligible_head = stress_like if head == "stress" else not stress_like
+        feature_role, exclusion_reason = _entity_feature_role(str(feature), group)
+        eligible_head = feature_role == "stress" if head == "stress" else feature_role == "environment_slow"
         selected = bool(eligible_head and coverage >= min_coverage and np.isfinite(std) and std > 0.0)
         rows.append(
             {
@@ -1134,6 +1477,8 @@ def _select_entity_features(
                 "feature_group": group,
                 "coverage": coverage,
                 "std": std,
+                "feature_role": feature_role,
+                "exclusion_reason": "" if selected else exclusion_reason,
                 "selected": selected,
                 "rank": pd.NA,
             }
@@ -1146,6 +1491,102 @@ def _select_entity_features(
         report["rank"] = report["feature_name"].map(rank_map)
         report["selected"] = report["feature_name"].isin(selected_features)
     return selected_features, report
+
+
+def _environment_fast_feature_share(report: pd.DataFrame, *, max_features: int) -> float:
+    if report.empty:
+        return 0.0
+    candidates = report[
+        report["head"].astype(str).eq("environment")
+        & report["feature_role"].astype(str).isin(["environment_slow", "tactical_excluded"])
+        & pd.to_numeric(report["coverage"], errors="coerce").ge(0.0)
+        & pd.to_numeric(report["std"], errors="coerce").gt(0.0)
+    ].copy()
+    if candidates.empty:
+        return 0.0
+    top = candidates.sort_values(["std", "coverage", "feature_name"], ascending=[False, False, True]).head(max_features)
+    return float(top["feature_role"].astype(str).eq("tactical_excluded").mean()) if not top.empty else 0.0
+
+
+def _stabilized_state_path(
+    prob: pd.DataFrame,
+    *,
+    switch_margin: float,
+    current_state_min_probability: float,
+    min_dwell_days: int,
+) -> tuple[np.ndarray, np.ndarray]:
+    if prob.empty:
+        return np.array([], dtype=int), np.array([], dtype="float64")
+    values = prob.to_numpy(dtype="float64")
+    raw_state = values.argmax(axis=1)
+    chosen = np.empty(raw_state.shape[0], dtype=int)
+    confidence = np.empty(raw_state.shape[0], dtype="float64")
+    current = int(raw_state[0])
+    dwell = 1
+    chosen[0] = current
+    confidence[0] = float(values[0, current])
+    for idx in range(1, raw_state.shape[0]):
+        candidate = int(raw_state[idx])
+        if candidate == current:
+            dwell += 1
+        else:
+            current_prob = float(values[idx, current])
+            candidate_prob = float(values[idx, candidate])
+            can_switch = dwell >= min_dwell_days and (
+                candidate_prob - current_prob >= switch_margin or current_prob < current_state_min_probability
+            )
+            if can_switch:
+                current = candidate
+                dwell = 1
+            else:
+                dwell += 1
+        chosen[idx] = current
+        confidence[idx] = float(values[idx, current])
+    lengths = _run_lengths(chosen.tolist())
+    if any(length < min_dwell_days for length in lengths):
+        start = 0
+        adjusted = chosen.copy()
+        for length in lengths:
+            end = start + length
+            if length < min_dwell_days:
+                replacement = adjusted[start - 1] if start > 0 else (adjusted[end] if end < len(adjusted) else adjusted[start])
+                adjusted[start:end] = replacement
+            start = end
+        chosen = adjusted
+        confidence = values[np.arange(values.shape[0]), chosen]
+    return chosen, confidence
+
+
+def _entity_timeline_from_state_ids(
+    state_ids: np.ndarray,
+    probabilities: np.ndarray,
+    index: pd.DatetimeIndex,
+    label_map: dict[int, str],
+    *,
+    scope: str,
+    sector: object,
+    instrument: object,
+    head: str,
+    engine: str,
+    model_id: str,
+) -> pd.DataFrame:
+    if len(state_ids) == 0:
+        return pd.DataFrame(columns=ENTITY_TIMELINE_COLUMNS)
+    return pd.DataFrame(
+        {
+            "trade_date": [date.date().isoformat() for date in index],
+            "scope": scope,
+            "sector": sector if not pd.isna(sector) else pd.NA,
+            "instrument": instrument if not pd.isna(instrument) else pd.NA,
+            "head": head,
+            "engine": engine,
+            "state_id": state_ids,
+            "state": [label_map.get(int(state), str(state)) for state in state_ids],
+            "probability": probabilities,
+            "model_id": model_id,
+        },
+        columns=ENTITY_TIMELINE_COLUMNS,
+    )
 
 
 def _fit_entity_environment_hmm(train_scaled: pd.DataFrame, cfg: dict[str, Any], *, scope: str) -> tuple[StudentTHMMResult, dict[str, Any]]:
@@ -1786,6 +2227,9 @@ def _build_one_oos_run(
                     "mean_probability": float(group["probability"].mean()),
                     "profile_score": pd.NA,
                     "model_id": model_id,
+                    "target_min_avg_duration_days": pd.NA,
+                    "stability_status": pd.NA,
+                    "passes_stability_gate": pd.NA,
                 }
             )
         return pd.DataFrame(rows, columns=STATE_PROFILE_COLUMNS)
@@ -1930,6 +2374,9 @@ def _entity_profile_from_timeline(
     engine: str,
     model_id: str,
     label_order: list[str],
+    target_min_avg_duration_days: float | None = None,
+    min_self_transition_prob: float | None = None,
+    stability_status: str | None = None,
 ) -> pd.DataFrame:
     if timeline.empty:
         return pd.DataFrame(columns=ENTITY_STATE_PROFILE_COLUMNS)
@@ -1950,6 +2397,12 @@ def _entity_profile_from_timeline(
             continue
         durs = _label_duration_stats(label_series, label)
         self_transition_prob = float(transition.loc[label, label]) if label in transition.index and label in transition.columns else np.nan
+        passes_stability = pd.NA
+        if target_min_avg_duration_days is not None and min_self_transition_prob is not None:
+            passes_stability = bool(
+                durs["avg_duration_days"] >= target_min_avg_duration_days
+                and self_transition_prob >= min_self_transition_prob
+            )
         rows.append(
             {
                 **_entity_key_values(scope, sector, instrument),
@@ -1965,9 +2418,136 @@ def _entity_profile_from_timeline(
                 "mean_probability": float(group["probability"].mean()),
                 "profile_score": pd.NA,
                 "model_id": model_id,
+                "target_min_avg_duration_days": target_min_avg_duration_days if target_min_avg_duration_days is not None else pd.NA,
+                "stability_status": stability_status if stability_status is not None else pd.NA,
+                "passes_stability_gate": passes_stability,
             }
         )
     return pd.DataFrame(rows, columns=ENTITY_STATE_PROFILE_COLUMNS)
+
+
+def _timeline_switch_stats(timeline: pd.DataFrame) -> dict[str, float]:
+    if timeline.empty or "state" not in timeline:
+        return {"switch_count": 0, "avg_run_days": np.nan, "state_count": 0}
+    states = timeline.sort_values("trade_date")["state"].astype(str).to_numpy()
+    if states.size == 0:
+        return {"switch_count": 0, "avg_run_days": np.nan, "state_count": 0}
+    switch_count = int(np.sum(states[1:] != states[:-1])) if states.size > 1 else 0
+    lengths = _run_lengths(states.tolist())
+    return {
+        "switch_count": switch_count,
+        "avg_run_days": float(np.mean(lengths)) if lengths else np.nan,
+        "state_count": int(pd.Series(states).nunique()),
+    }
+
+
+def _environment_stability_report_row(
+    profile: pd.DataFrame,
+    raw_timeline: pd.DataFrame,
+    stabilized_timeline: pd.DataFrame,
+    *,
+    scope: str,
+    sector: object,
+    instrument: object,
+    target_min_avg_duration_days: float,
+    min_dwell_days: int,
+    stability_status: str,
+    feature_role_fast_share: float,
+) -> dict[str, Any]:
+    env_profile = profile[profile["head"].astype(str).eq("environment")].copy()
+    for column in ["share", "avg_duration_days", "median_duration_days", "self_transition_prob"]:
+        if column in env_profile:
+            env_profile[column] = pd.to_numeric(env_profile[column], errors="coerce")
+    raw_stats = _timeline_switch_stats(raw_timeline)
+    stable_stats = _timeline_switch_stats(stabilized_timeline)
+    passes = (
+        not env_profile.empty
+        and bool(env_profile["avg_duration_days"].ge(target_min_avg_duration_days).all())
+        and bool(env_profile["self_transition_prob"].ge(0.80).all())
+    )
+    return {
+        **_entity_key_values(scope, sector, instrument),
+        "target_min_avg_duration_days": target_min_avg_duration_days,
+        "min_dwell_days": min_dwell_days,
+        "stability_status": stability_status,
+        "passes_stability_gate": passes,
+        "state_count": int(env_profile["economic_label"].nunique()) if not env_profile.empty else 0,
+        "min_state_share": float(env_profile["share"].min()) if not env_profile.empty else np.nan,
+        "max_state_share": float(env_profile["share"].max()) if not env_profile.empty else np.nan,
+        "min_avg_duration_days": float(env_profile["avg_duration_days"].min()) if not env_profile.empty else np.nan,
+        "min_median_duration_days": float(env_profile["median_duration_days"].min()) if not env_profile.empty else np.nan,
+        "min_self_transition_prob": float(env_profile["self_transition_prob"].min()) if not env_profile.empty else np.nan,
+        "raw_switch_count": raw_stats["switch_count"],
+        "raw_avg_run_days": raw_stats["avg_run_days"],
+        "stabilized_switch_count": stable_stats["switch_count"],
+        "stabilized_avg_run_days": stable_stats["avg_run_days"],
+        "feature_role_fast_share": feature_role_fast_share,
+    }
+
+
+def _load_previous_entity_environment_timeline(project_root: Path, scope: str) -> pd.DataFrame:
+    if scope == "instrument":
+        path = project_root / "outputs" / "stage4c_instrument_regime" / "instrument_environment_timeline.parquet"
+    elif scope == "sector":
+        path = project_root / "outputs" / "stage4b_sector_regime" / "sector_environment_timeline.parquet"
+    else:
+        return pd.DataFrame(columns=ENTITY_TIMELINE_COLUMNS)
+    if not path.exists():
+        return pd.DataFrame(columns=ENTITY_TIMELINE_COLUMNS)
+    try:
+        return pd.read_parquet(path)
+    except Exception:
+        return pd.DataFrame(columns=ENTITY_TIMELINE_COLUMNS)
+
+
+def _build_environment_v1_v2_comparison(
+    previous: pd.DataFrame,
+    current: pd.DataFrame,
+    stability: pd.DataFrame,
+) -> pd.DataFrame:
+    if current.empty:
+        return pd.DataFrame(columns=ENTITY_ENVIRONMENT_COMPARISON_COLUMNS)
+    rows = []
+    def key_value(value: object) -> str:
+        return "" if pd.isna(value) else str(value)
+
+    def entity_key(row: dict[str, Any]) -> tuple[str, str, str]:
+        return (key_value(row.get("scope")), key_value(row.get("sector")), key_value(row.get("instrument")))
+
+    stability_lookup = {}
+    if not stability.empty:
+        for row in stability.to_dict("records"):
+            stability_lookup[entity_key(row)] = row
+    for (scope, sector, instrument), group in current.groupby(["scope", "sector", "instrument"], dropna=False, sort=True):
+        previous_group = pd.DataFrame()
+        if not previous.empty:
+            prev_scope = previous.get("scope", pd.Series(dtype=object, index=previous.index)).map(key_value).eq(key_value(scope))
+            prev_sector = previous.get("sector", pd.Series(dtype=object, index=previous.index)).map(key_value).eq(key_value(sector))
+            prev_instrument = previous.get("instrument", pd.Series(dtype=object, index=previous.index)).map(key_value).eq(key_value(instrument))
+            if key_value(scope) == "sector":
+                previous_group = previous[prev_scope & prev_sector]
+            else:
+                previous_group = previous[prev_scope & prev_instrument]
+        prev_stats = _timeline_switch_stats(previous_group)
+        curr_stats = _timeline_switch_stats(group)
+        stable_row = stability_lookup.get((key_value(scope), key_value(sector), key_value(instrument)), {})
+        rows.append(
+            {
+                "scope": scope,
+                "sector": sector,
+                "instrument": instrument,
+                "previous_available": not previous_group.empty,
+                "v1_switch_count": prev_stats["switch_count"] if not previous_group.empty else pd.NA,
+                "v1_avg_run_days": prev_stats["avg_run_days"] if not previous_group.empty else pd.NA,
+                "v1_state_count": prev_stats["state_count"] if not previous_group.empty else pd.NA,
+                "v2_switch_count": curr_stats["switch_count"],
+                "v2_avg_run_days": curr_stats["avg_run_days"],
+                "v2_state_count": curr_stats["state_count"],
+                "target_min_avg_duration_days": stable_row.get("target_min_avg_duration_days", pd.NA),
+                "stability_status": stable_row.get("stability_status", pd.NA),
+            }
+        )
+    return pd.DataFrame(rows, columns=ENTITY_ENVIRONMENT_COMPARISON_COLUMNS)
 
 
 def _build_one_entity_regime(
@@ -1988,6 +2568,17 @@ def _build_one_entity_regime(
         return {}
     env_features, env_feature_report = _select_entity_features(matrix, groups, cfg, scope=scope, head="environment", sector=sector, instrument=instrument)
     stress_features, stress_feature_report = _select_entity_features(matrix, groups, cfg, scope=scope, head="stress", sector=sector, instrument=instrument)
+    env_max_features = int(hcfg.get(f"{scope}_environment_max_features", 12))
+    feature_role_fast_share = _environment_fast_feature_share(env_feature_report, max_features=env_max_features)
+    target_min_avg_duration_days = _target_environment_duration(
+        cfg,
+        scope=scope,
+        sector=sector,
+        feature_role_fast_share=feature_role_fast_share,
+    )
+    min_dwell_days = max(3, int(round(target_min_avg_duration_days / 3.0)))
+    min_median_duration_days = float(min_dwell_days)
+    stabilization_spec = _environment_stabilization_spec(cfg, scope=scope)
     slices = _prediction_slices(matrix.index, initial_train_end, refit_frequency)
     entity_name = instrument if scope == "instrument" else sector
     _stage4_log(
@@ -1997,6 +2588,7 @@ def _build_one_entity_regime(
     if not env_features or not stress_features or not slices:
         return {
             "feature_selection": pd.concat([env_feature_report, stress_feature_report], ignore_index=True),
+            "feature_role_report": pd.concat([env_feature_report, stress_feature_report], ignore_index=True),
             "notes": [f"{scope}={entity_name} skipped due to missing features or OOS slices."],
         }
 
@@ -2007,7 +2599,9 @@ def _build_one_entity_regime(
     stress_bench_hmm_parts: list[pd.DataFrame] = []
     stress_bench_mix_parts: list[pd.DataFrame] = []
     env_timeline_parts: list[pd.DataFrame] = []
+    env_raw_timeline_parts: list[pd.DataFrame] = []
     stress_timeline_parts: list[pd.DataFrame] = []
+    env_slice_stability_statuses: list[str] = []
     selection_rows: list[dict[str, Any]] = []
     audit_rows: list[dict[str, Any]] = []
     garch_rows: list[dict[str, Any]] = []
@@ -2091,7 +2685,21 @@ def _build_one_entity_regime(
             _entity_long_feature_values(stress_pred_scaled, scope=scope, sector=sector, instrument=instrument, head="stress_overlay")
         )
 
-        env_hmm, rows = _select_t_model(env_train_scaled, runtime_cfg, head="environment", engine="t_hmm")
+        env_hmm, rows = _select_t_model(
+            env_train_scaled,
+            runtime_cfg,
+            head="environment",
+            engine="t_hmm",
+            target_min_avg_duration_days=target_min_avg_duration_days,
+            min_median_duration_days=min_median_duration_days,
+            min_self_transition_prob=stabilization_spec["min_self_transition_prob"],
+            feature_role_fast_share=feature_role_fast_share,
+            min_state_share=stabilization_spec["min_state_share"],
+            max_state_share=stabilization_spec["max_state_share"],
+        )
+        env_selected_row = next((row for row in rows if bool(row.get("selected"))), {})
+        env_stability_status = str(env_selected_row.get("stability_status", "unknown"))
+        env_slice_stability_statuses.append(env_stability_status)
         env_model_id = f"{scope}_{_entity_label(entity_name)}_environment_t_hmm_fit_{fit_end.date().isoformat()}"
         for item in rows:
             enriched = {**_entity_key_values(scope, sector, instrument), **item}
@@ -2114,9 +2722,28 @@ def _build_one_entity_regime(
                 model_id=env_model_id,
             )
         )
+        env_raw_timeline = _entity_timeline_from_prob(
+            env_oos,
+            env_map,
+            scope=scope,
+            sector=sector,
+            instrument=instrument,
+            head="environment",
+            engine="t_hmm",
+            model_id=env_model_id,
+        )
+        env_raw_timeline_parts.append(env_raw_timeline)
+        stable_state_ids, stable_probability = _stabilized_state_path(
+            env_oos,
+            switch_margin=stabilization_spec["switch_margin"],
+            current_state_min_probability=stabilization_spec["current_state_min_probability"],
+            min_dwell_days=min_dwell_days,
+        )
         env_timeline_parts.append(
-            _entity_timeline_from_prob(
-                env_oos,
+            _entity_timeline_from_state_ids(
+                stable_state_ids,
+                stable_probability,
+                pd.DatetimeIndex(pred_dates),
                 env_map,
                 scope=scope,
                 sector=sector,
@@ -2138,6 +2765,10 @@ def _build_one_entity_regime(
                 "transition": env_hmm.transition.tolist(),
                 "features": list(env_train_scaled.columns),
                 "label_map": {str(k): v for k, v in env_map.items()},
+                "target_min_avg_duration_days": target_min_avg_duration_days,
+                "min_dwell_days": min_dwell_days,
+                "stability_status": env_stability_status,
+                "feature_role_fast_share": feature_role_fast_share,
             }
         )
         _append_entity_audit(
@@ -2155,7 +2786,19 @@ def _build_one_entity_regime(
             n_features=env_train_scaled.shape[1],
         )
 
-        env_mix, rows = _select_t_model(env_train_scaled, runtime_cfg, head="environment", engine="t_mixture")
+        env_mix, rows = _select_t_model(
+            env_train_scaled,
+            runtime_cfg,
+            head="environment",
+            engine="t_mixture",
+            target_min_avg_duration_days=target_min_avg_duration_days,
+            min_median_duration_days=min_median_duration_days,
+            min_self_transition_prob=stabilization_spec["min_self_transition_prob"],
+            feature_role_fast_share=feature_role_fast_share,
+            min_state_share=stabilization_spec["min_state_share"],
+            max_state_share=stabilization_spec["max_state_share"],
+        )
+        env_mix_selected_row = next((row for row in rows if bool(row.get("selected"))), {})
         env_mix_model_id = f"{scope}_{_entity_label(entity_name)}_environment_t_mixture_fit_{fit_end.date().isoformat()}"
         for item in rows:
             enriched = {**_entity_key_values(scope, sector, instrument), **item}
@@ -2189,6 +2832,9 @@ def _build_one_entity_regime(
                 "seed": env_mix.seed,
                 "features": list(env_train_scaled.columns),
                 "label_map": {str(k): v for k, v in env_mix_map.items()},
+                "target_min_avg_duration_days": target_min_avg_duration_days,
+                "stability_status": str(env_mix_selected_row.get("stability_status", "unknown")),
+                "feature_role_fast_share": feature_role_fast_share,
             }
         )
 
@@ -2333,7 +2979,9 @@ def _build_one_entity_regime(
         _stage4_log(f"  {scope}={entity_name} slice {slice_idx}/{len(slices)} fit_end={fit_end.date()} done", cfg)
 
     env_timeline = pd.concat(env_timeline_parts, ignore_index=True) if env_timeline_parts else pd.DataFrame(columns=ENTITY_TIMELINE_COLUMNS)
+    env_raw_timeline = pd.concat(env_raw_timeline_parts, ignore_index=True) if env_raw_timeline_parts else pd.DataFrame(columns=ENTITY_TIMELINE_COLUMNS)
     stress_timeline = pd.concat(stress_timeline_parts, ignore_index=True) if stress_timeline_parts else pd.DataFrame(columns=ENTITY_TIMELINE_COLUMNS)
+    env_entity_stability_status = "pass" if env_slice_stability_statuses and all(status == "pass" for status in env_slice_stability_statuses) else "fallback_failed"
     env_profile = _entity_profile_from_timeline(
         env_timeline,
         scope=scope,
@@ -2343,6 +2991,9 @@ def _build_one_entity_regime(
         engine="t_hmm",
         model_id=f"rolling_{scope}_{_entity_label(entity_name)}_environment_t_hmm",
         label_order=list(cfg.get("environment_head", {}).get("labels", [])),
+        target_min_avg_duration_days=target_min_avg_duration_days,
+        min_self_transition_prob=stabilization_spec["min_self_transition_prob"],
+        stability_status=env_entity_stability_status,
     )
     stress_profile = _entity_profile_from_timeline(
         stress_timeline,
@@ -2357,6 +3008,28 @@ def _build_one_entity_regime(
             "S_STRESS_Normal",
         ],
     )
+    stability_report = pd.DataFrame(
+        [
+            _environment_stability_report_row(
+                env_profile,
+                env_raw_timeline,
+                env_timeline,
+                scope=scope,
+                sector=sector,
+                instrument=instrument,
+                target_min_avg_duration_days=target_min_avg_duration_days,
+                min_dwell_days=min_dwell_days,
+                stability_status=env_entity_stability_status,
+                feature_role_fast_share=feature_role_fast_share,
+            )
+        ],
+        columns=ENTITY_ENVIRONMENT_STABILITY_COLUMNS,
+    )
+    profile_records: list[dict[str, Any]] = []
+    for frame in [env_profile, stress_profile]:
+        if not frame.empty:
+            profile_records.extend(frame.reindex(columns=ENTITY_STATE_PROFILE_COLUMNS).to_dict("records"))
+    state_profile = pd.DataFrame(profile_records, columns=ENTITY_STATE_PROFILE_COLUMNS)
     return {
         "environment_probabilities": pd.concat(env_prob_parts, ignore_index=True) if env_prob_parts else pd.DataFrame(columns=ENTITY_PROBABILITY_COLUMNS),
         "environment_benchmark_probabilities": (
@@ -2370,8 +3043,10 @@ def _build_one_entity_regime(
             pd.concat(stress_bench_mix_parts, ignore_index=True) if stress_bench_mix_parts else pd.DataFrame(columns=ENTITY_PROBABILITY_COLUMNS)
         ),
         "environment_timeline": env_timeline,
+        "environment_raw_timeline": env_raw_timeline,
         "stress_timeline": stress_timeline,
-        "state_profile": pd.concat([env_profile, stress_profile], ignore_index=True),
+        "state_profile": state_profile,
+        "environment_stability_report": stability_report,
         "model_selection_report": pd.DataFrame(selection_rows, columns=ENTITY_MODEL_SELECTION_COLUMNS),
         "regime_model_audit": pd.DataFrame(audit_rows, columns=ENTITY_AUDIT_COLUMNS),
         "garch_fit_summary": pd.DataFrame(garch_rows),
@@ -2392,6 +3067,7 @@ def _build_one_entity_regime(
             pd.concat(stress_scaled_parts, ignore_index=True) if stress_scaled_parts else pd.DataFrame(columns=ENTITY_FEATURE_VALUE_COLUMNS)
         ),
         "feature_selection_report": pd.concat([env_feature_report, stress_feature_report], ignore_index=True),
+        "feature_role_report": pd.concat([env_feature_report, stress_feature_report], ignore_index=True),
         "selected_model_params": selected_params,
     }
 
@@ -2399,6 +3075,7 @@ def _build_one_entity_regime(
 def _build_entity_regime_dataset(configs: dict[str, dict[str, Any]], *, project_root: Path, scope: str) -> Stage4Build:
     _ensure_local_deps(project_root)
     cfg = configs.get("regime_model", {})
+    previous_environment_timeline = _load_previous_entity_environment_timeline(project_root, scope)
     feature_panel = _load_stage3_table(project_root, "regime_feature_panel")
     if feature_panel.empty:
         return Stage4Build(
@@ -2451,8 +3128,10 @@ def _build_entity_regime_dataset(configs: dict[str, dict[str, Any]], *, project_
         "stress_t_hmm_benchmark_probabilities": [],
         "stress_t_mixture_benchmark_probabilities": [],
         "environment_timeline": [],
+        "environment_raw_timeline": [],
         "stress_timeline": [],
         "state_profile": [],
+        "environment_stability_report": [],
         "model_selection_report": [],
         "regime_model_audit": [],
         "garch_fit_summary": [],
@@ -2465,6 +3144,7 @@ def _build_entity_regime_dataset(configs: dict[str, dict[str, Any]], *, project_
         "environment_feature_matrix_scaled": [],
         "stress_feature_matrix_scaled": [],
         "feature_selection_report": [],
+        "feature_role_report": [],
     }
     selected_params: dict[str, list[dict[str, Any]]] = {
         "environment_t_hmm": [],
@@ -2474,8 +3154,22 @@ def _build_entity_regime_dataset(configs: dict[str, dict[str, Any]], *, project_
         "stress_t_mixture": [],
     }
     notes: list[str] = []
-    for sector, instrument in entities:
-        result = _build_one_entity_regime(feature_panel, cfg, project_root=project_root, scope=scope, sector=sector, instrument=instrument)
+    worker_count = int(cfg.get("stage4_hierarchical", {}).get(f"{scope}_parallel_workers", 1))
+    worker_count = max(1, min(worker_count, len(entities)))
+    if worker_count > 1:
+        _stage4_log(f"using {worker_count} parallel workers for {scope} regimes", cfg)
+        with ProcessPoolExecutor(max_workers=worker_count) as executor:
+            futures = [
+                executor.submit(_build_one_entity_regime, feature_panel, cfg, project_root=project_root, scope=scope, sector=sector, instrument=instrument)
+                for sector, instrument in entities
+            ]
+            entity_results = [future.result() for future in futures]
+    else:
+        entity_results = [
+            _build_one_entity_regime(feature_panel, cfg, project_root=project_root, scope=scope, sector=sector, instrument=instrument)
+            for sector, instrument in entities
+        ]
+    for (sector, instrument), result in zip(entities, entity_results):
         if not result:
             notes.append(f"{scope} {instrument if scope == 'instrument' else sector}: no result.")
             continue
@@ -2503,8 +3197,10 @@ def _build_entity_regime_dataset(configs: dict[str, dict[str, Any]], *, project_
         "stress_t_hmm_benchmark_probabilities": ENTITY_PROBABILITY_COLUMNS,
         "stress_t_mixture_benchmark_probabilities": ENTITY_PROBABILITY_COLUMNS,
         "environment_timeline": ENTITY_TIMELINE_COLUMNS,
+        "environment_raw_timeline": ENTITY_TIMELINE_COLUMNS,
         "stress_timeline": ENTITY_TIMELINE_COLUMNS,
         "state_profile": ENTITY_STATE_PROFILE_COLUMNS,
+        "environment_stability_report": ENTITY_ENVIRONMENT_STABILITY_COLUMNS,
         "model_selection_report": ENTITY_MODEL_SELECTION_COLUMNS,
         "regime_model_audit": ENTITY_AUDIT_COLUMNS,
         "garch_conditional_volatility": ENTITY_FEATURE_VALUE_COLUMNS,
@@ -2513,8 +3209,14 @@ def _build_entity_regime_dataset(configs: dict[str, dict[str, Any]], *, project_
         "environment_feature_matrix_scaled": ENTITY_FEATURE_VALUE_COLUMNS,
         "stress_feature_matrix_scaled": ENTITY_FEATURE_VALUE_COLUMNS,
         "feature_selection_report": ENTITY_FEATURE_SELECTION_COLUMNS,
+        "feature_role_report": ENTITY_FEATURE_SELECTION_COLUMNS,
     }.items():
         tables[key] = tables.get(key, pd.DataFrame()).reindex(columns=columns)
+    tables["environment_v1_v2_comparison"] = _build_environment_v1_v2_comparison(
+        previous_environment_timeline,
+        tables["environment_timeline"],
+        tables["environment_stability_report"],
+    )
     audit = tables["regime_model_audit"]
     profile = tables["state_profile"]
     selected = tables["model_selection_report"]

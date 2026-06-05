@@ -39,6 +39,7 @@ stages:
   - stage4_regime_models
   - stage4b_sector_regime
   - stage4c_instrument_regime
+  - stage4c_regime_interpretation
   - stage5_signal_attribution
   - stage6_dynamic_signal_allocation
   - stage7_risk_model

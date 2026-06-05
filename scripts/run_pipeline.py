@@ -16,6 +16,7 @@ STAGES = [
     ("stage4", "build_stage4_regime_models.py", "stage4_regime_models"),
     ("stage4b", "build_stage4b_sector_regime.py", "stage4b_sector_regime"),
     ("stage4c", "build_stage4c_instrument_regime.py", "stage4c_instrument_regime"),
+    ("stage4c_interp", "build_stage4c_regime_interpretation.py", "stage4c_regime_interpretation"),
     ("stage5", "build_stage5_signal_attribution.py", "stage5_signal_attribution"),
     ("stage6", "build_stage6_dynamic_signal_allocation.py", "stage6_dynamic_signal_allocation"),
     ("stage7", "build_stage7_risk_model.py", "stage7_risk_model"),

@@ -5,6 +5,8 @@ from __future__ import annotations
 from collections.abc import Callable
 from pathlib import Path
 
+import pandas as pd
+
 from cta_regime.artifacts import manifest, write_frame
 from cta_regime.attribution.reports import (
     build_experiment_comparison_table,
@@ -33,6 +35,7 @@ from cta_regime.regime.models import (
     build_state_profile,
     build_transition_matrix,
 )
+from cta_regime.regime.interpretation import build_stage4c_regime_interpretation
 from cta_regime.signals.allocation import (
     build_alpha_confidence_panel,
     build_alpha_signal_panel,
@@ -196,6 +199,22 @@ def run_stage4b_sector_regime(ctx: StageContext | None = None) -> dict[str, Path
             stage4.tables["environment_timeline"],
             ctx.path("sector_environment_timeline.parquet"),
         ),
+        "sector_environment_raw_timeline": write_frame(
+            stage4.tables.get("environment_raw_timeline", pd.DataFrame()),
+            ctx.path("sector_environment_raw_timeline.parquet"),
+        ),
+        "sector_environment_stability_report": write_frame(
+            stage4.tables.get("environment_stability_report", pd.DataFrame()),
+            ctx.path("sector_environment_stability_report.csv"),
+        ),
+        "sector_environment_feature_role_report": write_frame(
+            stage4.tables.get("feature_role_report", pd.DataFrame()),
+            ctx.path("sector_environment_feature_role_report.csv"),
+        ),
+        "sector_environment_v1_v2_comparison": write_frame(
+            stage4.tables.get("environment_v1_v2_comparison", pd.DataFrame()),
+            ctx.path("sector_environment_v1_v2_comparison.csv"),
+        ),
         "sector_stress_timeline": write_frame(
             stage4.tables["stress_timeline"],
             ctx.path("sector_stress_timeline.parquet"),
@@ -283,6 +302,22 @@ def run_stage4c_instrument_regime(ctx: StageContext | None = None) -> dict[str, 
             stage4.tables["environment_timeline"],
             ctx.path("instrument_environment_timeline.parquet"),
         ),
+        "instrument_environment_raw_timeline": write_frame(
+            stage4.tables.get("environment_raw_timeline", pd.DataFrame()),
+            ctx.path("instrument_environment_raw_timeline.parquet"),
+        ),
+        "instrument_environment_stability_report": write_frame(
+            stage4.tables.get("environment_stability_report", pd.DataFrame()),
+            ctx.path("instrument_environment_stability_report.csv"),
+        ),
+        "instrument_environment_feature_role_report": write_frame(
+            stage4.tables.get("feature_role_report", pd.DataFrame()),
+            ctx.path("instrument_environment_feature_role_report.csv"),
+        ),
+        "instrument_environment_v1_v2_comparison": write_frame(
+            stage4.tables.get("environment_v1_v2_comparison", pd.DataFrame()),
+            ctx.path("instrument_environment_v1_v2_comparison.csv"),
+        ),
         "instrument_stress_timeline": write_frame(
             stage4.tables["stress_timeline"],
             ctx.path("instrument_stress_timeline.parquet"),
@@ -340,6 +375,12 @@ def run_stage4c_instrument_regime(ctx: StageContext | None = None) -> dict[str, 
         ),
     }
     return _finish(ctx, artifacts, stage4.notes)
+
+
+def run_stage4c_regime_interpretation(ctx: StageContext | None = None) -> dict[str, Path]:
+    ctx = ctx or stage_context("stage4c_regime_interpretation")
+    build = build_stage4c_regime_interpretation(project_root=ctx.project_root)
+    return build.artifacts
 
 
 def run_stage5_signal_attribution(ctx: StageContext | None = None) -> dict[str, Path]:
@@ -431,6 +472,7 @@ STAGE_RUNNERS: dict[str, Callable[[StageContext | None], dict[str, Path]]] = {
     "stage4_regime_models": run_stage4_regime_models,
     "stage4b_sector_regime": run_stage4b_sector_regime,
     "stage4c_instrument_regime": run_stage4c_instrument_regime,
+    "stage4c_regime_interpretation": run_stage4c_regime_interpretation,
     "stage5_signal_attribution": run_stage5_signal_attribution,
     "stage6_dynamic_signal_allocation": run_stage6_dynamic_signal_allocation,
     "stage7_risk_model": run_stage7_risk_model,

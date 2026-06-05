@@ -1,0 +1,7 @@
+scope,sector,instrument,previous_available,v1_switch_count,v1_avg_run_days,v1_state_count,v2_switch_count,v2_avg_run_days,v2_state_count,target_min_avg_duration_days,stability_status
+sector,agriculture,,True,329,5.442424242424242,4,71,24.944444444444443,4,21.0,pass
+sector,black,,True,440,4.072562358276644,4,123,14.483870967741936,3,18.0,fallback_failed
+sector,energy_chem,,True,324,5.526153846153846,4,81,21.902439024390244,3,18.0,fallback_failed
+sector,financial_index,,True,225,7.946902654867257,4,97,18.3265306122449,4,13.0,pass
+sector,metals,,True,328,5.458966565349544,4,87,20.40909090909091,3,18.0,fallback_failed
+sector,treasury,,True,204,8.760975609756098,4,57,30.96551724137931,4,18.0,fallback_failed
